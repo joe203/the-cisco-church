@@ -113,6 +113,13 @@ static pages or `revalidate` where this can be avoided.
   page behind the /together sign-in that prepares members for the vision meeting. Content in
   `lib/together/meeting.ts`. No new forms.
 
+- **Song-slide review** (`/songs`, added 2026-11-28 at Joe's request): unlisted, noindex
+  page for the song leader to check the week's song slides — the SAME link every week, one set
+  at a time, no archive. A running order (songs + verses, tap to jump) and every slide
+  full-width with a big number; he texts Joe the number of anything wrong. No form. Built from
+  the church-slides "print all" PDF: `node scripts/build-song-slides.mjs <pdf> <Sunday YYYY-MM-DD>`
+  replaces `public/songs/` → commit + deploy.
+
 - **Church directory update form** (`/directory`, added 2026-10-28 at Joe's
   request): public, unlisted (noindex, not in nav/sitemap), shared with members by
   hand. ONE purpose-built form — not a general forms system. `POST /api/directory`
