@@ -824,7 +824,8 @@ const thankfulToBeHis: SermonDetail = {
   ],
 };
 
-// Lesson 5: announced (slide + teaser from the Nov 29 bulletin article) until Joe's notes arrive.
+// Lesson 5 — built from Joe’s notes (The Family of God series - lsn 5 - notes) + his 14 slides.
+// Points kept short (held until Sunday, isReleased). Quotes = his “golden nugget” lines, word for word.
 const theFamilyBusiness: SermonDetail = {
   ...upcomingLesson(14, "the-family-business", "The Family Business", "2026-11-29", 5),
   thesis: "Our participation in His purpose.",
@@ -834,6 +835,58 @@ const theFamilyBusiness: SermonDetail = {
   scripture_text: "“Did you not know that I must be about My Father’s business?”",
   artwork_url: "/sermons/the-family-business/title-slide.jpg",
   series: familySeries,
+  deck_slug: "the-family-business",
+  nuggets: [
+    "God doesn’t expect the same from everyone, but He expects something from everyone.",
+    "We don’t just belong to the family. We belong to everything the family is and stands for.",
+    "The Father’s business has always been about bringing His children home.",
+  ],
+  guide_questions: [
+    "“Good business is not just about what you have. It’s about what you do with what you have.” Think of a business that served you well, and one that didn’t. What made the difference?",
+    "Read Luke 15:11–13. “You can live in the Father’s house without learning the Father’s ways.” What are some of the Father’s ways you’ve picked up over the years? Which ones are you still learning?",
+    "Read Romans 12:11 and 1 Peter 4:10. What has God placed in your hands — time, skills, resources, relationships? How are you using them to serve others?",
+    "Read Matthew 25:14–30. The servants had different abilities and different responsibilities, but the same expectation of faithfulness. What might “doing something with what you’ve been given” look like for you this week?",
+    "Read Luke 2:49 and Romans 8:15. We aren’t just invited into God’s house; we’re invited to take part in His work. What does it mean to you that the Father’s business becomes our business?",
+    "Read Luke 19:10. Jesus noticed people others overlooked and reached people others had given up on. Who might be waiting for someone to notice them? What is one way you could help bring someone home?",
+  ],
+  points: [
+    {
+      position: 1,
+      title: "Good Business, Bad Business",
+      label: "The Family Business",
+      body: "Good business is not just about what you have. It’s about what you do with what you have.",
+    },
+    {
+      position: 2,
+      title: "Living in the Father’s House",
+      label: "Luke 15",
+      body: "You can live in the Father’s house without learning the Father’s ways.",
+    },
+    {
+      position: 3,
+      title: "There Are Expectations in the Kingdom",
+      label: "Romans 12:11 · 1 Peter 4:10",
+      body: "Being blessed with resources and being responsible with resources are two different things.",
+    },
+    {
+      position: 4,
+      title: "Different Gifts, the Same Faithfulness",
+      label: "Matthew 25:14–30",
+      body: "Different abilities. Different responsibilities. The same expectation of faithfulness.",
+    },
+    {
+      position: 5,
+      title: "About My Father’s Business",
+      label: "Luke 2:49 · Romans 8:15",
+      body: "We aren’t just invited into God’s house. We’re invited to participate in His work.",
+    },
+    {
+      position: 6,
+      title: "The Business Remains the Same",
+      label: "Luke 19:10",
+      body: "Times may change, and the way we do things may change, but the business remains the same.",
+    },
+  ],
 };
 
 export const seedSermons: SermonDetail[] = [
@@ -2472,6 +2525,95 @@ const thankfulToBeHisSlides: SeedSlideInput[] = [
   },
 ];
 
+// Lesson 5 deck — Joe’s 14 slides (Nov 29), title slide first, in the order of his notes.
+// Each slide’s presenter outline is that stretch of the notes.
+const theFamilyBusinessSlides: SeedSlideInput[] = [
+  {
+    position: 1,
+    html: imageSlide("the-family-business", 1, "The Family of God: The Family Business. Our participation in His purpose. Luke 2:49, November 29, 2026."),
+    outline_html: "<p><strong>The Family Business — The Family of God, Lesson 5</strong></p><p>Today is the last lesson in The Family of God series.</p><p>&bull; December series: <strong>Gifts Worth Giving.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 2,
+    html: imageSlide("the-family-business", 2, "Good business is not just about what you have. It’s about what you do with what you have."),
+    outline_html: "<p><strong>“Good business is not just about what you have. It’s about what you do with what you have.”</strong></p><p>It’s kind of strange coming to church to learn about “business.”</p><p>&bull; Everything we do pretty much involves business.<br>&bull; Lights, food, clothes, sports, transportation, the holidays, etc.</p>",
+    notes: null,
+  },
+  {
+    position: 3,
+    html: imageSlide("the-family-business", 3, "Bad business: Macy’s Thanksgiving Parade. Half a million dollars in helium alone. Then they had to deflate the balloons and repeat the entire process."),
+    outline_html: "<p><strong>Be careful with bad business.</strong> What is bad business, hmmm?</p><p><strong>Macy’s Thanksgiving Parade</strong><br>&ndash; The balloons were inflated on Wednesday to be ready for Thursday. Two hours after they were inflated, the parade was moved to Saturday.<br>&ndash; Inflating the balloons normally costs approximately <strong>half a million dollars in helium alone.</strong><br>&ndash; Shortly after inflation began Wednesday, the parade was postponed.<br>&ndash; They had to deflate the balloons and repeat the entire process.</p>",
+    notes: null,
+  },
+  {
+    position: 4,
+    html: imageSlide("the-family-business", 4, "The Riverwalk: the ones we bought."),
+    outline_html: "<p><strong>The Riverwalk pics</strong></p><p>&ndash; My wife and I were eating at the Riverwalk. A girl asked us if she could take pictures of us.<br>&ndash; I knew she was going to throw the unbought pictures away, so I suggested she just throw them in with the ones we bought. In the end, she did.</p>",
+    notes: null,
+  },
+  {
+    position: 5,
+    html: imageSlide("the-family-business", 5, "The ones we did not buy."),
+    outline_html: "<p><strong>Black and white pics.</strong></p><p>&ndash; These were the pics we did not buy.</p>",
+    notes: null,
+  },
+  {
+    position: 6,
+    html: imageSlide("the-family-business", 6, "You can live in the Father’s house without learning the Father’s ways."),
+    outline_html: "<p><strong>The prodigal son, the younger son.</strong></p><p>&ndash; The father planned, saved, and provided. The younger son took and wasted money.<br>&ndash; He had the right role model, but something was still lacking.<br>&ndash; <strong>“You can live in the Father’s house without learning the Father’s ways.”</strong><br>&ndash; “Being close to the Father doesn’t mean you’ve learned to think like the Father.”<br>&ndash; “You can inherit the Father’s wealth without inheriting the Father’s wisdom.”</p><p><strong>Hard reality:</strong> “It’s possible to enjoy the blessings of the family without embracing the values of the family.”</p>",
+    notes: null,
+  },
+  {
+    position: 7,
+    html: imageSlide("the-family-business", 7, "Stephen Covey: The 7 Habits. 1 Be Proactive. 2 Begin with the End in Mind. 3 Put First Things First. 4 Think Win-Win. 5 Seek First to Understand. 6 Synergize. 7 Sharpen the Saw."),
+    outline_html: "<p><strong>Stephen Covey</strong> did some serious research to identify traits of success: “The Seven Habits.”</p><p>He reviewed approximately <strong>200 years</strong> of literature on success, leadership, and personal effectiveness. Lasting success was rooted not merely in techniques or personality, but in timeless principles of <strong>character, integrity, responsibility, and human relationships.</strong></p><p>1. <strong>Be Proactive</strong> — take responsibility rather than wait for things to happen.<br>2. <strong>Begin with the End in Mind</strong> — have a clear vision of what you want to accomplish.<br>3. <strong>Put First Things First</strong> — prioritize what is important, not just what is urgent.<br>4. <strong>Think Win-Win</strong> — look for solutions that benefit everyone.<br>5. <strong>Seek First to Understand, Then to Be Understood</strong> — listen first.<br>6. <strong>Synergize</strong> — accomplish more by working together and valuing each other’s strengths.<br>7. <strong>Sharpen the Saw</strong> — continually renew yourself physically, mentally, emotionally, and spiritually.</p>",
+    notes: null,
+  },
+  {
+    position: 8,
+    html: imageSlide("the-family-business", 8, "There are expectations in the Kingdom. 2 Thessalonians 3:10: The one who is unwilling to work shall not eat. Ecclesiastes 9:10: Whatever your hand finds to do, do it with all your might. Romans 12:11: Never be lacking in zeal, but keep your spiritual fervor, serving the Lord. 1 Peter 4:10: Each of you should use whatever gift you have received to serve others."),
+    outline_html: "<p><strong>There Are Expectations in the Kingdom</strong></p><p>&bull; <strong>2 Thessalonians 3:10</strong> — “The one who is unwilling to work shall not eat.”<br>&bull; <strong>Ecclesiastes 9:10</strong> — “Whatever your hand finds to do, do it with all your might.”<br>&bull; <strong>Romans 12:11</strong> — “Never be lacking in zeal, but keep your spiritual fervor, serving the Lord.”<br>&bull; <strong>1 Peter 4:10</strong> — “Each of you should use whatever gift you have received to serve others.”</p><p><strong>Parable of the Talents — Matthew 25:14–30</strong><br>&bull; Different abilities.<br>&bull; Different responsibilities.<br>&bull; <strong>The same expectation of faithfulness.</strong></p><p>The expectation is not that everyone accomplish the same thing, but that everyone does something with what God has entrusted to them.</p>",
+    notes: null,
+  },
+  {
+    position: 9,
+    html: imageSlide("the-family-business", 9, "Being blessed with resources and being responsible with resources are two different things."),
+    outline_html: "<p><strong>“Being blessed with resources and being responsible with resources are two different things.”</strong></p><p><strong>“God doesn’t expect the same from everyone, but He expects something from everyone.”</strong></p><p>(Verse of the series) <strong>Romans 8:15</strong> — we are adopted into sonship.<br>&ndash; <strong>The Father’s business becomes our business.</strong><br>&ndash; Expectations: how does He do things, what are best practices, does He allow creativity, does He have a vision for His people, His kingdom?<br>&ndash; We see this expectation in Jesus’ teachings. When Jesus teaches about the kingdom, He uses a business analogy: the parable of the talents (Matthew 25:14–30).</p>",
+    notes: null,
+  },
+  {
+    position: 10,
+    html: imageSlide("the-family-business", 10, "Luke 2:49, KJV: I must be about my Father’s business. We don’t just belong to the family. We belong to everything the family is and stands for."),
+    outline_html: "<p>Jesus understood something about His identity even as a child.</p><p>&ndash; He belonged to His Father, and His life had a purpose.<br>&ndash; Every family has something that matters to them, something they work toward.<br>&ndash; God’s family is no different. We have a purpose beyond simply gathering together.<br>&ndash; <strong>We aren’t just invited into God’s house. We’re invited to participate in His work.</strong></p><p><strong>Luke 2:49 — “I must be about my Father’s business.” (KJV)</strong></p><p><strong>We don’t just belong to the family. We belong to everything the family is and stands for.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 11,
+    html: imageSlide("the-family-business", 11, "Luke 19:10, NIV: For the Son of Man came to seek and to save the lost."),
+    outline_html: "<p><strong>Jesus had a job to do. He knew exactly what His mission was.</strong></p><p><strong>Luke 19:10 — “For the Son of Man came to seek and to save the lost.” (NIV)</strong></p><p>What exactly is God’s business? Jesus answered that question through the way He lived.</p><p>&bull; He noticed people others overlooked.<br>&bull; He reached people others had given up on.<br>&bull; He brought hope, healing, forgiveness, and belonging.<br>&bull; His mission was to bring people back to the Father.</p><p><strong>The Father’s business has always been about bringing His children home.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 12,
+    html: imageSlide("the-family-business", 12, "Old photos of the pharmacy: It was a place where people found healing."),
+    outline_html: "<p><strong>Closing</strong></p><p><strong>What do you see when you look at businesses and see their workers?</strong></p><p>&ndash; Just yesterday we were at a store. We went to a counter to check out and waited and waited.<br>&ndash; We got tired of waiting, so my wife found an employee nearby visiting with people. We asked her if she could call someone to help us at the counter, only to find out that was her job.<br>&ndash; She had seen us standing at the counter for a long time but never came.<br>&ndash; <strong>What do people see when they see us as members and servants in God’s kingdom?</strong></p><p><strong>Just the other day my wife and I visited this drug store.</strong></p><p>&ndash; This store was really “cranking out” meds during the sixties.<br>&ndash; Sick people flooded this store for meds to cure their illnesses.<br>&ndash; <strong>“It was a place where people found healing.”</strong></p>",
+    notes: null,
+  },
+  {
+    position: 13,
+    html: imageSlide("the-family-business", 13, "Times may change, and the way we do things may change, but the business remains the same."),
+    outline_html: "<p><strong>“Times may change, and the way we do things may change, but the business remains the same.”</strong></p>",
+    notes: null,
+  },
+  {
+    position: 14,
+    html: imageSlide("the-family-business", 14, "The pharmacy today, serving coffee: Times have changed, the building has changed, the purpose has not."),
+    outline_html: "<p><strong>We entered this store for coffee.</strong></p><p>&ndash; Today, this drug store makes people’s day by providing coffee, pastries, and breakfast.<br>&ndash; <strong>Times have changed, the building has changed, the purpose has not.</strong><br>&ndash; People come for a different reason, but people walk out with something that makes their day better.<br>&ndash; Today, people go in, sit, stay, talk, and visit. It’s a great place to be, to make your day better.</p>",
+    notes: null,
+  },
+];
+
 function buildDeck(
   id: string,
   slug: string,
@@ -2510,6 +2652,7 @@ export const seedDecks: SeedDeckWithNotes[] = [
   buildDeck("seed-deck-6", "the-jesus-test", "The Jesus Test", "the-jesus-test", theJesusTestSlides),
   buildDeck("seed-deck-7", "ask-better-questions", "Ask Better Questions", "ask-better-questions", askBetterQuestionsSlides),
   buildDeck("seed-deck-8", "with-all-his-might", "With All His Might", "with-all-his-might", withAllHisMightSlides),
+  buildDeck("seed-deck-15", "the-family-business", "The Family Business", "the-family-business", theFamilyBusinessSlides),
   buildDeck("seed-deck-14", "thankful-to-be-his", "Thankful to Be His", "thankful-to-be-his", thankfulToBeHisSlides),
   buildDeck("seed-deck-13", "learning-to-love-like-family", "Learning to Love Like Family", "learning-to-love-like-family", learningToLoveLikeFamilySlides),
   buildDeck("seed-deck-12", "a-place-to-belong", "A Place to Belong", "a-place-to-belong", aPlaceToBelongSlides),

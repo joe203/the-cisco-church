@@ -1,5 +1,16 @@
 # CURRENT_STATUS — TheCiscoChurch.org
-Updated: 2026-11-26 · Read this first when starting a new session.
+Updated: 2026-11-28 · Read this first when starting a new session.
+
+
+## Lesson 5 — The Family Business: deck + handouts, held until Sunday (2026-11-28)
+
+- Built from Joe's `The Family of God series - lsn 5 - notes` + his 14 slides (title first).
+  Deck `the-family-business` (`seed-deck-15`), `public/sermons/the-family-business/slides/01–14.jpg`;
+  presenter outlines = that stretch of the notes. Slides include photos of Joe and his wife (his deck).
+- Points short; reflection guide (6 questions = MY DRAFTS), sermon handout, and quotes (his 3
+  "golden nugget" lines, word for word). No recap/summary. All hidden until midnight Sun Nov 29.
+- Synced to the DB BEFORE deploy this time (safe: the Sunday hold was already live), so handouts
+  could be built from the running dev server.
 
 ## Members' meeting prep page — /together/meeting (built 2026-11-26, NOT deployed)
 
