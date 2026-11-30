@@ -834,6 +834,7 @@ const theFamilyBusiness: SermonDetail = {
   scripture_ref: "Luke 2:49 (NKJV)",
   scripture_text: "“Did you not know that I must be about My Father’s business?”",
   artwork_url: "/sermons/the-family-business/title-slide.jpg",
+  youtube_url: "https://video.fivesixteen.church/hnp7h4ar",
   series: familySeries,
   deck_slug: "the-family-business",
   nuggets: [
