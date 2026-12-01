@@ -12,7 +12,7 @@ type PresenterProps = {
   initialState: DeckState;
 };
 
-type NotesByPosition = Record<number, string | null>;
+type NotesByPosition = Record<number, { notes: string | null; outline_html: string | null }>;
 
 /** Clicker + keyboard bindings. Presentation clickers send PageUp/PageDown. */
 const NEXT_KEYS = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"];
@@ -64,7 +64,7 @@ export function Presenter({ deck, initialState }: PresenterProps) {
           { cache: "no-store" },
         );
         const data = (await res.json()) as {
-          notes?: { position: number; notes: string | null }[];
+          notes?: { position: number; notes: string | null; outline_html?: string | null }[];
           current_slide?: number;
           is_live?: boolean;
           is_blank?: boolean;
@@ -72,7 +72,11 @@ export function Presenter({ deck, initialState }: PresenterProps) {
         if (res.ok && data.notes) {
           keyRef.current = candidate;
           sessionStorage.setItem(KEY_STORAGE, candidate);
-          setNotes(Object.fromEntries(data.notes.map((n) => [n.position, n.notes])));
+          setNotes(
+            Object.fromEntries(
+              data.notes.map((n) => [n.position, { notes: n.notes, outline_html: n.outline_html ?? null }]),
+            ),
+          );
           if (typeof data.current_slide === "number") setIndex(data.current_slide - 1);
           if (typeof data.is_live === "boolean") setIsLive(data.is_live);
           if (typeof data.is_blank === "boolean") setIsBlank(data.is_blank);
@@ -292,7 +296,8 @@ export function Presenter({ deck, initialState }: PresenterProps) {
         <div className="mx-auto w-full max-w-2xl">
           <h2 className="eyebrow pb-3 text-lamplight">Outline — tap a segment to show its slide</h2>
           {deck.slides.map((s, k) => {
-            const noteText = notes[s.position];
+            const noteText = notes[s.position]?.notes;
+            const outline = notes[s.position]?.outline_html;
             const isCurrent = k === index;
             return (
               <div
@@ -312,14 +317,14 @@ export function Presenter({ deck, initialState }: PresenterProps) {
                   {s.bg && <span className="ml-2">{s.bg}</span>}
                   {s.html.trim() === "" && <span className="ml-2">background only</span>}
                 </p>
-                {s.outline_html ? (
-                  <OutlineHtml html={s.outline_html} className="text-cream/90" />
+                {outline ? (
+                  <OutlineHtml html={outline} className="text-cream/90" />
                 ) : (
                   <p className="text-[0.95rem] leading-[1.7] whitespace-pre-wrap text-cream/90">
                     {noteText || `Slide ${k + 1}`}
                   </p>
                 )}
-                {s.outline_html && noteText && (
+                {outline && noteText && (
                   <p className="mt-2 text-[0.8rem] leading-relaxed whitespace-pre-wrap text-ash italic">
                     {noteText}
                   </p>

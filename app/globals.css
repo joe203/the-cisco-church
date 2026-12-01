@@ -399,6 +399,27 @@
   }
 }
 
+/* Church assistant — each new answer settles in once                */
+@media (prefers-reduced-motion: no-preference) {
+  .ask-enter {
+    transition:
+      opacity 0.45s var(--ease-spring),
+      transform 0.45s var(--ease-spring);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(0.6rem);
+    }
+  }
+  .ask-thinking {
+    animation: ask-breathe 1.6s ease-in-out infinite;
+  }
+}
+@keyframes ask-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
 /* Scroll-driven reveals below the fold — CSS only, graceful no-op   */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

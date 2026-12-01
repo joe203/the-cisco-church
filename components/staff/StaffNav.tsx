@@ -18,6 +18,7 @@ export function staffNavItems({ inbox, people, unread }: { inbox: boolean; peopl
     ...(people ? [{ href: "/staff/people", label: "People", matches: under("/staff/people") }] : []),
     { href: "/staff/together", label: "Members page", matches: under("/staff/together") },
     ...(people ? [{ href: "/staff/feedback", label: "Feedback", matches: under("/staff/feedback") }] : []),
+    ...(people ? [{ href: "/staff/questions", label: "Questions", matches: under("/staff/questions") }] : []),
     { href: "/staff/help", label: "Help", matches: under("/staff/help") },
   ];
 }

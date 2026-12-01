@@ -111,13 +111,14 @@ export async function getSeriesLessons(seriesSlug: string): Promise<Sermon[]> {
 export async function getDeck(slug: string): Promise<Deck | null> {
   const client = db();
   if (client) {
-    // Explicit columns on cisco_slides — anon has no grant on `notes`.
+    // Explicit columns on cisco_slides — anon has no grant on `notes` or
+    // `outline_html` (Joe's preaching notes: presenter-only, via the state route).
     const { data, error } = await client
       .from("cisco_decks")
       .select(
         `id, slug, title, metadata,
          sermon:cisco_sermons(slug),
-         slides:cisco_slides(position, html, outline_html, bg)`,
+         slides:cisco_slides(position, html, bg)`,
       )
       .eq("slug", slug)
       .maybeSingle();
@@ -130,11 +131,14 @@ export async function getDeck(slug: string): Promise<Deck | null> {
         ...(deck as Omit<Deck, "slides" | "sermon_slug" | "backgrounds">),
         sermon_slug: Array.isArray(sermonRow) ? (sermonRow[0]?.slug ?? null) : (sermonRow?.slug ?? null),
         backgrounds: meta.backgrounds ?? {},
-        slides: [...slideList].sort((a, b) => a.position - b.position),
+        slides: [...slideList]
+          .sort((a, b) => a.position - b.position)
+          .map((s) => ({ ...s, outline_html: null })),
       };
     }
   }
-  return findSeedDeck(slug);
+  const seeded = findSeedDeck(slug);
+  return seeded && { ...seeded, slides: seeded.slides.map((s) => ({ ...s, outline_html: null })) };
 }
 
 export async function getDeckState(deckId: string): Promise<DeckState> {

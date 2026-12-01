@@ -7,7 +7,7 @@ import type { DeckState } from "@/lib/types";
  * The only write path in the whole app.
  *
  * GET  ?key=            → { current_slide, is_live, is_blank } — poll for viewers.
- * GET  with valid key   → also { notes: [...] } for the presenter view.
+ * GET  with valid key   → also { notes: [...] } (notes + preaching outline) for the presenter view.
  * POST { key, action }  → advance | back | jump | blank | live | end.
  *                         PRESENTER_KEY gated.
  *
@@ -44,10 +44,10 @@ async function resolveDeck(deckSlug: string) {
   if (!db) return { db: null, deck: null };
   const { data } = await db
     .from("cisco_decks")
-    .select("id, slug, slides:cisco_slides(position, html, notes)")
+    .select("id, slug, slides:cisco_slides(position, html, notes, outline_html)")
     .eq("slug", deckSlug)
     .maybeSingle();
-  return { db, deck: data as { id: string; slug: string; slides: { position: number; notes: string | null }[] } | null };
+  return { db, deck: data as { id: string; slug: string; slides: { position: number; notes: string | null; outline_html: string | null }[] } | null };
 }
 
 function applyAction(
@@ -116,7 +116,7 @@ export async function GET(request: Request, { params }: { params: Promise<Params
     ...(withNotes && {
       notes: [...deck.slides]
         .sort((a, b) => a.position - b.position)
-        .map((s) => ({ position: s.position, notes: s.notes ?? null })),
+        .map((s) => ({ position: s.position, notes: s.notes ?? null, outline_html: s.outline_html ?? null })),
     }),
   });
 }

@@ -53,6 +53,9 @@ export function SiteHeader() {
           <Link href="/events" className={`eyebrow link-under ${linkTone}`}>
             Events
           </Link>
+          <Link href="/ask" className={`eyebrow link-under ${linkTone}`}>
+            Ask
+          </Link>
           <Link href="/#visit" className={`eyebrow link-under ${linkTone}`}>
             Visit
           </Link>

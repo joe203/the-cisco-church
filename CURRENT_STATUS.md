@@ -1,6 +1,27 @@
 # CURRENT_STATUS — TheCiscoChurch.org
-Updated: 2026-11-28 · Read this first when starting a new session.
+Updated: 2026-12-01 · Read this first when starting a new session.
 
+
+## Church assistant — /ask (built + deployed 2026-12-01)
+
+- Public page, "Ask" in the main nav + a link on /sermons + sitemap. See CLAUDE.md scope fence.
+- Files: `lib/assistant/{knowledge,answer,guard}.ts`, `app/api/assistant/route.ts`,
+  `app/(site)/ask/page.tsx`, `components/assistant/Assistant.tsx`, `app/staff/questions/page.tsx`
+  ("Questions" in the admin nav). `expectations` is now exported from `Welcome.tsx` (reused).
+- Migration `036_assistant.sql` APPLIED 2026-12-01; anon can't read or write (tested). Test rows deleted.
+- Tested locally (port 3071 — port 3000 was another project): your "new church" question,
+  which sermons have video, times/place, a request for the full notes (declined, points to the page),
+  a crisis message (988/911 + office), a doctrine question (points to sermon + Joe), a follow-up.
+  2–6 s per answer. Screenshots at 390 + 1440.
+- Joe's decisions (2026-12-01): public; save questions (nothing about the person); may quote
+  short excerpts from his notes/transcripts but never hand out the full outline/transcript;
+  name "Church assistant".
+- Joe's full notes closed off (2026-12-01, Joe asked): they had been readable with the public key
+  AND sent (hidden) in the page data of every sermon page, slide screen and the presenter page.
+  Now public decks carry no outline; the presenter gets it from the key-gated state route after the
+  key is entered; the assistant reads it with the service key. Migration 037 revokes anon's
+  column grant (applied after the deploy). `sync-sermons.mjs --public` no longer checks outlines.
+  Lint errors in LiveViewer/Presenter (5) are older than this and were left alone.
 
 ## Lesson 5 — The Family Business: deck + handouts, held until Sunday (2026-11-28)
 

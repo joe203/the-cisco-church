@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SermonCard } from "@/components/sermons/SermonCard";
 import { getSermonList } from "@/lib/data";
 import { isAnnounced } from "@/lib/series";
@@ -29,6 +30,15 @@ export default async function SermonsPage() {
         <p className="mt-5 max-w-[52ch] text-[1.02rem] text-ink/70">
           Every lesson preached here, newest first — with the slides, guide,
           and recording wherever they exist. Missed a Sunday? Catch up here.
+        </p>
+        <p className="mt-4 text-[1.02rem] text-ink/70">
+          Looking for a topic?{" "}
+          <Link
+            href="/ask"
+            className="font-semibold text-coral underline decoration-coral/35 underline-offset-4 transition-colors duration-300 hover:text-clay hover:decoration-clay active:text-clay"
+          >
+            Ask the church assistant
+          </Link>
         </p>
 
         {years.map((year) => (

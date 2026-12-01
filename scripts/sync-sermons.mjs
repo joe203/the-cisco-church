@@ -174,7 +174,8 @@ async function check() {
     differ(`${s.slug}.deck`, one(r.decks)?.slug ?? null, s.deck_slug ?? null);
   }
 
-  const slideCols = mode === "--public" ? "position, html, outline_html, bg" : "position, html, outline_html, bg, notes";
+  // The public sees neither presenter notes nor the preaching outline (migration 037).
+  const slideCols = mode === "--public" ? "position, html, bg" : "position, html, outline_html, bg, notes";
   for (const d of seedDecks) {
     const { data: deck, error: deckError } = await db
       .from("cisco_decks")
@@ -186,7 +187,7 @@ async function check() {
     differ(`deck ${d.slug}.sermon`, one(deck.sermon)?.slug ?? null, d.sermon_slug ?? null);
     differ(`deck ${d.slug}.backgrounds`, deck.metadata?.backgrounds ?? {}, d.backgrounds ?? {});
     const want = d.slidesWithNotes.map((s) => ({
-      position: s.position, html: s.html, outline_html: s.outline_html ?? null, bg: s.bg ?? null, ...(mode === "--public" ? {} : { notes: s.notes ?? null }),
+      position: s.position, html: s.html, ...(mode === "--public" ? {} : { outline_html: s.outline_html ?? null }), bg: s.bg ?? null, ...(mode === "--public" ? {} : { notes: s.notes ?? null }),
     }));
     differ(`deck ${d.slug}.slides`, [...deck.slides].sort((a, b) => a.position - b.position), want);
   }

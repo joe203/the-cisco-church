@@ -2669,10 +2669,13 @@ export function findSeedDeck(slug: string): Deck | null {
   return deck;
 }
 
-export function seedDeckNotes(slug: string): { position: number; notes: string | null }[] | null {
+/** Presenter-only material per slide: notes and the preaching outline. Never sent to the public. */
+export function seedDeckNotes(
+  slug: string,
+): { position: number; notes: string | null; outline_html: string | null }[] | null {
   const found = seedDecks.find((d) => d.slug === slug);
   if (!found) return null;
-  return found.slidesWithNotes.map((s) => ({ position: s.position, notes: s.notes }));
+  return found.slidesWithNotes.map((s) => ({ position: s.position, notes: s.notes, outline_html: s.outline_html ?? null }));
 }
 
 export const seedDeckState: DeckState = {

@@ -1,6 +1,6 @@
 import { PhotoSlot } from "./PhotoSlot";
 
-const expectations = [
+export const expectations = [
   {
     term: "Come as you are",
     detail: "Boots, jeans, Sunday best — you'll see all three in the same pew.",

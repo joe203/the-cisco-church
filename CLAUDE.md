@@ -150,15 +150,31 @@ static pages or `revalidate` where this can be avoided.
   "Compare groups" table, CSV download at `/api/staff/feedback/export`). Core values live in
   `lib/together/values.ts` (shared with /together). ONE form — not a survey system.
 
+- **Church assistant** (`/ask`, added 2026-12-01 at Joe's request — replaces the
+  deferred "Ask About This Lesson" idea): public, in the main nav. ONE question
+  box that answers from church details (`lib/site.ts`, `lib/events.ts`) and the
+  sermons (`lib/assistant/knowledge.ts` rebuilds this from the live data at most
+  once a minute). What each sermon has (video, slides, handouts) is computed in
+  code, never guessed. Unreleased lessons give only title/teaser. Joe's preaching
+  notes (`outline_html`) are a source for SHORT excerpts only (Joe: never hand out
+  the full outline/transcript — it can be misused): every excerpt is checked word
+  for word and capped at 45 words, and an answer that copies 22+ words in a row
+  from the notes is replaced (`lib/assistant/answer.ts`). Model `claude-opus-5-5`,
+  effort low, prompt-cached. Every question is saved WITHOUT anything about who
+  asked to `cisco_assistant_questions` (migration 036, service-role only); admins
+  read them at `/staff/questions`. Abuse brake: 20/10 min + 80/day per IP, global
+  pause after 120 in 10 min (`lib/assistant/guard.ts`). Not a chat widget, no
+  floating bubble, no general Bible Q&A or counseling — it points to Joe.
+
 **Explicitly out of scope — do not build, do not suggest:**
 - About / staff / leadership / ministries / calendar pages (an **events page**
   is now in scope — see below — but never a calendar)
 - Giving/donations
 - Public user accounts or signup (staff are added by an admin — there is no signup)
 - CMS or general-purpose admin panel (the bulletin editor edits the bulletin only)
-- Newsletter signup, contact forms, chat widgets
-- The "Ask About This Lesson" chat assistant and SMS notify-me box (exist on
-  Joe's hand-built pages; deferred — leave room in the sermon layout)
+- Newsletter signup, contact forms, chat widgets (the `/ask` church assistant is
+  the one exception — a page, not a widget)
+- SMS notify-me box (exists on Joe's hand-built pages; deferred)
 
 If a request seems to need one of these, **stop and ask Joe**.
 
@@ -259,8 +275,11 @@ nothing in the code changes.
 
 ### RLS + security model
 - Public **SELECT** for anon on all `cisco_` tables, **except**
-  `cisco_slides.notes` (column-level grant excludes it — clients must select
-  explicit columns, never `*`, on `cisco_slides`).
+  `cisco_slides.notes` and `cisco_slides.outline_html` (Joe's full preaching
+  outline — migration 037; column-level grant excludes both — clients must select
+  explicit columns, never `*`, on `cisco_slides`). The presenter gets both only
+  from the PRESENTER_KEY-gated state route; public decks (`getDeck`) carry
+  `outline_html: null`.
 - **No anon INSERT/UPDATE/DELETE anywhere.** All writes go through Route
   Handlers using the service role key, gated by `PRESENTER_KEY`.
 - The browser can only read; advancing a slide is a server call that proves it
