@@ -10,6 +10,14 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
 
+## Gifts Worth Giving, Lesson 1 — The Gift of Perspective announced (2026-12-02, NOT deployed)
+- New December series `gifts-worth-giving` (series art = Joe's "Gifts Worth Giving Sermon Background").
+  Lesson 1 (Dec 6): title slide `public/sermons/the-gift-of-perspective/title-slide.jpg`; hook,
+  teaser, thesis from the Dec 6 bulletin article, word for word. **No key verse** (Joe hasn't named one).
+- Joe's files: sermon-framework `sermons/012-Gifts-Worth-Giving/`. Slides also exist for
+  Dec 20 (The Gift of Hope) and Dec 27 (The Gift of Remembrance); Dec 13 title unknown. Not added yet.
+- After deploy: `node scripts/sync-sermons.mjs` (image must be on the server first).
+
 ## Watch page + assistant on the homepage (2026-12-02, NOT deployed yet)
 - `/watch` (nav "Watch"): only sermons with video; "Ask about it" → `/ask?about=<slug>`.
 - /sermons cards show Video / Handouts tags; "Just the videos" link at the top.

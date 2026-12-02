@@ -890,7 +890,27 @@ const theFamilyBusiness: SermonDetail = {
   ],
 };
 
+// December 2026 series. Lesson 1 announced from Joe's Dec 6 bulletin article + his title slide.
+// No key verse yet (Joe hasn't named one). Later lessons get added as their titles are confirmed.
+const giftsSeries: SeriesRef = {
+  slug: "gifts-worth-giving",
+  title: "Gifts Worth Giving",
+  scripture_ref: null,
+  tagline: "Some of the most meaningful gifts cannot be wrapped.",
+  artwork_url: "/series/gifts-worth-giving/artwork.jpg",
+};
+
+const theGiftOfPerspective: SermonDetail = {
+  ...upcomingLesson(15, "the-gift-of-perspective", "The Gift of Perspective", "2026-12-06", 1),
+  thesis: "Helping others see what they have yet to discover.",
+  hook: "What might we discover if we learned to see things a little more like Jesus does?",
+  teaser: "Sometimes the greatest change in our lives begins not with a change in our circumstances, but with a change in how we see them.",
+  artwork_url: "/sermons/the-gift-of-perspective/title-slide.jpg",
+  series: giftsSeries,
+};
+
 export const seedSermons: SermonDetail[] = [
+  theGiftOfPerspective,
   theFamilyBusiness,
   thankfulToBeHis,
   learningToLoveLikeFamily,
