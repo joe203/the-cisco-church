@@ -160,11 +160,27 @@ static pages or `revalidate` where this can be avoided.
   the full outline/transcript — it can be misused): every excerpt is checked word
   for word and capped at 45 words, and an answer that copies 22+ words in a row
   from the notes is replaced (`lib/assistant/answer.ts`). Model `claude-opus-5-5`,
-  effort low, prompt-cached. Every question is saved WITHOUT anything about who
+  effort low, prompt-cached. **Keep AI use low** (Joe, 2026-12-01): the page opens
+  with "We're here to help" + quick-answer buttons (`lib/assistant/ready.ts`) built
+  from site data with NO model call, shown instantly; a short typed question that
+  means one of them (address, phone…) gets the same answer; a repeated first
+  question reuses its answer for 30 min. Only the rest reach the model. Every question is saved WITHOUT anything about who
   asked to `cisco_assistant_questions` (migration 036, service-role only); admins
   read them at `/staff/questions`. Abuse brake: 20/10 min + 80/day per IP, global
   pause after 120 in 10 min (`lib/assistant/guard.ts`). Not a chat widget, no
   floating bubble, no general Bible Q&A or counseling — it points to Joe.
+  Each answer carries a `need` (belief/study/prayer/pastoral/practical/crisis)
+  that picks the "talk with someone" card; belief questions are answered only
+  from site material (never general doctrine) and collected at
+  `/staff/questions?show=belief` so Joe can make short videos on them.
+  `/ask?about=<slug>` = questions about one sermon (opened from /watch);
+  `/ask?q=<topic>` opens a quick answer (the homepage "We're here to help" band,
+  `components/sections/HelpBand.tsx`, right after the service band).
+
+- **Watch** (`/watch`, added 2026-12-02 at Joe's request; in the main nav): only
+  sermons that really have video, newest first — nobody hunts or finds a missing
+  video. Each invites "Ask about it" (→ /ask?about=). Sermon cards on /sermons
+  show Video / Handouts tags.
 
 **Explicitly out of scope — do not build, do not suggest:**
 - About / staff / leadership / ministries / calendar pages (an **events page**
@@ -190,6 +206,8 @@ If a request seems to need one of these, **stop and ask Joe**.
 /slides/[deck]/controls  presenter controls (PRESENTER_KEY gated)
 /api/deck/[deck]/state   POST — presenter writes, server-side only
 /downloads               printable handouts dashboard (guides, notes, verses, quotes)
+/watch                   every sermon that has video, newest first
+/ask                     church assistant (?about=<slug>, ?q=<quick-answer id>)
 /bulletin                this week's bulletin (newest published, live the moment it's published; never dated past the upcoming Sunday)
 /bulletin/[date]         a past bulletin;  /bulletin/archive  the list
 /staff                   dashboard (staff only) — also /staff/login, /staff/people (admin)

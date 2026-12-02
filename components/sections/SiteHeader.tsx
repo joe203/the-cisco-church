@@ -41,6 +41,9 @@ export function SiteHeader() {
           <Link href="/sermons" className={`eyebrow link-under ${linkTone}`}>
             Sermons
           </Link>
+          <Link href="/watch" className={`eyebrow link-under ${linkTone}`}>
+            Watch
+          </Link>
           <Link href="/downloads" className={`eyebrow link-under ${linkTone}`}>
             Downloads
           </Link>

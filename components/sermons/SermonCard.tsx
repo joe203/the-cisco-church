@@ -8,13 +8,15 @@ type SermonCardProps = {
   sermon: Sermon;
   /** Marks the visually dominant card in an asymmetric grid. */
   featured?: boolean;
+  /** What the lesson has, e.g. ["Video", "Handouts"] — shown so nobody has to click in to find out. */
+  has?: string[];
 };
 
 /**
  * A sermon card responsive to its slot, not the viewport (@container):
  * in a wide slot it lays out horizontally, in a narrow one it stacks.
  */
-export function SermonCard({ sermon, featured = false }: SermonCardProps) {
+export function SermonCard({ sermon, featured = false, has = [] }: SermonCardProps) {
   return (
     <div className="@container h-full">
       <Link
@@ -46,6 +48,20 @@ export function SermonCard({ sermon, featured = false }: SermonCardProps) {
             </h3>
             {sermon.thesis && (
               <p className="mt-2.5 text-[0.95rem] italic text-ink/72">{sermon.thesis}</p>
+            )}
+            {has.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="On this lesson’s page">
+                {has.map((h) => (
+                  <li
+                    key={h}
+                    className={`rounded-full px-2.5 py-0.5 text-[0.8rem] font-semibold ${
+                      h === "Video" ? "bg-coral text-white" : "bg-teal/10 text-deepsea"
+                    }`}
+                  >
+                    {h}
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
           <p className="eyebrow text-coral">

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SermonCard } from "@/components/sermons/SermonCard";
 import { getSermonList } from "@/lib/data";
-import { isAnnounced } from "@/lib/series";
+import { getSermonDownloads } from "@/lib/downloads";
+import { watchLink } from "@/lib/video";
+import { isAnnounced, isReleased } from "@/lib/series";
 
 export const metadata: Metadata = {
   title: "Sermons",
@@ -12,6 +14,13 @@ export const metadata: Metadata = {
 
 export default async function SermonsPage() {
   const sermons = (await getSermonList()).filter((s) => isAnnounced(s));
+  const withHandouts = new Set(
+    (await getSermonDownloads()).filter((d) => d.pieces.length > 0).map((d) => d.sermon.slug),
+  );
+  const has = (s: (typeof sermons)[number]) => {
+    if (!isReleased(s)) return ["Coming up"];
+    return [watchLink(s) && "Video", withHandouts.has(s.slug) && "Handouts"].filter((x): x is string => Boolean(x));
+  };
 
   const byYear = new Map<number, typeof sermons>();
   for (const sermon of sermons) {
@@ -31,7 +40,14 @@ export default async function SermonsPage() {
           Every lesson preached here, newest first — with the slides, guide,
           and recording wherever they exist. Missed a Sunday? Catch up here.
         </p>
-        <p className="mt-4 text-[1.02rem] text-ink/70">
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[1.02rem] text-ink/70">
+          <Link
+            href="/watch"
+            className="font-semibold text-coral underline decoration-coral/35 underline-offset-4 transition-colors duration-300 hover:text-clay hover:decoration-clay active:text-clay"
+          >
+            Just the videos
+          </Link>
+          <span>
           Looking for a topic?{" "}
           <Link
             href="/ask"
@@ -39,6 +55,7 @@ export default async function SermonsPage() {
           >
             Ask the church assistant
           </Link>
+          </span>
         </p>
 
         {years.map((year) => (
@@ -50,7 +67,7 @@ export default async function SermonsPage() {
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               {byYear.get(year)!.map((sermon) => (
                 <div key={sermon.id} className="reveal">
-                  <SermonCard sermon={sermon} />
+                  <SermonCard sermon={sermon} has={has(sermon)} />
                 </div>
               ))}
             </div>

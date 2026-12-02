@@ -15,7 +15,18 @@ type Row = {
   sermon_slugs: string[];
   outcome: string;
   follow_up: boolean;
+  metadata: { need?: string; about?: string } | null;
   created_at: string;
+};
+
+/** The kind of help the assistant judged a question to need (lib/assistant/answer.ts). */
+const NEED: Record<string, string> = {
+  belief: "About what we believe",
+  study: "Wants to study / be baptized",
+  prayer: "Prayer request",
+  pastoral: "Personal / pastoral",
+  practical: "Practical help",
+  crisis: "Possible crisis",
 };
 
 const when = (iso: string) =>
@@ -39,7 +50,8 @@ function lastWeek(rows: Row[]): number {
 }
 
 /** What people ask the church assistant (/ask), newest first. Admins only. */
-export default async function QuestionsPage() {
+export default async function QuestionsPage({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
+  const beliefOnly = (await searchParams).show === "belief";
   const staff = await getStaff();
   if (!staff) redirect("/staff/login");
   if (staff.role !== "admin") redirect("/staff");
@@ -48,11 +60,13 @@ export default async function QuestionsPage() {
   const { data, error } = db
     ? await db
         .from("cisco_assistant_questions")
-        .select("id, question, answer, sermon_slugs, outcome, follow_up, created_at")
+        .select("id, question, answer, sermon_slugs, outcome, follow_up, metadata, created_at")
         .order("created_at", { ascending: false })
         .limit(500)
     : { data: null, error: true };
-  const rows = (data as Row[] | null) ?? [];
+  const all = (data as Row[] | null) ?? [];
+  const beliefCount = all.filter((r) => r.metadata?.need === "belief").length;
+  const rows = beliefOnly ? all.filter((r) => r.metadata?.need === "belief") : all;
   const week = lastWeek(rows);
 
   return (
@@ -70,6 +84,30 @@ export default async function QuestionsPage() {
           )}
         </p>
 
+        <p className="mt-6 flex flex-wrap gap-2.5 text-[0.95rem]">
+          {[
+            { href: "/staff/questions", label: "All questions", on: !beliefOnly },
+            { href: "/staff/questions?show=belief", label: `About what we believe (${beliefCount})`, on: beliefOnly },
+          ].map((tab) => (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              aria-current={tab.on ? "page" : undefined}
+              className={`rounded-full px-4 py-2 font-semibold transition-colors duration-300 active:opacity-80 ${
+                tab.on ? "bg-ink text-cloud" : "bg-white text-teal shadow-panel-light hover:text-deepsea"
+              }`}
+            >
+              {tab.label}
+            </Link>
+          ))}
+        </p>
+        {beliefOnly && (
+          <p className="mt-3 max-w-[60ch] text-[0.95rem] text-ink/70">
+            Questions about what we believe — ideas for short videos. Once a video is made, the assistant can point
+            people to it.
+          </p>
+        )}
+
         {error && !data ? (
           <p className="mt-10 text-clay">The questions couldn’t be loaded just now. Try again in a minute.</p>
         ) : rows.length === 0 ? (
@@ -85,6 +123,15 @@ export default async function QuestionsPage() {
                     {r.follow_up ? " · follow-up" : ""}
                   </p>
                 </div>
+                {r.metadata?.need && NEED[r.metadata.need] && (
+                  <p className={`mt-2 text-[0.9rem] font-semibold ${r.metadata.need === "crisis" ? "text-clay" : "text-deepsea"}`}>
+                    {NEED[r.metadata.need]}
+                    {r.metadata.about ? ` · asked about ${r.metadata.about.replace(/-/g, " ")}` : ""}
+                  </p>
+                )}
+                {r.outcome === "ready" && (
+                  <p className="mt-2 text-[0.9rem] font-semibold text-teal">Quick answer (no AI)</p>
+                )}
                 {OUTCOME[r.outcome] && (
                   <p className="mt-2 text-[0.9rem] font-semibold text-clay">{OUTCOME[r.outcome]}</p>
                 )}

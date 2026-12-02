@@ -1,8 +1,28 @@
 # CURRENT_STATUS — TheCiscoChurch.org
-Updated: 2026-12-01 · Read this first when starting a new session.
+Updated: 2026-12-02 · Read this first when starting a new session.
 
+
+## TO DO (Joe, 2026-12-02)
+- **Beliefs and core values page** — who we are, for visitors. Not built; Joe to write the
+  content. Once it exists, add it to the assistant's material (`lib/assistant/knowledge.ts`) so
+  belief questions get real answers instead of "a page about what we believe is being written."
+  (Core values already exist for members in `lib/together/values.ts` — Joe decides what's public.)
+- **Short videos on common belief questions** — Joe records them from the questions collected at
+  /staff/questions → "About what we believe"; then the assistant points people to each video.
+
+## Watch page + assistant on the homepage (2026-12-02, NOT deployed yet)
+- `/watch` (nav "Watch"): only sermons with video; "Ask about it" → `/ask?about=<slug>`.
+- /sermons cards show Video / Handouts tags; "Just the videos" link at the top.
+- Homepage: `HelpBand` after the service band — 4 quick-answer buttons → `/ask?q=<id>`.
+- Assistant: full video list → /watch; per-sermon questions; `need` → tailored help card
+  (crisis = 988/911 first); `/staff/questions?show=belief` filter.
 
 ## Church assistant — /ask (built + deployed 2026-12-01)
+
+- **Reworded + quick answers (2026-12-01, NOT deployed yet):** headline "We're here to help.";
+  7 tap-to-answer questions from `lib/assistant/ready.ts` (no AI, instant; logged as outcome
+  `ready`, shown as "Quick answer (no AI)" at /staff/questions). Typed matches + 30-min repeat
+  cache also skip the model.
 
 - Public page, "Ask" in the main nav + a link on /sermons + sitemap. See CLAUDE.md scope fence.
 - Files: `lib/assistant/{knowledge,answer,guard}.ts`, `app/api/assistant/route.ts`,

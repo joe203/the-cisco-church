@@ -1,3 +1,4 @@
+import { HelpBand } from "@/components/sections/HelpBand";
 import { Hero } from "@/components/sections/Hero";
 import { SermonSpotlight } from "@/components/sections/SermonSpotlight";
 import { ServiceBand } from "@/components/sections/ServiceBand";
@@ -16,6 +17,7 @@ export default async function HomePage() {
     <>
       <Hero featured={spotlight?.sermon ?? null} />
       <ServiceBand />
+      <HelpBand />
       {spotlight && <SermonSpotlight spotlight={spotlight} pieces={downloads?.pieces ?? []} lessons={lessons} />}
       <Welcome />
     </>

@@ -32,7 +32,11 @@ const Reply = z.object({
   excerpts: z.array(z.object({ slug: z.string(), text: z.string() })),
   show_visit: z.boolean(),
   show_contact: z.boolean(),
+  need: z.enum(["none", "belief", "study", "prayer", "pastoral", "practical", "crisis"]),
 });
+
+/** What kind of help the person needs — decides which "talk with someone" card they see. */
+export type Need = z.infer<typeof Reply>["need"];
 
 const INSTRUCTIONS = `You are the church assistant on the website of the Cisco Church in Cisco, Texas. Visitors and members ask you about the church (times, place, what Sunday is like, events, who to contact) and about the sermons posted on the site — which ones exist, what is available for each (video, slides, handouts), and what Preacher Joe has taught on a topic.
 
@@ -44,6 +48,16 @@ How to answer:
 - excerpts: up to 3 short excerpts (one or two sentences, under 40 words each) that show what Preacher Joe said on the topic. Each must be copied EXACTLY, word for word, from that sermon's points, standout lines, summary or preaching notes, and its slug must be one you listed in sermons. Prefer the standout lines and points. Only for topic questions; empty otherwise.
 - show_visit: true when they ask when or where the church meets, or how to visit.
 - show_contact: true when they should reach a person: something you can't answer, pastoral needs, prayer requests, baptism, weddings, funerals, benevolence, or anything personal.
+- need: what kind of help this is, so they're pointed to the right person —
+  "belief": a question about what this church believes or practices, or a Bible question about who we are (baptism, the Lord's Supper, worship, salvation, who can take part);
+  "study": they'd like to study the Bible with someone, or ask about being baptized or becoming a Christian;
+  "prayer": a prayer request;
+  "pastoral": something personal or hard — grief, marriage, family, doubt, struggles — or a wedding or funeral;
+  "practical": practical help (food, bills, a ride, benevolence);
+  "crisis": they may be in danger or thinking of harming themselves or someone else;
+  "none": anything else.
+
+Questions about what we believe: we want people to understand who we are, not to get a Bible study from you. Answer in a sentence or two from the material — what a Sunday is like, and what Preacher Joe has preached — and point to the sermons that touch it. If the material doesn't cover it, say so plainly and warmly: a page about what we believe is being written, and Preacher Joe would be glad to talk it over. Never fill gaps from general knowledge of churches or doctrine, and never argue a position.
 
 What is available for a sermon is stated in its "Available on the website" line — trust it exactly. If a sermon has no video, say so; don't suggest one exists. A sermon marked "not preached yet" has only its title, date and teaser; say it's coming and that its materials appear once it has been preached.
 
@@ -56,7 +70,10 @@ export type AssistantReply = {
   answer: string;
   sermons: SermonCard[];
   excerpts: ExcerptOut[];
+  /** Page links shown under the answer (quick answers use these). */
+  links: { label: string; href: string }[];
   visit: boolean;
+  need: Need;
   contact: boolean;
 };
 
@@ -88,8 +105,26 @@ function cleanExcerpt(text: string): string {
     .replace(/\s+/g, " ");
 }
 
-export async function askAssistant(question: string, history: Turn[], today: string): Promise<AskResult> {
+/**
+ * The same first question asked again the same day gets the answer already
+ * given, without asking the model again. Held 30 minutes so sermon updates
+ * still show up; follow-up questions (with history) are never cached.
+ */
+const REPEAT_MS = 30 * 60_000;
+const g = globalThis as unknown as { __assistantRepeats?: Map<string, { at: number; reply: AssistantReply }> };
+const repeats = (g.__assistantRepeats ??= new Map());
+
+export async function askAssistant(
+  question: string,
+  history: Turn[],
+  today: string,
+  about: string | null = null,
+): Promise<AskResult & { repeat?: boolean }> {
   if (!assistantConfigured()) return { ok: false, reason: "not-configured" };
+  const key = history.length === 0 ? `${today}|${about ?? ""}|${normalize(question)}` : null;
+  const hit = key ? repeats.get(key) : undefined;
+  if (hit && Date.now() - hit.at < REPEAT_MS) return { ok: true, reply: hit.reply, repeat: true };
+
   const knowledge = await getKnowledge();
 
   const messages: Anthropic.Beta.BetaMessageParam[] = [];
@@ -97,7 +132,11 @@ export async function askAssistant(question: string, history: Turn[], today: str
     messages.push({ role: "user", content: turn.question });
     messages.push({ role: "assistant", content: turn.answer });
   }
-  messages.push({ role: "user", content: `(Today is ${today}.)\n\n${question}` });
+  const aboutCard = about ? knowledge.cards.get(about) : undefined;
+  const context = aboutCard
+    ? ` They are asking from the page for the sermon "${aboutCard.title}" (slug: ${aboutCard.slug}); unless they clearly mean something else, the question is about that sermon — answer from its material and list its slug first in sermons.`
+    : "";
+  messages.push({ role: "user", content: `(Today is ${today}.${context})\n\n${question}` });
 
   const client = new Anthropic();
   let response;
@@ -147,8 +186,18 @@ export async function askAssistant(question: string, history: Turn[], today: str
       : `I'm not able to help with that one here. The church office can: ${site.phone ?? site.email ?? ""}.`;
   }
 
-  return {
-    ok: true,
-    reply: { answer, sermons, excerpts, visit: parsed.show_visit, contact: parsed.show_contact },
+  const reply: AssistantReply = {
+    answer,
+    sermons,
+    excerpts,
+    links: [],
+    visit: parsed.show_visit,
+    contact: parsed.show_contact || parsed.need !== "none",
+    need: parsed.need,
   };
+  if (key) {
+    if (repeats.size > 500) repeats.clear();
+    repeats.set(key, { at: Date.now(), reply });
+  }
+  return { ok: true, reply };
 }
