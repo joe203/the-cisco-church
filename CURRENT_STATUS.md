@@ -10,6 +10,16 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
 
+## The Gift of Perspective — deck + handouts, held until Sunday (2026-12-04, NOT deployed yet)
+- From Joe's "Gifts Worth Giving - lsn 01 fnl" notes + his 16 slides. Deck `the-gift-of-perspective`
+  (`seed-deck-16`), `public/sermons/the-gift-of-perspective/slides/01–16.jpg`; presenter outlines =
+  that stretch of the notes. 6 short points; reflection guide (6 questions = MY DRAFTS), sermon
+  handout, quotes (his 3 "Gold Nugget" lines, word for word). PDFs in `public/downloads/the-gift-of-perspective/`.
+- Sermon page "Take it with you" now has a **Handouts → Read them online** card to /gift01
+  (`onlineHandouts` in `lib/downloads.ts`).
+- Still no key verse (Joe hasn't named one). No photo of Joe's dad slide ("Show picture of Dad").
+- After deploy: `node scripts/sync-sermons.mjs`.
+
 ## /gift01 — Lesson 1 handouts as a web page (tabs + share form) — LIVE 2026-12-04
 - Joe's 6-page handout "Seeing the Bigger Picture" (The Gift of Perspective, Dec 6) as a reading
   page: `app/(site)/gift01/page.tsx`, his wording unchanged (page 3 uses his revised "God Dwells

@@ -5,7 +5,7 @@ import { DeckViewer } from "@/components/sermons/DeckViewer";
 import { SeriesStrip } from "@/components/sermons/SeriesStrip";
 import { SermonArtwork } from "@/components/sermons/SermonArtwork";
 import { getDeck, getSeriesLessons, getSermonDetail } from "@/lib/data";
-import { getSermonPieces, pieceMeta, type Piece } from "@/lib/downloads";
+import { getSermonPieces, onlineHandouts, pieceMeta, type Piece } from "@/lib/downloads";
 import { formatDate } from "@/lib/format";
 import { isAnnounced, isReleased, seriesLabel, todayInCisco } from "@/lib/series";
 import type { SermonDetail } from "@/lib/types";
@@ -49,6 +49,7 @@ function buildResources(sermon: SermonDetail, pieces: Piece[]) {
       external: watch?.external ?? true,
     },
     { url: sermon.podcast_url, action: "Listen", detail: "Audio of this lesson", external: true },
+    { url: onlineHandouts[sermon.slug] ?? null, action: "Handouts", detail: "Read them online", external: false },
     ...pieces.map((piece) => ({ url: piece.url, action: pieceMeta[piece.kind].label, detail: "PDF · print or save", external: true })),
     { url: sermon.pdf_url, action: "Slides", detail: "Slides as PDF", external: true },
   ].filter((r): r is { url: string; action: string; detail: string; external: boolean } => Boolean(r.url));

@@ -57,6 +57,11 @@ export function canBuildPiece(sermon: SermonDetail, piece: PrintPiece): boolean 
   return sermon.points.length > 0;
 }
 
+/** Lessons whose printed handouts also live as a page to read online (e.g. /gift01). */
+export const onlineHandouts: Record<string, string> = {
+  "the-gift-of-perspective": "/gift01",
+};
+
 export function pieceUrl(slug: string, piece: PrintPiece): string {
   return `/downloads/${slug}/${piece}.pdf`;
 }

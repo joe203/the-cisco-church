@@ -907,6 +907,61 @@ const theGiftOfPerspective: SermonDetail = {
   teaser: "Sometimes the greatest change in our lives begins not with a change in our circumstances, but with a change in how we see them.",
   artwork_url: "/sermons/the-gift-of-perspective/title-slide.jpg",
   series: giftsSeries,
+  // Deck + handouts from Joe's "Gifts Worth Giving - lsn 01 fnl" notes + his 16 slides (2026-12-04).
+  // Held until Sunday (isReleased). Quotes = his three "Gold Nugget" lines, word for word.
+  // Guide questions are drafts for Joe to check.
+  deck_slug: "the-gift-of-perspective",
+  nuggets: [
+    "We can become so committed to what we believe about God that we stop allowing God to teach us.",
+    "The building is where the believers gather. The people are where God dwells.",
+    "We must never compromise God’s truth, but we must always be willing to reconsider our understanding of it.",
+  ],
+  guide_questions: [
+    "Think of something you were sure about before you saw it from the inside — school, parenting, a job. What changed your mind?",
+    "Read Mark 3:1–6. The religious leaders were so committed to their understanding of the Sabbath that they missed the goodness of healing a man. Where could a firmly held view keep us from seeing what God is doing?",
+    "Read John 4:19–24 and 1 Corinthians 3:16–17. If the people are where God dwells, how does that change the way you think about “going to church”?",
+    "Read 1 Peter 4:10. Tools are not the mission; they help us accomplish the mission. What tools has God put in our hands — talents, money, technology, our building? Are we ever more attached to a tool than to the purpose it serves?",
+    "Read 1 Corinthians 10:23–24, 31–33. Does it violate a biblical teaching? Is it beneficial? Does it help us accomplish our mission? Which of these questions is hardest for you to ask honestly, and why?",
+    "Read Proverbs 18:13, 17 and James 1:19. Before you criticize a decision someone has made, how could you give them the chance to help you understand it? Who might need that from you this week?",
+  ],
+  points: [
+    {
+      position: 1,
+      title: "We Don’t Always Know What We Think We Know",
+      label: "Opening",
+      body: "Not knowing what you don’t know. Becoming loyal to previous conclusions. Judging something without understanding it from the inside.",
+    },
+    {
+      position: 2,
+      title: "God Has Always Been Helping Us See More Clearly",
+      label: "John 1:18 · Mark 3:1–6",
+      body: "Jesus was not abandoning God’s truth. He was correcting people’s understanding of it.",
+    },
+    {
+      position: 3,
+      title: "From the Temple to the People",
+      label: "1 Corinthians 3:16–17 · Ephesians 2:19–22",
+      body: "The building is where the believers gather. The people are where God dwells.",
+    },
+    {
+      position: 4,
+      title: "Buildings Are Tools for the Kingdom",
+      label: "1 Peter 4:10",
+      body: "Tools are not the mission; they help us accomplish the mission.",
+    },
+    {
+      position: 5,
+      title: "There Are Biblical Boundaries",
+      label: "1 Corinthians 10:23–24, 31–33",
+      body: "Flexibility does not mean abandoning biblical standards.",
+    },
+    {
+      position: 6,
+      title: "Give One Another This Gift",
+      label: "Proverbs 18:17 · James 1:19",
+      body: "Understanding someone’s perspective does not obligate you to agree with them, but it may change how you respond to them.",
+    },
+  ],
 };
 
 // Lessons 2–3 announced from Joe's Dec 20 + Dec 27 bulletin articles (word for word) + his title slides.
@@ -2657,6 +2712,108 @@ const theFamilyBusinessSlides: SeedSlideInput[] = [
   },
 ];
 
+// Gifts Worth Giving, Lesson 1 deck — Joe's 16 slides (Dec 6), title first, in the order of
+// his notes. Each slide's presenter outline is that stretch of the notes.
+const P = "the-gift-of-perspective";
+const theGiftOfPerspectiveSlides: SeedSlideInput[] = [
+  {
+    position: 1,
+    html: imageSlide(P, 1, "The Gift of Perspective: Seeing the Bigger Picture."),
+    outline_html: "<p><strong>Gifts Worth Giving — Lesson 1: The Gift of Perspective</strong></p><p><strong>Central idea:</strong> One of the greatest gifts we can give another person is to help them see something they have not yet learned to see.</p><p>&ndash; Do you recall all the things you knew before you went to school?<br>&ndash; In fact, school was a waste of your time.</p>",
+    notes: null,
+  },
+  {
+    position: 2,
+    html: imageSlide(P, 2, "Opening: We don’t always know what we think we know."),
+    outline_html: "<p><strong>Opening: We Don’t Always Know What We Think We Know</strong> <em>(4 minutes)</em></p><p><strong>The high school student</strong> <em>(Not knowing what you don’t know.)</em><br>&bull; Your experience teaching in rural communities.<br>&bull; Students questioning the relevance of education.<br>&bull; They already know what they want to do with their lives.<br>&bull; They believe they know enough to make that decision.</p><p><strong>The couple preparing to become parents</strong> <em>(Becoming loyal to previous conclusions.)</em><br>&bull; Reading books, attending workshops and developing parenting philosophies.<br>&bull; Making decisions before experiencing parenthood.<br>&bull; Eventually having children and encountering realities they had not anticipated.<br>&bull; Remaining committed to their original conclusions.</p><p><strong>The convenience store job</strong> <em>(Judging something without understanding it from the inside.)</em><br>&bull; Your experience attending Bible college.<br>&bull; From the outside, it appeared to be a relatively easy job.<br>&bull; Once employed, you discovered everything involved in operating the store.<br>&bull; Stocking shelves, cleaning, serving customers and managing responsibilities.</p>",
+    notes: null,
+  },
+  {
+    position: 3,
+    html: imageSlide(P, 3, "In fact, spiritual maturity is learning to give the things of God the importance that God gives them."),
+    outline_html: "<p><strong>2. God Has Always Been Helping Us To See More Clearly</strong></p><p><strong>In fact, spiritual maturity is learning to give the things of God the importance that God gives them.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 4,
+    html: imageSlide(P, 4, "God’s message and intentions are undeniable. Moses, Exodus 31:18: God provides written instruction. The prophets, Jeremiah 7:3–11: practices disconnected from righteous living. Jesus, John 1:18 and John 14:8–9: comes to make the Father known."),
+    outline_html: "<p><strong>God’s message and intentions are undeniable.</strong></p><p>&bull; <strong>Moses — Exodus 31:18:</strong> God provides written instruction.<br>&bull; <strong>The prophets — Jeremiah 7:3–11:</strong> God challenges people whose religious practices have become disconnected from righteous living.<br>&bull; <strong>Jesus — John 1:18:</strong> Jesus comes to make the Father known.<br>&bull; <strong>John 14:8–9:</strong> Jesus tells Philip that anyone who has seen Him has seen the Father.</p><p>Jesus didn’t simply come to give humanity more religious information. He came to reveal the Father and demonstrate what <strong>godliness actually looks like</strong>.</p>",
+    notes: null,
+  },
+  {
+    position: 5,
+    html: imageSlide(P, 5, "What is a perspective? A way of seeing and/or understanding something. Truth doesn’t change but my understanding of it can."),
+    outline_html: "<p><strong>Jesus challenged established perspectives</strong></p><p><strong>What is a perspective?</strong><br>&ndash; A way of seeing and/or understanding something.<br>&nbsp;&nbsp;&ndash; What I think is right/wrong.<br>&nbsp;&nbsp;&ndash; What I understand to be true; <strong>truth doesn’t change</strong> but my understanding of it can.<br>&nbsp;&nbsp;&ndash; Discerning hinges on perspective.<br>&ndash; Having various perspectives allows you to see a situation from different points of view.<br>&nbsp;&nbsp;&ndash; In reality, we better minister by understanding their perspective on a given problem or issue.<br>&nbsp;&nbsp;&ndash; <strong>Jesus became human in order to</strong> relate to what it means to be human, to know temptation, to have to exercise discipline, compassion, to study, to learn, etc.<br>&nbsp;&nbsp;&ndash; Jesus did not challenge us to live a life He was unwilling to live Himself.<br>&ndash; A godly perspective moves you to do God’s will in spite of other people’s preference.<br>&nbsp;&nbsp;&ndash; Jesus said, “Woe to you when everyone speaks well of you…” — Luke 6:26<br>&nbsp;&nbsp;&ndash; When others don’t understand you, you may get criticized.</p><p><strong>Matthew 9:10–13 — Eating with sinners.</strong> The religious leaders questioned why Jesus associated with certain people.<br>&ndash; Jesus responded by emphasizing mercy rather than sacrifice.<br>&ndash; If religious people can’t get it right, then how can we be the light?</p><p><strong>Mark 3:1–6 — Healing on the Sabbath.</strong> The religious leaders were so committed to their understanding of the Sabbath that they struggled to recognize the goodness of healing a man.</p><p>Notice that <strong>Jesus was not abandoning God’s truth. He was correcting people’s understanding of it.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 6,
+    html: imageSlide(P, 6, "We can become so committed to what we believe about God that we stop allowing God to teach us."),
+    outline_html: "<p><strong>Gold Nugget: We can become so committed to what we believe about God that we stop allowing God to teach us.</strong></p><p>&ndash; Truth is the foundation for a healthy perspective. <strong>John 8:31–32</strong><br>&ndash; Jesus was helping people break free from perspectives that kept them from fully understanding God.</p>",
+    notes: null,
+  },
+  {
+    position: 7,
+    html: imageSlide(P, 7, "Changing our perspective: from the temple to the people. Exodus 25:8, 1 Kings 8:10–11, 27, John 4:19–24, Matthew 27:50–51, Acts 17:24, 1 Corinthians 3:16–17, Ephesians 2:19–22."),
+    outline_html: "<p><strong>3. Truth Leads To Understanding The Difference Between What Is Sacred and What Is Useful</strong></p><p><em>Changing our perspective</em> — <strong>A. From the temple to the people</strong></p><p>&bull; <strong>Exodus 25:8</strong> — God instructs Israel to build a sanctuary.<br>&bull; <strong>1 Kings 8:10–11, 27</strong> — God’s glory fills the temple, although no building can contain Him.<br>&bull; <strong>John 4:19–24</strong> — Jesus shifts the emphasis from the location of worship to worshiping in spirit and truth.<br>&bull; <strong>Matthew 27:50–51</strong> — The temple curtain is torn in two. <strong>What once required restricted access, Jesus opened to all who come to God through Him.</strong><br>&bull; <strong>Acts 17:24</strong> — God does not dwell in temples built by human hands.<br>&bull; <strong>1 Corinthians 3:16–17</strong> — God’s people are His temple. His Spirit lives in us.<br>&bull; <strong>Ephesians 2:19–22</strong> — We are being built together into a dwelling place for God.</p>",
+    notes: null,
+  },
+  {
+    position: 8,
+    html: imageSlide(P, 8, "The building is where the believers gather. The people are where God dwells."),
+    outline_html: "<p>The New Testament does not designate Christian meeting places as sacred in the same sense as the Old Testament temple.</p><p><strong>Gold Nugget: The building is where the believers gather. The PEOPLE are where God dwells.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 9,
+    html: imageSlide(P, 9, "At best, buildings where Christians meet are tools to be used in the kingdom. Different purposes. Properly or improperly. More effective. Not the mission. The purpose they serve."),
+    outline_html: "<p><strong>B. At best, buildings where Christians meet are tools to be used in the kingdom.</strong></p><p><em>Physical illustration — Home Depot tools:</em> hammer, cordless drill, level, tape measure, circular saw.</p><p>&bull; Different tools serve <strong>different purposes</strong>.<br>&bull; Tools can be used <strong>properly</strong> or <strong>improperly</strong>.<br>&bull; Better tools can help us become <strong>more effective</strong>.<br>&bull; Tools are <strong>not the mission</strong>; they <strong>help us accomplish the mission</strong>.<br>&bull; We should never become more <strong>attached</strong> to our tools than to the <strong>purpose they serve</strong>.</p><p><strong>1 Peter 4:10</strong> — Use whatever gift you have received to serve others as faithful stewards of God’s grace.<br><strong>1 Corinthians 9:19–23</strong> — Paul’s willingness to adapt his approach in order to reach people.</p><p>Tools to include: our talents and abilities; our financial resources; our technology; community events and holidays; our church building; opportunities to connect with people.</p>",
+    notes: null,
+  },
+  {
+    position: 10,
+    html: imageSlide(P, 10, "1 Corinthians 10:23–24, 31–33. There are biblical boundaries. Scripture: Does it violate a biblical teaching? Does it align with God’s vision to reach people? Mission and purpose: Is it beneficial, does it move us in the right direction? Does it help us accomplish our mission? Does it help us maintain relevance?"),
+    outline_html: "<p><strong>C. There are biblical boundaries</strong></p><p>Flexibility does not mean abandoning biblical standards.</p><p><strong>1 Corinthians 10:23–24, 31–33</strong> (guiding passage)</p><p><strong>Scripture:</strong><br>&ndash; Does it violate a biblical teaching?<br>&ndash; Does it align with God’s vision to reach people?</p><p><strong>Mission and purpose:</strong><br>&ndash; Is it beneficial, does it move us in the right direction?<br>&ndash; Does it help us accomplish our mission?<br>&ndash; Does it help us maintain relevance?</p>",
+    notes: null,
+  },
+  {
+    position: 11,
+    html: imageSlide(P, 11, "We must never compromise God’s truth, but we must always be willing to reconsider our understanding of it."),
+    outline_html: "<p><strong>Gold Nugget: We must never compromise God’s truth, but we must always be willing to reconsider our understanding of it.</strong></p><p><strong>Handout #1</strong></p>",
+    notes: null,
+  },
+  {
+    position: 12,
+    html: imageSlide(P, 12, "Learning to give one another this gift. Proverbs 18:13: Answering before listening. Proverbs 18:17: The first account seems right until another perspective is heard. James 1:19: Be quick to listen and slow to speak and become angry."),
+    outline_html: "<p><strong>4. The Holiday Season, Give the Gift of Perspective</strong> <em>(6 minutes)</em></p><p>Now return to the three opening illustrations.</p><p><strong>The student:</strong> What could someone with greater experience help him see?<br><strong>The parents:</strong> Could they grow without feeling that they had betrayed their original convictions?<br><strong>The convenience store:</strong> How different might our judgments be if we understood what was happening behind the scenes?</p><p><strong>Learning to give one another this gift</strong><br><strong>Proverbs 18:13</strong> — Answering before listening.<br><strong>Proverbs 18:17</strong> — The first account seems right until another perspective is heard.<br><strong>James 1:19</strong> — Be quick to listen and slow to speak and become angry.</p><p>Before you criticize a decision someone has made, give them the opportunity to help you understand why they made it.</p>",
+    notes: null,
+  },
+  {
+    position: 13,
+    html: imageSlide(P, 13, "Understanding someone’s perspective does not obligate you to agree with them, but it may change how you respond to them."),
+    outline_html: "<p><strong>Understanding someone’s perspective does not obligate you to agree with them, but it may change how you respond to them.</strong></p><p><strong>Handout #2</strong></p><p>This lesson is not simply about gaining perspective; it is about establishing a healthier church culture.</p>",
+    notes: null,
+  },
+  {
+    position: 14,
+    html: imageSlide(P, 14, "Never become so committed to who you have been that you close the door to who you could become."),
+    outline_html: "<p><strong>CLOSING: God Puts Great Role Models All Around Us To Motivate Us To Embrace New Perspectives.</strong></p><p><strong>Conversations and observations can be a means of gaining perspective.</strong></p><p>In my family, we grew up with GM automobiles.<br>&ndash; So when I bought my first car, I only looked at Chevys.<br>&ndash; Ford meant, Found On Road Dead.</p><p>In my Dad’s last few years, he bought a Ford truck.<br>&ndash; It’s parked in the front yard.<br>&ndash; The color is “baby blue.”<br>&ndash; It’s long wheelbase.<br>&ndash; Nothing about that truck is right.</p><p>And he also enrolled in a class to study English.<br>&ndash; A man that only went to first grade for a few weeks enrolled to take a class at 80.<br>&ndash; I never asked him, but it’s possible that he bought the truck to go to class, which was 15 miles away in nearby Floresville, TX.</p><p>All my life I thought my Dad was locked in to Chevy, I thought he was done learning, that he would never speak English fluently.<br>&ndash; My perception of who he was, was only my perception, not his vision of what he wanted to accomplish.<br>&ndash; <strong>Show picture of Dad.</strong></p><p><strong>Never become so committed to who you have been that you close the door to who you could become.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 15,
+    html: imageSlide(P, 15, "Jesus came to show us: 1 the Father. 2 Righteousness. 3 Compassion. 4 What really matters to God and what doesn’t matter. 5 How to have a relationship with God over practicing religion. 6 God is not simply concerned with whether we are right, but with whether we are becoming righteous."),
+    outline_html: "<p><strong>Jesus came to show us…</strong></p><p>1. The Father<br>2. Righteousness<br>3. Compassion<br>4. What really matters to God and what doesn’t matter.<br>5. How to have a relationship with God over practicing religion.<br>6. <strong>God is not simply concerned with whether we are right, but with whether we are becoming righteous.</strong></p><p><strong>Handout #3</strong></p>",
+    notes: null,
+  },
+  {
+    position: 16,
+    html: imageSlide(P, 16, "Today, the greatest gift you can give this holiday season and all year long is the gift of perspective. Help people see more. Help people see beyond their own perspective. Help people discover the joy of having God as a Father."),
+    outline_html: "<p>Today, God wants <strong>YOU</strong> to have a healthy perspective of who He is and what being a disciple is all about.</p><p><strong>Today, the greatest gift you can give this holiday season and all year long is the gift of perspective.</strong><br>&ndash; Help people see more.<br>&ndash; Help people see beyond their own perspective.<br>&ndash; Help people discover the joy of having God as a Father.</p>",
+    notes: null,
+  },
+];
+
 function buildDeck(
   id: string,
   slug: string,
@@ -2695,6 +2852,7 @@ export const seedDecks: SeedDeckWithNotes[] = [
   buildDeck("seed-deck-6", "the-jesus-test", "The Jesus Test", "the-jesus-test", theJesusTestSlides),
   buildDeck("seed-deck-7", "ask-better-questions", "Ask Better Questions", "ask-better-questions", askBetterQuestionsSlides),
   buildDeck("seed-deck-8", "with-all-his-might", "With All His Might", "with-all-his-might", withAllHisMightSlides),
+  buildDeck("seed-deck-16", "the-gift-of-perspective", "The Gift of Perspective", "the-gift-of-perspective", theGiftOfPerspectiveSlides),
   buildDeck("seed-deck-15", "the-family-business", "The Family Business", "the-family-business", theFamilyBusinessSlides),
   buildDeck("seed-deck-14", "thankful-to-be-his", "Thankful to Be His", "thankful-to-be-his", thankfulToBeHisSlides),
   buildDeck("seed-deck-13", "learning-to-love-like-family", "Learning to Love Like Family", "learning-to-love-like-family", learningToLoveLikeFamilySlides),
