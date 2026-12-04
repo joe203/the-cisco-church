@@ -45,7 +45,7 @@ async function currentPart(searchParams: Props["searchParams"]): Promise<PartId>
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const id = await currentPart(searchParams);
   const part = parts.find((p) => p.id === id)!;
-  return { title: part.title, description: part.description };
+  return { title: part.title, description: part.description, robots: { index: false, follow: false } };
 }
 
 export default async function Gift01Page({ searchParams }: Props) {

@@ -49,7 +49,8 @@ function buildResources(sermon: SermonDetail, pieces: Piece[]) {
       external: watch?.external ?? true,
     },
     { url: sermon.podcast_url, action: "Listen", detail: "Audio of this lesson", external: true },
-    { url: onlineHandouts[sermon.slug] ?? null, action: "Handouts", detail: "Read them online", external: false },
+    // Joe (2026-12-04): the online handouts need the sermon's context — no link until its Sunday.
+    { url: isReleased(sermon) ? (onlineHandouts[sermon.slug] ?? null) : null, action: "Handouts", detail: "Read them online", external: false },
     ...pieces.map((piece) => ({ url: piece.url, action: pieceMeta[piece.kind].label, detail: "PDF · print or save", external: true })),
     { url: sermon.pdf_url, action: "Slides", detail: "Slides as PDF", external: true },
   ].filter((r): r is { url: string; action: string; detail: string; external: boolean } => Boolean(r.url));
