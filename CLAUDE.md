@@ -182,6 +182,10 @@ static pages or `revalidate` where this can be avoided.
   video. Each invites "Ask about it" (→ /ask?about=). Sermon cards on /sermons
   show Video / Handouts tags.
 
+- **Lesson handout pages** (`/gift01`, added 2026-12-04 at Joe's request): a printed sermon
+  handout laid out as a page to read online, Joe's wording unchanged. A tips page and ONE
+  feedback form for it are coming (`/gift01/tips`, `/gift01/feedback`) — not a forms system.
+
 **Explicitly out of scope — do not build, do not suggest:**
 - About / staff / leadership / ministries / calendar pages (an **events page**
   is now in scope — see below — but never a calendar)

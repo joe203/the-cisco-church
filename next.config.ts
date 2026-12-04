@@ -46,6 +46,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Lesson 1 handout page is /gift01. Catch the likely mistypes. Matching
+      // ignores case (so /GIFT1 works too) — never list a case variant of
+      // /gift01 itself here, it would redirect to itself forever.
+      ...["/gift1", "/gifto1", "/gift-01", "/perspective"].map((source) => ({
+        source,
+        destination: "/gift01",
+        permanent: false,
+      })),
       // The Oct 4 lesson was first published under the series title; it is
       // now "The Jesus Test", Lesson 1 of the Hold On to What Is Good series.
       {

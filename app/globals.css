@@ -515,3 +515,41 @@
     rgb(20 51 60 / 0.22) 0.3in
   );
 }
+
+/* /gift01 — reading progress bar (scroll timeline; hidden where unsupported) */
+.read-progress {
+  transform: scaleX(0);
+  opacity: 0;
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    opacity: 1;
+    animation: read-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes read-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-progress {
+    display: none;
+  }
+}
+
+/* /gift01 — chapter bar links */
+.chapter-link {
+  transition:
+    transform 0.3s var(--ease-spring),
+    opacity 0.3s var(--ease-spring);
+}
+.chapter-link:hover {
+  background-color: color-mix(in oklch, var(--color-teal), transparent 88%);
+  transform: translateY(-1px);
+}
+.chapter-link:active {
+  transform: translateY(0);
+  opacity: 0.8;
+}

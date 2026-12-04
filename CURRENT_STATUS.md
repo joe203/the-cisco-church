@@ -10,6 +10,15 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
 
+## /gift01 — Lesson 1 handout as a web page — LIVE 2026-12-04
+- Joe's 6-page handout "Seeing the Bigger Picture" (The Gift of Perspective, Dec 6) as a reading
+  page: `app/(site)/gift01/page.tsx`, his wording unchanged (page 3 uses his revised "God Dwells
+  in His People" paragraph). Sticky chapter bar + CSS scroll progress bar (`globals.css`).
+- Joe chose the name **gift01**. /gift1, /gifto1, /gift-01, /perspective redirect to it
+  (redirect matching ignores case — never add a case variant of /gift01 itself: it loops).
+- Still to come (Joe): **/gift01/tips** (tips for gaining perspective) and **/gift01/feedback**
+  (feedback on particular items — Joe is sending the items; who may use it is undecided).
+
 ## Gifts Worth Giving — Lessons 2–3 + "New series" on the homepage — LIVE 2026-12-04 (bcb4d4e), synced
 - Joe: 3 lessons only — Dec 6 Perspective, Dec 20 Hope, Dec 27 Remembrance. **No sermon Dec 13**
   (nothing posted for it; Dec 7–13 the homepage shows "Coming up" The Gift of Hope).
