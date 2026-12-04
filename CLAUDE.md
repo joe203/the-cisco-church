@@ -183,8 +183,9 @@ static pages or `revalidate` where this can be avoided.
   show Video / Handouts tags.
 
 - **Lesson handout pages** (`/gift01`, added 2026-12-04 at Joe's request): a printed sermon
-  handout laid out as a page to read online, Joe's wording unchanged. A tips page and ONE
-  feedback form for it are coming (`/gift01/tips`, `/gift01/feedback`) — not a forms system.
+  handouts laid out as a page to read online, Joe's wording unchanged; tabs switch between
+  the three handouts (`?part=habits`, `?part=share`). Part 3 is ONE form ("We want to hear
+  from you") emailed to admins, nothing stored — not a forms system.
 
 **Explicitly out of scope — do not build, do not suggest:**
 - About / staff / leadership / ministries / calendar pages (an **events page**
