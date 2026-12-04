@@ -54,6 +54,12 @@ export function SermonSpotlight({
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
         <p className="flex flex-wrap items-center gap-x-3.5 gap-y-2 font-bold text-teal">
           <span className="rounded-full bg-ink px-3.5 py-1 text-[0.9rem] text-cloud">{whenLabel(spotlight)}</span>
+          {/* A series' first lesson says so up front: "New series: Gifts Worth Giving". */}
+          {upcoming && series && sermon.lesson_number === 1 && (
+            <span className="rounded-full bg-coral px-3.5 py-1 text-[0.9rem] text-white">
+              New series: {series.title}
+            </span>
+          )}
           {upcoming && worship && (
             <span>
               {worship.time}
@@ -152,8 +158,13 @@ export function SermonSpotlight({
 
         {series && lessons.length > 1 && (
           <div className="reveal mt-12 lg:mt-14">
-            <h3 className="font-display mb-5 text-[1.1rem] font-semibold text-ink">The whole series</h3>
-            <SeriesTrack lessons={lessons} currentSlug={sermon.slug} upcoming={upcoming} />
+            <h3 className="font-display text-[1.1rem] font-semibold text-ink">
+              {series.title}: the whole series
+            </h3>
+            {series.tagline && <p className="mt-1 text-[0.95rem] text-ink/70">{series.tagline}</p>}
+            <div className="mt-5">
+              <SeriesTrack lessons={lessons} currentSlug={sermon.slug} upcoming={upcoming} />
+            </div>
           </div>
         )}
 

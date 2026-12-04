@@ -891,7 +891,7 @@ const theFamilyBusiness: SermonDetail = {
 };
 
 // December 2026 series. Lesson 1 announced from Joe's Dec 6 bulletin article + his title slide.
-// No key verse yet (Joe hasn't named one). Later lessons get added as their titles are confirmed.
+// No key verse yet (Joe hasn’t named one). Three lessons: Dec 6, 20, 27.
 const giftsSeries: SeriesRef = {
   slug: "gifts-worth-giving",
   title: "Gifts Worth Giving",
@@ -909,7 +909,29 @@ const theGiftOfPerspective: SermonDetail = {
   series: giftsSeries,
 };
 
+// Lessons 2–3 announced from Joe's Dec 20 + Dec 27 bulletin articles (word for word) + his title slides.
+// No sermon Dec 13 (Joe isn't preaching), so the series skips that Sunday.
+const theGiftOfHope: SermonDetail = {
+  ...upcomingLesson(16, "the-gift-of-hope", "The Gift of Hope", "2026-12-20", 2),
+  thesis: "Helping others see what could be.",
+  hook: "What we see today is not all there is to see.",
+  teaser: "Because of Jesus, tomorrow holds possibilities that yesterday could never take away.",
+  artwork_url: "/sermons/the-gift-of-hope/title-slide.jpg",
+  series: giftsSeries,
+};
+
+const theGiftOfRemembrance: SermonDetail = {
+  ...upcomingLesson(17, "the-gift-of-remembrance", "The Gift of Remembrance", "2026-12-27", 3),
+  thesis: "Yesterday’s faithfulness, tomorrow’s courage.",
+  hook: "What could the coming year look like if we applied the wisdom we gained this year?",
+  teaser: "We cannot rewrite yesterday, but with God’s help, we can allow yesterday to make us wiser, stronger, and better prepared for tomorrow.",
+  artwork_url: "/sermons/the-gift-of-remembrance/title-slide.jpg",
+  series: giftsSeries,
+};
+
 export const seedSermons: SermonDetail[] = [
+  theGiftOfRemembrance,
+  theGiftOfHope,
   theGiftOfPerspective,
   theFamilyBusiness,
   thankfulToBeHis,

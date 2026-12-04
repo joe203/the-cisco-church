@@ -10,6 +10,14 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
 
+## Gifts Worth Giving — Lessons 2–3 + "New series" on the homepage (2026-12-04, NOT deployed)
+- Joe: 3 lessons only — Dec 6 Perspective, Dec 20 Hope, Dec 27 Remembrance. **No sermon Dec 13**
+  (nothing posted for it; Dec 7–13 the homepage shows "Coming up" The Gift of Hope).
+- Hope + Remembrance: title slides from Joe, hook/teaser/thesis from his articles word for word.
+- Homepage spotlight: coral "New series: <title>" chip on a series' lesson 1 (while upcoming);
+  the track is headed "<series>: the whole series" + the series tagline.
+- After deploy: `node scripts/sync-sermons.mjs`.
+
 ## Gifts Worth Giving, Lesson 1 — The Gift of Perspective announced — LIVE 2026-12-02 (5c89c04), synced
 - New December series `gifts-worth-giving` (series art = Joe's "Gifts Worth Giving Sermon Background").
   Lesson 1 (Dec 6): title slide `public/sermons/the-gift-of-perspective/title-slide.jpg`; hook,
