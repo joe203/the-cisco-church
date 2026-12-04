@@ -10,7 +10,7 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
 
-## Gifts Worth Giving — Lessons 2–3 + "New series" on the homepage (2026-12-04, NOT deployed)
+## Gifts Worth Giving — Lessons 2–3 + "New series" on the homepage — LIVE 2026-12-04 (bcb4d4e), synced
 - Joe: 3 lessons only — Dec 6 Perspective, Dec 20 Hope, Dec 27 Remembrance. **No sermon Dec 13**
   (nothing posted for it; Dec 7–13 the homepage shows "Coming up" The Gift of Hope).
 - Hope + Remembrance: title slides from Joe, hook/teaser/thesis from his articles word for word.
