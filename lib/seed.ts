@@ -906,6 +906,7 @@ const theGiftOfPerspective: SermonDetail = {
   hook: "What might we discover if we learned to see things a little more like Jesus does?",
   teaser: "Sometimes the greatest change in our lives begins not with a change in our circumstances, but with a change in how we see them.",
   artwork_url: "/sermons/the-gift-of-perspective/title-slide.jpg",
+  youtube_url: "https://video.fivesixteen.church/s68hn2ch",
   series: giftsSeries,
   // Deck + handouts from Joe's "Gifts Worth Giving - lsn 01 fnl" notes + his 16 slides (2026-12-04).
   // Held until Sunday (isReleased). Quotes = his three "Gold Nugget" lines, word for word.
