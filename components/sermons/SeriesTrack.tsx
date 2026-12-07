@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { formatDateShort } from "@/lib/format";
-import { isAnnounced } from "@/lib/series";
+import { comingSunday, isAnnounced } from "@/lib/series";
 import type { Sermon } from "@/lib/types";
 
 /**
@@ -34,7 +34,7 @@ export function SeriesTrack({
         const current = lesson.slug === currentSlug;
         const linked = !current && isAnnounced(lesson);
         const waiting = !current && !linked;
-        const when = current && upcoming ? "This Sunday" : formatDateShort(lesson.sermon_date);
+        const when = current && upcoming && lesson.sermon_date === comingSunday() ? "This Sunday" : formatDateShort(lesson.sermon_date);
 
         const body = (
           <>

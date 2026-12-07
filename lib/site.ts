@@ -82,6 +82,29 @@ export const site = {
   },
 } as const;
 
+/**
+ * Sundays someone other than Preacher Joe brings the lesson. Shown on the
+ * homepage (above the next lesson) from now until that Sunday, and known to
+ * the church assistant. Dated items drop off by themselves.
+ */
+export type GuestSunday = {
+  date: string;
+  name: string;
+  /** One or two plain sentences for visitors. */
+  note: string;
+  /** TODO: Joe is getting Landon's bio (from Landon or Cyndi). */
+  bio: string | null;
+};
+
+export const guestSundays: GuestSunday[] = [
+  {
+    date: "2026-12-13",
+    name: "Landon Thompson",
+    note: "We’re delighted to welcome Landon back to Cisco to bring the message on December 13 while Joe and Tessa are out of town. Please join us for what will be a wonderful message.",
+    bio: null,
+  },
+];
+
 export function mapLabel(): string {
   return site.address ?? site.addressFallback;
 }

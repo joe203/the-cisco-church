@@ -5,6 +5,19 @@ export function todayInCisco(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
 }
 
+/** The coming Sunday (today, if today is Sunday) as yyyy-mm-dd. */
+export function comingSunday(today: string = todayInCisco()): string {
+  const [y, m, d] = today.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  date.setUTCDate(date.getUTCDate() + ((7 - date.getUTCDay()) % 7));
+  return date.toISOString().slice(0, 10);
+}
+
+/** A guest speaker this coming Sunday, if one is scheduled. */
+export function guestThisSunday<T extends { date: string }>(guests: readonly T[], today: string = todayInCisco()): T | null {
+  return guests.find((g) => g.date === comingSunday(today)) ?? null;
+}
+
 /**
  * A lesson is "announced" once it has happened or has a teaser/summary.
  * Before that it is only a placeholder (title + date) so a series can show

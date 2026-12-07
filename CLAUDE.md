@@ -184,7 +184,9 @@ static pages or `revalidate` where this can be avoided.
 
 - **Lesson handout pages** (`/gift01`, added 2026-12-04 at Joe's request): a printed sermon
   handouts laid out as a page to read online, Joe's wording unchanged; tabs switch between
-  the three handouts (`?part=habits`, `?part=share`). Part 3 is ONE form ("We want to hear
+  the three handouts (`?part=habits`, `?part=share`). List each such page in
+  `onlineHandouts` (`lib/downloads.ts`) — the sermon page AND the church assistant
+  pick it up from there. Part 3 is ONE form ("We want to hear
   from you") emailed to admins, nothing stored — not a forms system.
 
 **Explicitly out of scope — do not build, do not suggest:**
@@ -235,6 +237,9 @@ If a request seems to need one of these, **stop and ask Joe**.
    sermon (`sermon_date` today or later, nearest first); if none is scheduled,
    the most recent one (`getSermonSpotlight()` in `lib/data.ts`; `is_featured`
    is no longer used). The archive lives at `/sermons`.
+   "This Sunday" appears only when a lesson really is on the coming Sunday
+   (`comingSunday()` in `lib/series.ts`). A guest speaker (`guestSundays` in
+   `lib/site.ts`) gets a small card above the lesson that week; the assistant knows too.
 4. **Welcome / What to Expect** — what a Sunday morning here is actually like.
 5. **Footer** — address, times, contact, copyright.
 

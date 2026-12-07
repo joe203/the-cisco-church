@@ -1,10 +1,10 @@
 import { expectations } from "@/components/sections/Welcome";
 import { getSermonDetail, getSermonList } from "@/lib/data";
-import { getSermonPieces, pieceMeta } from "@/lib/downloads";
+import { getSermonPieces, onlineHandouts, pieceMeta } from "@/lib/downloads";
 import { datedEvents, firstSunday, ladiesBibleStudy, wednesdayEvening } from "@/lib/events";
 import { isAnnounced, isReleased, seriesLabel, todayInCisco } from "@/lib/series";
 import { seedDeckNotes } from "@/lib/seed";
-import { site } from "@/lib/site";
+import { guestSundays, site } from "@/lib/site";
 import { getServiceClient } from "@/lib/supabase/server";
 import type { SermonDetail } from "@/lib/types";
 import { watchLink } from "@/lib/video";
@@ -36,6 +36,8 @@ export type SermonCard = {
   released: boolean;
   watch: { href: string; external: boolean } | null;
   handouts: string[];
+  /** The handouts as a page to read online (e.g. /gift01), once released. */
+  online: string | null;
   slides: boolean;
 };
 
@@ -129,6 +131,9 @@ function churchSection(today: string): string {
   const upcoming = datedEvents.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   lines.push("");
   lines.push(`## Coming up`);
+  for (const g of guestSundays.filter((g) => g.date >= today)) {
+    lines.push(`- ${longDate(g.date)}: guest speaker ${g.name} brings the Sunday lesson (Preacher Joe is away). ${g.note}${g.bio ? ` ${g.bio}` : ""}`);
+  }
   if (upcoming.length === 0) lines.push(`No special events are listed right now. The events page is /events.`);
   for (const e of upcoming) {
     lines.push(`- ${longDate(e.date)}${e.time ? `, ${e.time}` : ""}: ${e.title}. ${e.body}${e.where ? ` (${e.where})` : ""}`);
@@ -163,6 +168,7 @@ async function sermonEntry(sermon: SermonDetail, today: string): Promise<{ text:
     released,
     watch,
     handouts: pieces.map((p) => pieceMeta[p.kind].label),
+    online: released ? (onlineHandouts[sermon.slug] ?? null) : null,
     slides,
   };
 
@@ -188,6 +194,9 @@ async function sermonEntry(sermon: SermonDetail, today: string): Promise<{ text:
       pieces.length ? `handouts: ${card.handouts.join(", ")}` : "handouts (none)",
     ].join("; ")}`,
   );
+  if (card.online) {
+    lines.push(`The handouts can also be read online at ${card.online} (tabs for each handout; one part lets people share their thoughts with the church). Point people there.`);
+  }
   if (sermon.thesis) lines.push(`Main idea: ${sermon.thesis}`);
   if (sermon.summary) lines.push(`Summary: ${sermon.summary}`);
   if (sermon.points.length) {

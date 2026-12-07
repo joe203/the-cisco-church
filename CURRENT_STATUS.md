@@ -3,6 +3,8 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 
 
 ## TO DO (Joe, 2026-12-02)
+- **Landon Thompson's bio** (guest speaker Dec 13) — Joe is getting it from Landon or Cyndi;
+  put it in `guestSundays[].bio` in `lib/site.ts`.
 - **Beliefs and core values page** — who we are, for visitors. Not built; Joe to write the
   content. Once it exists, add it to the assistant's material (`lib/assistant/knowledge.ts`) so
   belief questions get real answers instead of "a page about what we believe is being written."

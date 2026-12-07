@@ -2,8 +2,8 @@ import { expectations } from "@/components/sections/Welcome";
 import { getSermonSpotlight } from "@/lib/data";
 import { datedEvents, firstSunday, ladiesBibleStudy, wednesdayEvening } from "@/lib/events";
 import { formatDate } from "@/lib/format";
-import { todayInCisco } from "@/lib/series";
-import { site } from "@/lib/site";
+import { comingSunday, guestThisSunday, todayInCisco } from "@/lib/series";
+import { guestSundays, site } from "@/lib/site";
 import type { AssistantReply } from "./answer";
 import { getKnowledge, normalize, type SermonCard } from "./knowledge";
 
@@ -63,14 +63,21 @@ async function thisSunday(cards: Map<string, SermonCard>): Promise<ReadyTopic | 
   const card = spot && cards.get(spot.sermon.slug);
   if (!spot || !card) return null;
   const { sermon, upcoming } = spot;
+  const guest = guestThisSunday(guestSundays);
+  const preacher = sermon.speaker?.name ? sermon.speaker.name.replace(/^Joe Cabrera$/, "Preacher Joe") : "Preacher Joe";
+  const guestLine =
+    guest && (!upcoming || guest.date < sermon.sermon_date)
+      ? `This Sunday, ${formatDate(guest.date)}, our guest speaker is ${guest.name}. ${guest.note} `
+      : "";
   const lead = upcoming
-    ? `On ${formatDate(sermon.sermon_date)}, Preacher Joe preaches “${sermon.title}.”`
-    : `The most recent lesson is “${sermon.title}” from ${formatDate(sermon.sermon_date)}.`;
+    ? `${guestLine ? "Then on" : "On"} ${formatDate(sermon.sermon_date)}, ${preacher} preaches “${sermon.title}.”`
+    : `${guestLine}The most recent lesson is “${sermon.title}” from ${formatDate(sermon.sermon_date)}.`;
   const hook = sermon.hook ? ` It takes up the question: ${sermon.hook}` : sermon.teaser ? ` ${sermon.teaser}` : "";
+  const thisWeek = guestLine !== "" || (upcoming && sermon.sermon_date === comingSunday());
   return {
     id: "this-sunday",
-    question: upcoming ? "What’s this Sunday’s lesson?" : "What was the latest lesson?",
-    reply: reply({ answer: `${lead}${hook}`, sermons: [card], links: [{ label: "All sermons", href: "/sermons" }] }),
+    question: thisWeek ? "What’s happening this Sunday?" : upcoming ? "What’s the next lesson?" : "What was the latest lesson?",
+    reply: reply({ answer: `${upcoming ? guestLine : ""}${lead}${hook}`, sermons: [card], links: [{ label: "All sermons", href: "/sermons" }] }),
   };
 }
 
@@ -97,7 +104,10 @@ function handouts(cards: SermonCard[]): ReadyTopic | null {
     reply: reply({
       answer: `Every lesson’s handouts are on the Downloads page, ready to print. The newest are for “${latest.title}.”`,
       sermons: [latest],
-      links: [{ label: "Downloads", href: "/downloads" }],
+      links: [
+        ...(latest.online ? [{ label: `Read “${latest.title}” handouts online`, href: latest.online }] : []),
+        { label: "Downloads", href: "/downloads" },
+      ],
     }),
   };
 }
@@ -144,7 +154,7 @@ export async function getAboutTopic(slug: string): Promise<{ card: SermonCard; t
     topic: {
       id: `about-${slug}`,
       question: `What’s available for “${card.title}”?`,
-      reply: reply({ answer, sermons: [card] }),
+      reply: reply({ answer, sermons: [card], links: card.online ? [{ label: "Read the handouts online", href: card.online }] : [] }),
     },
   };
 }

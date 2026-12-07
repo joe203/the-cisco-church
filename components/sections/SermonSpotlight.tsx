@@ -4,16 +4,15 @@ import { SeriesTrack } from "@/components/sermons/SeriesTrack";
 import type { SermonSpotlight as Spotlight } from "@/lib/data";
 import { pieceMeta, type Piece } from "@/lib/downloads";
 import { formatDate, formatDateShort } from "@/lib/format";
-import { site } from "@/lib/site";
+import { comingSunday, guestThisSunday } from "@/lib/series";
+import { guestSundays, site } from "@/lib/site";
 import type { Sermon } from "@/lib/types";
 import { watchLink } from "@/lib/video";
 
-/** "This Sunday" only when the lesson really is within the next week. */
+/** "This Sunday" only when the lesson really is on the coming Sunday. */
 function whenLabel({ sermon, upcoming }: Spotlight): string {
   if (!upcoming) return `The latest lesson, ${formatDateShort(sermon.sermon_date)}`;
-  const [y, m, d] = sermon.sermon_date.split("-").map(Number);
-  const days = Math.round((new Date(y, m - 1, d).getTime() - Date.now()) / 86_400_000);
-  return days <= 7
+  return sermon.sermon_date === comingSunday()
     ? `This Sunday, ${formatDateShort(sermon.sermon_date)}`
     : `Coming up ${formatDate(sermon.sermon_date)}`;
 }
@@ -48,10 +47,30 @@ export function SermonSpotlight({
   const teaser = sermon.teaser?.split("\n\n")[0] ?? null;
   const line = (teaser && teaser.length <= 180 ? teaser : null) ?? sermon.thesis ?? series?.tagline ?? null;
   const href = `/sermons/${sermon.slug}`;
+  // A guest brings the lesson this Sunday (before the spotlight lesson).
+  const guest = guestThisSunday(guestSundays);
+  const showGuest = guest && guest.date < sermon.sermon_date ? guest : null;
 
   return (
     <section id="sermons" aria-labelledby="spotlight-headline" className="scroll-mt-8 overflow-hidden bg-sand">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        {showGuest && (
+          <div className="reveal mb-12 flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-card ring-1 ring-ink/8 sm:flex-row sm:items-center sm:gap-8 sm:p-7 lg:mb-16">
+            <p className="shrink-0 rounded-full bg-coral px-3.5 py-1 text-[0.9rem] font-bold text-white self-start sm:self-center">
+              This Sunday, {formatDateShort(showGuest.date)}
+            </p>
+            <div className="min-w-0">
+              <p className="font-display text-[clamp(1.35rem,2.6vw,1.75rem)] leading-tight font-extrabold tracking-[-0.02em] text-ink">
+                Guest speaker: {showGuest.name}
+              </p>
+              <p className="mt-1.5 max-w-[62ch] text-[1rem] leading-[1.65] text-ink/75">
+                {showGuest.note}
+                {worship && <> Worship is at {worship.time}{street && <> at {street}</>}.</>}
+              </p>
+              {showGuest.bio && <p className="mt-2 max-w-[62ch] text-[0.95rem] leading-[1.65] text-ink/70">{showGuest.bio}</p>}
+            </div>
+          </div>
+        )}
         <p className="flex flex-wrap items-center gap-x-3.5 gap-y-2 font-bold text-teal">
           <span className="rounded-full bg-ink px-3.5 py-1 text-[0.9rem] text-cloud">{whenLabel(spotlight)}</span>
           {/* A series' first lesson says so up front: "New series: Gifts Worth Giving". */}
@@ -60,7 +79,7 @@ export function SermonSpotlight({
               New series: {series.title}
             </span>
           )}
-          {upcoming && worship && (
+          {upcoming && worship && sermon.sermon_date === comingSunday() && (
             <span>
               {worship.time}
               {street && <> at {street}</>}
@@ -90,7 +109,7 @@ export function SermonSpotlight({
           >
             <SermonArtwork sermon={sermon} className="aspect-video rounded-sm" sizes="380px" />
             <span className="mt-2.5 block px-1 text-[0.8rem] leading-none text-ink/60">
-              {upcoming ? "On the screen Sunday" : "The title slide"}
+              {upcoming ? `On the screen ${formatDateShort(sermon.sermon_date)}` : "The title slide"}
             </span>
           </Link>
         </div>
