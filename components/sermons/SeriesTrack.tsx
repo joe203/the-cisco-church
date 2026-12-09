@@ -13,15 +13,36 @@ export function SeriesTrack({
   lessons,
   currentSlug,
   upcoming,
+  guest,
 }: {
   lessons: Sermon[];
-  currentSlug: string;
+  /** The current lesson; null when the guest stop is the current one. */
+  currentSlug: string | null;
   /** The current lesson hasn't been preached yet ("This Sunday" vs its date). */
   upcoming: boolean;
+  /** A guest's lesson within the series: a coral stop of its own, unnumbered. */
+  guest?: { title: string; date: string; name: string };
 }) {
+  const stops = lessons.length + (guest ? 1 : 0);
   const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4", 5: "sm:grid-cols-5", 6: "sm:grid-cols-6" }[
-    Math.min(Math.max(lessons.length, 2), 6)
+    Math.min(Math.max(stops, 2), 6)
   ];
+  const guestAt = guest ? lessons.findIndex((l) => l.sermon_date > guest.date) : -1;
+  const guestStop = guest && (
+    <li key="guest" className="relative min-w-0">
+      <div className="grid grid-cols-[44px_1fr] items-center gap-x-3 rounded-xl sm:block sm:px-1 sm:pb-1.5 sm:text-center" aria-current="page">
+        <span className="row-span-2 grid size-11 place-items-center rounded-full bg-coral text-[0.62rem] font-bold tracking-[0.04em] text-white shadow-[0_0_0_6px_rgb(201_65_40/0.16)] sm:mx-auto sm:-my-1">
+          Guest
+        </span>
+        <span className="self-end text-[0.95rem] leading-snug font-semibold text-balance text-coral sm:mt-2.5 sm:block sm:text-[0.9rem]">
+          {guest.title}
+        </span>
+        <span className="self-start text-[0.82rem] text-ink/65 sm:block">
+          {guest.date === comingSunday() ? "This Sunday" : formatDateShort(guest.date)}, {guest.name}
+        </span>
+      </div>
+    </li>
+  );
 
   return (
     <ol className={`relative grid gap-4 sm:gap-0 ${cols}`}>
@@ -30,7 +51,7 @@ export function SeriesTrack({
         aria-hidden
         className="absolute top-3 bottom-3 left-[19px] w-[3px] rounded-full bg-teal/25 sm:top-[17px] sm:bottom-auto sm:left-[10%] sm:right-[10%] sm:h-[3px] sm:w-auto"
       />
-      {lessons.map((lesson) => {
+      {lessons.map((lesson, i) => {
         const current = lesson.slug === currentSlug;
         const linked = !current && isAnnounced(lesson);
         const waiting = !current && !linked;
@@ -62,7 +83,8 @@ export function SeriesTrack({
         const shape =
           "grid grid-cols-[44px_1fr] items-center gap-x-3 rounded-xl sm:block sm:px-1 sm:pb-1.5 sm:text-center";
 
-        return (
+        return [
+          i === guestAt && guestStop,
           <li key={lesson.slug} className="relative min-w-0">
             {linked ? (
               <Link
@@ -76,9 +98,10 @@ export function SeriesTrack({
                 {body}
               </div>
             )}
-          </li>
-        );
+          </li>,
+        ];
       })}
+      {guestAt === -1 && guestStop}
     </ol>
   );
 }

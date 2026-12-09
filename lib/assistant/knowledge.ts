@@ -132,7 +132,7 @@ function churchSection(today: string): string {
   lines.push("");
   lines.push(`## Coming up`);
   for (const g of guestSundays.filter((g) => g.date >= today)) {
-    lines.push(`- ${longDate(g.date)}: guest speaker ${g.name} brings the Sunday lesson (Preacher Joe is away). ${g.note}${g.bio ? ` ${g.bio}` : ""}`);
+    lines.push(`- ${longDate(g.date)}: guest speaker ${g.name} brings the Sunday lesson${g.title ? `, “${g.title}” (part of the series, though Joe isn’t preaching it; no handouts or slides on the site for it)` : ""} (Preacher Joe is away). ${g.note}${g.bio ? ` ${g.bio}` : ""}`);
   }
   if (upcoming.length === 0) lines.push(`No special events are listed right now. The events page is /events.`);
   for (const e of upcoming) {

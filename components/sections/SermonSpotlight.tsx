@@ -4,8 +4,8 @@ import { SeriesTrack } from "@/components/sermons/SeriesTrack";
 import type { SermonSpotlight as Spotlight } from "@/lib/data";
 import { pieceMeta, type Piece } from "@/lib/downloads";
 import { formatDate, formatDateShort } from "@/lib/format";
-import { comingSunday, guestThisSunday } from "@/lib/series";
-import { guestSundays, site } from "@/lib/site";
+import { comingSunday } from "@/lib/series";
+import { site } from "@/lib/site";
 import type { Sermon } from "@/lib/types";
 import { watchLink } from "@/lib/video";
 
@@ -47,30 +47,10 @@ export function SermonSpotlight({
   const teaser = sermon.teaser?.split("\n\n")[0] ?? null;
   const line = (teaser && teaser.length <= 180 ? teaser : null) ?? sermon.thesis ?? series?.tagline ?? null;
   const href = `/sermons/${sermon.slug}`;
-  // A guest brings the lesson this Sunday (before the spotlight lesson).
-  const guest = guestThisSunday(guestSundays);
-  const showGuest = guest && guest.date < sermon.sermon_date ? guest : null;
 
   return (
     <section id="sermons" aria-labelledby="spotlight-headline" className="scroll-mt-8 overflow-hidden bg-sand">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-        {showGuest && (
-          <div className="reveal mb-12 flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-card ring-1 ring-ink/8 sm:flex-row sm:items-center sm:gap-8 sm:p-7 lg:mb-16">
-            <p className="shrink-0 rounded-full bg-coral px-3.5 py-1 text-[0.9rem] font-bold text-white self-start sm:self-center">
-              This Sunday, {formatDateShort(showGuest.date)}
-            </p>
-            <div className="min-w-0">
-              <p className="font-display text-[clamp(1.35rem,2.6vw,1.75rem)] leading-tight font-extrabold tracking-[-0.02em] text-ink">
-                Guest speaker: {showGuest.name}
-              </p>
-              <p className="mt-1.5 max-w-[62ch] text-[1rem] leading-[1.65] text-ink/75">
-                {showGuest.note}
-                {worship && <> Worship is at {worship.time}{street && <> at {street}</>}.</>}
-              </p>
-              {showGuest.bio && <p className="mt-2 max-w-[62ch] text-[0.95rem] leading-[1.65] text-ink/70">{showGuest.bio}</p>}
-            </div>
-          </div>
-        )}
         <p className="flex flex-wrap items-center gap-x-3.5 gap-y-2 font-bold text-teal">
           <span className="rounded-full bg-ink px-3.5 py-1 text-[0.9rem] text-cloud">{whenLabel(spotlight)}</span>
           {/* A series' first lesson says so up front: "New series: Gifts Worth Giving". */}

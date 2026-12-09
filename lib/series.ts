@@ -13,9 +13,17 @@ export function comingSunday(today: string = todayInCisco()): string {
   return date.toISOString().slice(0, 10);
 }
 
-/** A guest speaker this coming Sunday, if one is scheduled. */
-export function guestThisSunday<T extends { date: string }>(guests: readonly T[], today: string = todayInCisco()): T | null {
-  return guests.find((g) => g.date === comingSunday(today)) ?? null;
+/**
+ * The guest whose lesson leads the homepage right now: their Sunday is the
+ * coming one, and on the day itself only until `handoffAt` (Cisco time).
+ */
+export function guestSpotlight<T extends { date: string; handoffAt: string }>(
+  guests: readonly T[],
+  now: Date = new Date(),
+): T | null {
+  const today = now.toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+  const clock = now.toLocaleTimeString("en-GB", { timeZone: "America/Chicago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  return guests.find((g) => g.date === comingSunday(today) && (g.date > today || clock < g.handoffAt)) ?? null;
 }
 
 /**

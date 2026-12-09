@@ -3,14 +3,19 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 
 
 ## TO DO (Joe, 2026-12-02)
-- **Landon Thompson's bio** (guest speaker Dec 13) — Joe is getting it from Landon or Cyndi;
-  put it in `guestSundays[].bio` in `lib/site.ts`.
 - **Beliefs and core values page** — who we are, for visitors. Not built; Joe to write the
   content. Once it exists, add it to the assistant's material (`lib/assistant/knowledge.ts`) so
   belief questions get real answers instead of "a page about what we believe is being written."
   (Core values already exist for members in `lib/together/values.ts` — Joe decides what's public.)
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
+
+## Guest spotlight — Landon Thompson, "The Gift of Presence" (2026-12-09, NOT deployed yet)
+- In a guest's week the homepage spotlight is the guest's lesson (`GuestSpotlight.tsx`), not Joe's
+  next one: title, Joe's title slide (`public/sermons/the-gift-of-presence/title-slide.jpg`), short
+  bio, directions, and an unnumbered "Guest" stop in the series track. Joe's next lesson returns
+  at `handoffAt` (2 PM Cisco) that Sunday (`guestSpotlight()` in `lib/series.ts`). No sermon page,
+  no DB row, nothing to sync. Data: `guestSundays` in `lib/site.ts`. Bio = Joe's words, lightly shaped.
 
 ## The Gift of Perspective — deck + handouts, held until Sunday (2026-12-04, NOT deployed yet)
 - From Joe's "Gifts Worth Giving - lsn 01 fnl" notes + his 16 slides. Deck `the-gift-of-perspective`

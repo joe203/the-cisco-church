@@ -18,7 +18,14 @@ import { HeroVideoMobile } from "./HeroVideoMobile";
  * as a lighter encode (HeroVideoMobile), behind a still of Joe preaching
  * that stays up for reduced-motion, data-saver, and weak-signal visitors.
  */
-export function Hero({ featured }: { featured: Sermon | null }) {
+export function Hero({
+  featured,
+  weekHref,
+}: {
+  featured: Sermon | null;
+  /** Where "This week's sermon" goes when it isn't the featured lesson (a guest's week). */
+  weekHref?: string;
+}) {
   return (
     <section className="relative overflow-hidden bg-deepsea lg:flex lg:min-h-[100dvh] lg:items-center">
       {/* Footage — full-bleed on desktop */}
@@ -78,9 +85,9 @@ export function Hero({ featured }: { featured: Sermon | null }) {
             <a href="#visit" className="btn-coral">
               Plan your visit
             </a>
-            {featured && (
+            {(weekHref || featured) && (
               <Link
-                href={`/sermons/${featured.slug}`}
+                href={weekHref ?? `/sermons/${featured!.slug}`}
                 className="link-under text-[0.95rem] font-bold text-white active:opacity-75"
               >
                 This week&rsquo;s sermon <span aria-hidden>&rarr;</span>

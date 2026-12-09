@@ -1,3 +1,4 @@
+import { GuestSpotlight } from "@/components/sections/GuestSpotlight";
 import { HelpBand } from "@/components/sections/HelpBand";
 import { Hero } from "@/components/sections/Hero";
 import { SermonSpotlight } from "@/components/sections/SermonSpotlight";
@@ -5,9 +6,15 @@ import { ServiceBand } from "@/components/sections/ServiceBand";
 import { Welcome } from "@/components/sections/Welcome";
 import { getSeriesLessons, getSermonSpotlight } from "@/lib/data";
 import { getSermonDownloads } from "@/lib/downloads";
+import { guestSpotlight } from "@/lib/series";
+import { guestSundays } from "@/lib/site";
 
 export default async function HomePage() {
   const spotlight = await getSermonSpotlight();
+  // In a guest's week their lesson leads the spotlight until that Sunday afternoon.
+  const guest = guestSpotlight(guestSundays);
+  const guestLessons = guest?.series ? await getSeriesLessons(guest.series) : [];
+  const guestSeries = guestLessons[0]?.series ?? null;
   const lessons = spotlight?.sermon.series ? await getSeriesLessons(spotlight.sermon.series.slug) : [];
   const downloads = spotlight
     ? (await getSermonDownloads()).find((d) => d.sermon.slug === spotlight.sermon.slug)
@@ -15,10 +22,19 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero featured={spotlight?.sermon ?? null} />
+      <Hero featured={spotlight?.sermon ?? null} weekHref={guest ? "#sermons" : undefined} />
       <ServiceBand />
       <HelpBand />
-      {spotlight && <SermonSpotlight spotlight={spotlight} pieces={downloads?.pieces ?? []} lessons={lessons} />}
+      {guest ? (
+        <GuestSpotlight
+          guest={guest}
+          lessons={guestLessons}
+          seriesTitle={guestSeries?.title ?? null}
+          tagline={guestSeries?.tagline ?? null}
+        />
+      ) : (
+        spotlight && <SermonSpotlight spotlight={spotlight} pieces={downloads?.pieces ?? []} lessons={lessons} />
+      )}
       <Welcome />
     </>
   );

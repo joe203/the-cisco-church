@@ -83,25 +83,38 @@ export const site = {
 } as const;
 
 /**
- * Sundays someone other than Preacher Joe brings the lesson. Shown on the
- * homepage (above the next lesson) from now until that Sunday, and known to
- * the church assistant. Dated items drop off by themselves.
+ * Sundays someone other than Preacher Joe brings the lesson. In the week
+ * before, the guest's lesson takes over the homepage spotlight (Joe's next
+ * lesson waits); at `handoffAt` on that Sunday (Cisco time) the spotlight
+ * moves on by itself. The church assistant knows too.
  */
 export type GuestSunday = {
   date: string;
   name: string;
+  /** The lesson's title, when the guest has one. */
+  title: string | null;
+  /** Their title slide, in public/. */
+  artwork_url: string | null;
+  /** The series the lesson belongs to (its slug), if any. */
+  series: string | null;
   /** One or two plain sentences for visitors. */
   note: string;
-  /** TODO: Joe is getting Landon's bio (from Landon or Cyndi). */
+  /** A short, warm introduction. */
   bio: string | null;
+  /** "14:00" — when the homepage moves on to the next lesson that Sunday. */
+  handoffAt: string;
 };
 
 export const guestSundays: GuestSunday[] = [
   {
     date: "2026-12-13",
     name: "Landon Thompson",
+    title: "The Gift of Presence",
+    artwork_url: "/sermons/the-gift-of-presence/title-slide.jpg",
+    series: "gifts-worth-giving",
     note: "We’re delighted to welcome Landon back to Cisco to bring the message on December 13 while Joe and Tessa are out of town. Please join us for what will be a wonderful message.",
-    bio: null,
+    bio: "Landon used to call this church home — he was a member here, and a very active one. He lives in Dallas now, and we’re glad to have him back with us to bring the lesson.",
+    handoffAt: "14:00",
   },
 ];
 

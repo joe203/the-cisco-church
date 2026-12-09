@@ -2,7 +2,7 @@ import { expectations } from "@/components/sections/Welcome";
 import { getSermonSpotlight } from "@/lib/data";
 import { datedEvents, firstSunday, ladiesBibleStudy, wednesdayEvening } from "@/lib/events";
 import { formatDate } from "@/lib/format";
-import { comingSunday, guestThisSunday, todayInCisco } from "@/lib/series";
+import { comingSunday, guestSpotlight, todayInCisco } from "@/lib/series";
 import { guestSundays, site } from "@/lib/site";
 import type { AssistantReply } from "./answer";
 import { getKnowledge, normalize, type SermonCard } from "./knowledge";
@@ -63,11 +63,11 @@ async function thisSunday(cards: Map<string, SermonCard>): Promise<ReadyTopic | 
   const card = spot && cards.get(spot.sermon.slug);
   if (!spot || !card) return null;
   const { sermon, upcoming } = spot;
-  const guest = guestThisSunday(guestSundays);
+  const guest = guestSpotlight(guestSundays);
   const preacher = sermon.speaker?.name ? sermon.speaker.name.replace(/^Joe Cabrera$/, "Preacher Joe") : "Preacher Joe";
   const guestLine =
     guest && (!upcoming || guest.date < sermon.sermon_date)
-      ? `This Sunday, ${formatDate(guest.date)}, our guest speaker is ${guest.name}. ${guest.note} `
+      ? `This Sunday, ${formatDate(guest.date)}, our guest speaker is ${guest.name}${guest.title ? `, with a lesson called “${guest.title}”` : ""}. ${guest.bio ?? guest.note} `
       : "";
   const lead = upcoming
     ? `${guestLine ? "Then on" : "On"} ${formatDate(sermon.sermon_date)}, ${preacher} preaches “${sermon.title}.”`
