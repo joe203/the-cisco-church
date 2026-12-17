@@ -34,6 +34,7 @@ const Extracted = z.object({
     verse: z.string(),
     weeks: z.array(z.object({ date: z.string(), title: z.string() })),
   }),
+  extra_sections: z.array(z.object({ heading: z.string(), body: z.string() })),
 });
 
 const INSTRUCTIONS = `You are reading a finished weekly church bulletin (PDF) for the Cisco Church of Christ and transcribing it into structured fields for the church's website.
@@ -52,6 +53,7 @@ Fields:
 - praise: praise reports — answered prayers and good news (e.g. a successful surgery, a new baby), usually under a heading like "Praise Reports", often in or near the prayer list box. One entry per report, each the full paragraph verbatim. Empty list if there are none.
 - article: the minister's article (e.g. "A Word of Encouragement" or "From the Minister's Desk"). kicker is that label; title is the article's heading; subtitle is a distinct secondary line under the kicker or title (such as "The Family of God — Week 3"), else "". body is the full text, verbatim, with a blank line between paragraphs. Wrap lines that are printed bold in **double asterisks** and keep a bold heading and the lines under it together in one paragraph separated by single newlines.
 - series: the sermon series schedule — a boxed or listed run of dates, each with a sermon title (e.g. "November 1 / The Father Who Never Gave Up- His Love For Us"), wherever it appears. title is the series name printed with it; tagline and verse only if printed, else "". weeks = every dated entry in order, title as printed; use the bulletin's year for the date.
+- extra_sections: any other section printed on THIS bulletin that is not one of the fields above and is not standing information (see below) — for example "Birthdays & Anniversaries", "Serving This Month", "Attendance & Contribution", "Youth Corner". The secretary adds these from time to time; never drop one. heading = its heading exactly as printed (if it has none, a short plain description of what it is). body = its full text, verbatim: keep each printed list entry or table row on its own line (columns joined with " – "), a blank line between paragraphs, and **double asterisks** around text printed bold. Keep the printed order. Before using this field, make sure the content does not belong in a field above: an event notice or upcoming date is an announcement, names to pray for are the prayer list, answered prayers are praise. Each piece of content goes in exactly one place. Empty list when there are none (most weeks).
 
 Do NOT include the standing information that is the same every week: the "Welcome, Visitors" box, the sermon-notes lines, the QR code, contact details, the weekly meeting times, or the list of elders and staff. Ignore decorative images.`;
 
@@ -111,6 +113,7 @@ export async function extractBulletin(pdf: Buffer): Promise<ExtractResult> {
       praise: cleanSection("praise", parsed.praise),
       article: cleanSection("article", parsed.article),
       series: cleanSection("series", parsed.series),
+      extra_sections: cleanSection("extra_sections", parsed.extra_sections),
     },
   };
 }

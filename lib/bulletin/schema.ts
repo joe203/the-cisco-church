@@ -2,6 +2,7 @@ import type {
   Announcement,
   Article,
   Bulletin,
+  ExtraSection,
   OrderOfService,
   PrayerGroup,
   SectionKey,
@@ -14,8 +15,8 @@ import type {
  * the Route Handlers enforce it, and the editor reads it to lock sections.
  */
 export const ROLE_SECTIONS: Record<StaffRole, readonly SectionKey[]> = {
-  admin: ["order_of_service", "announcements", "prayer_groups", "praise", "article", "series"],
-  secretary: ["order_of_service", "announcements", "prayer_groups", "praise"],
+  admin: ["order_of_service", "announcements", "prayer_groups", "praise", "article", "series", "extra_sections"],
+  secretary: ["order_of_service", "announcements", "prayer_groups", "praise", "extra_sections"],
 };
 
 export const SECTION_KEYS: readonly SectionKey[] = ROLE_SECTIONS.admin;
@@ -124,6 +125,18 @@ function cleanSeries(value: unknown): Series {
   };
 }
 
+function cleanExtras(value: unknown): ExtraSection[] {
+  return list(value, 12)
+    .map((raw) => {
+      const r = obj(raw);
+      return {
+        heading: text(r.heading, 120),
+        body: text(r.body, 4000).replace(/\n{3,}/g, "\n\n"),
+      };
+    })
+    .filter((x) => x.heading && x.body);
+}
+
 /** Validate + normalize one section's payload. Never trusts the browser. */
 export function cleanSection<K extends SectionKey>(key: K, value: unknown): Bulletin[K] {
   switch (key) {
@@ -139,6 +152,8 @@ export function cleanSection<K extends SectionKey>(key: K, value: unknown): Bull
       return cleanPraise(value) as Bulletin[K];
     case "series":
       return cleanSeries(value) as Bulletin[K];
+    case "extra_sections":
+      return cleanExtras(value) as Bulletin[K];
     default:
       throw new Error("Unknown section");
   }
@@ -153,6 +168,7 @@ export const emptyBulletin = (date: string): Bulletin => ({
   praise: [],
   article: { kicker: "From the Minister's Desk", title: "", subtitle: "", body: "" },
   series: { title: "", tagline: "", verse: "", weeks: [] },
+  extra_sections: [],
   published_at: null,
   updated_at: null,
 });

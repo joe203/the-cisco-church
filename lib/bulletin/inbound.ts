@@ -4,7 +4,8 @@ import { sendMail } from "@/lib/mail";
 import { getServiceClient } from "@/lib/supabase/server";
 import { extractBulletin, type ExtractResult } from "./import";
 import { saveImported } from "./staff-data";
-import type { StaffMember, StaffRole } from "./types";
+import { cleanSection } from "./schema";
+import type { ExtraSection, StaffMember, StaffRole } from "./types";
 
 /**
  * Bulletin-by-email. A staff member emails the finished PDF to
@@ -162,6 +163,42 @@ async function reply(staff: StaffMember, subject: string, body: string) {
   });
 }
 
+const headingKey = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/**
+ * The "ready" email's word on sections beyond the regular ones. They go on the
+ * page as printed (the paper is already approved); this only says so, and
+ * marks which are new since the Sunday before.
+ */
+async function extrasNote(date: string, extras: ExtraSection[]): Promise<string> {
+  if (extras.length === 0) return "";
+  const db = getServiceClient();
+  let before = new Set<string>();
+  if (db) {
+    const { data } = await db
+      .from("cisco_bulletins")
+      .select("extra_sections")
+      .lt("bulletin_date", date)
+      .order("bulletin_date", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    const prev = cleanSection("extra_sections", data?.extra_sections);
+    before = new Set(prev.map((x) => headingKey(x.heading)));
+  }
+  const fresh = extras.filter((x) => !before.has(headingKey(x.heading)));
+  const repeat = extras.filter((x) => before.has(headingKey(x.heading)));
+  const names = (list: ExtraSection[]) => list.map((x) => `"${x.heading}"`).join(", ");
+  const lines: string[] = [];
+  if (fresh.length) {
+    lines.push(
+      `New this week: the paper has ${fresh.length === 1 ? "a section" : "sections"} the website doesn't usually show — ${names(fresh)}. ` +
+        `${fresh.length === 1 ? "It's" : "They're"} on the bulletin page as printed. Nothing for you to do, but you can change or remove ${fresh.length === 1 ? "it" : "them"} in the draft.`,
+    );
+  }
+  if (repeat.length) lines.push(`Also included again from last week: ${names(repeat)}.`);
+  return `\n\n${lines.join("\n\n")}`;
+}
+
 const UPLOAD_FALLBACK = `If you'd rather not wait, you can also upload the PDF yourself:\n${SITE}/staff`;
 
 /** Runs after the webhook has already been answered. Always ends by logging the outcome. */
@@ -258,7 +295,7 @@ export async function processInbound(message: InboundMessage): Promise<void> {
     await reply(
       message.staff,
       `Bulletin draft ready — Sunday, ${label}`,
-      `The bulletin you sent is now a draft for Sunday, ${label}.${replace ? " It replaced the earlier draft you sent for that Sunday." : ""} Nothing is on the website yet.\n\n` +
+      `The bulletin you sent is now a draft for Sunday, ${label}.${replace ? " It replaced the earlier draft you sent for that Sunday." : ""} Nothing is on the website yet.${await extrasNote(date, result.sections.extra_sections)}\n\n` +
         `1. Open the draft:\n   ${SITE}/staff/bulletin/${date}\n   (If it asks you to sign in, enter your email address and use the link we send.)\n` +
         `2. Compare it with the paper copy — especially the names in the prayer list and the dates and times.\n` +
         `3. Press Publish.`,

@@ -13,6 +13,8 @@ import type {
 import { formatDate } from "@/lib/format";
 
 type PrayerDraft = { label: string; text: string };
+/** `key` only keeps React's list stable while rows move; it is never saved. */
+type ExtraDraft = { key: string; heading: string; body: string };
 
 type Draft = {
   order_of_service: { song_leader: string; items: OrderItem[] };
@@ -22,6 +24,7 @@ type Draft = {
   praise: string;
   article: Bulletin["article"];
   series: { title: string; tagline: string; verse: string; weeks: SeriesWeek[] };
+  extras: ExtraDraft[];
 };
 
 const toDraft = (b: Bulletin): Draft => ({
@@ -31,6 +34,7 @@ const toDraft = (b: Bulletin): Draft => ({
   praise: b.praise.join("\n\n"),
   article: b.article,
   series: b.series,
+  extras: b.extra_sections.map((x, i) => ({ key: `x${i}`, heading: x.heading, body: x.body })),
 });
 
 /** One name per line, or separated by commas — either works when pasting. */
@@ -102,6 +106,9 @@ export function BulletinEditor({
     if (mine("praise")) out.praise = parseReports(draft.praise);
     if (mine("article")) out.article = draft.article;
     if (mine("series")) out.series = draft.series;
+    if (mine("extra_sections")) {
+      out.extra_sections = draft.extras.map(({ heading, body }) => ({ heading, body }));
+    }
     return out;
   }
 
@@ -340,6 +347,61 @@ export function BulletinEditor({
               }
             >
               Add an announcement
+            </AddButton>
+          </Card>
+        )}
+
+        {/* ------------------------------------------------ extra sections */}
+        {mine("extra_sections") && (
+          <Card
+            title="Other sections"
+            hint="Anything on the paper beyond the regular sections — say, “Birthdays this month.” Emailed bulletins fill this in by themselves. Each one shows on the page under its heading, just as written. Keep list items on their own lines; leave a blank line between paragraphs."
+          >
+            {draft.extras.length === 0 && (
+              <p className="rounded-xl bg-cloud px-4 py-3 text-[0.95rem] text-ink/72">None this week.</p>
+            )}
+            <ul className="space-y-4">
+              {draft.extras.map((x, i) => {
+                const set = (patch: Partial<ExtraDraft>) =>
+                  edit((d) => ({ ...d, extras: d.extras.map((y, j) => (j === i ? { ...y, ...patch } : y)) }));
+                return (
+                  <li key={x.key} className="rounded-xl bg-cloud p-4">
+                    <Field label="Heading">
+                      <input
+                        className={input}
+                        value={x.heading}
+                        placeholder="e.g. Birthdays this month"
+                        onChange={(e) => set({ heading: e.target.value })}
+                      />
+                    </Field>
+                    <Field label="What it says" className="mt-3">
+                      <textarea
+                        className={`${input} min-h-32`}
+                        value={x.body}
+                        onChange={(e) => set({ body: e.target.value })}
+                      />
+                    </Field>
+                    {(!x.heading.trim() || !x.body.trim()) && (
+                      <p className="mt-2 text-[0.85rem] text-clay">
+                        Needs a heading and some text, or it won’t show on the page.
+                      </p>
+                    )}
+                    <RowTools
+                      index={i}
+                      count={draft.extras.length}
+                      onMove={(to) => edit((d) => ({ ...d, extras: move(d.extras, i, to) }))}
+                      onRemove={() => edit((d) => ({ ...d, extras: d.extras.filter((_, j) => j !== i) }))}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+            <AddButton
+              onClick={() =>
+                edit((d) => ({ ...d, extras: [...d.extras, { key: newId(), heading: "", body: "" }] }))
+              }
+            >
+              Add a section
             </AddButton>
           </Card>
         )}

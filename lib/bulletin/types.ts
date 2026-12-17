@@ -48,6 +48,16 @@ export type Series = {
   weeks: SeriesWeek[];
 };
 
+/**
+ * A section the secretary added to the paper that isn't one of the regular
+ * ones ("Birthdays this month"). Kept as printed: body lines stay as lines,
+ * a blank line starts a new paragraph, **bold** and *italic* only.
+ */
+export type ExtraSection = {
+  heading: string;
+  body: string;
+};
+
 export type BulletinStatus = "draft" | "published";
 
 export type Bulletin = {
@@ -61,18 +71,21 @@ export type Bulletin = {
   praise: string[];
   article: Article;
   series: Series;
+  /** Sections found on the paper beyond the regular ones, in printed order. */
+  extra_sections: ExtraSection[];
   published_at: string | null;
   updated_at: string | null;
 };
 
-/** The six editable pieces of a bulletin. */
+/** The editable pieces of a bulletin. */
 export type SectionKey =
   | "order_of_service"
   | "announcements"
   | "prayer_groups"
   | "praise"
   | "article"
-  | "series";
+  | "series"
+  | "extra_sections";
 
 export type StaffRole = "admin" | "secretary";
 

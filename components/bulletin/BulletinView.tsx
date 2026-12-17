@@ -55,6 +55,7 @@ export function BulletinView({
   const jumps = [
     hasOrder(bulletin) && { id: "order", label: "Order of service" },
     bulletin.announcements.length > 0 && { id: "news", label: "This week" },
+    ...bulletin.extra_sections.map((x, i) => ({ id: `extra-${i + 1}`, label: x.heading })),
     bulletin.praise.length > 0 && { id: "good-news", label: "Good news" },
     hasPrayer(bulletin) && { id: "prayer", label: "Prayer list" },
     hasArticle(bulletin) && { id: "message", label: "From the minister" },
@@ -156,6 +157,22 @@ export function BulletinView({
               </ul>
             </section>
           )}
+
+          {/* Sections the secretary added to the paper beyond the regular ones — as printed. */}
+          {bulletin.extra_sections.map((x, i) => (
+            <section key={i} id={`extra-${i + 1}`} className="scroll-mt-6 print:break-inside-avoid">
+              <h2 className="font-display text-[2rem] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance text-ink">
+                {x.heading}
+              </h2>
+              <div className="mt-5 max-w-[62ch] space-y-4 text-[1.05rem] leading-[1.7] text-ink/80">
+                {paragraphs(x.body).map((p, pi) => (
+                  <p key={pi}>
+                    <RichLines text={p} keyBase={`x${i}p${pi}`} />
+                  </p>
+                ))}
+              </div>
+            </section>
+          ))}
 
           {bulletin.praise.length > 0 && (
             <section id="good-news" className="scroll-mt-6">

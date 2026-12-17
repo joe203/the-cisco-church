@@ -342,7 +342,7 @@ prayer list, standing times/contact. Print stylesheet included (`print:`
 variants), so it can still produce paper while the congregation transitions.
 Design signature: the dotted-leader run sheet and the big date stamp; reuses
 the Texas-morning tokens. Standing details (weekly meetings, preacher/elders/
-secretary) live in `lib/site.ts` — only the six weekly pieces are editable (incl. "Good news" = praise reports, column `praise`, migration 033, applied 2026-11-11; secretary can edit it; does not carry over to the next week).
+secretary) live in `lib/site.ts` — only the six weekly pieces are editable (incl. "Good news" = praise reports, column `praise`, migration 033, applied 2026-11-11; secretary can edit it; does not carry over to the next week). **Other sections** (column `extra_sections`, migration 038, applied 2026-12-17, Joe's request): anything the secretary adds to the paper beyond the regular sections ("Birthdays this month") is kept by the PDF reader as {heading, body}, shown on /bulletin as printed after "This week", editable/removable in the editor (both roles), and named in the "draft ready" email ("New this week" vs the Sunday before). Never needs its own approval — the paper is already approved; it starts blank each week.
 
 **Data:** `cisco_bulletins` (one row per Sunday; order_of_service,
 announcements, prayer_groups, praise, article, series as validated jsonb — see
@@ -381,7 +381,7 @@ Seed fallback: `lib/bulletin/seed.ts` (the Oct 4, 2026 printed bulletin).
   the PDF to `bulletin@theciscochurch.org` → Mailgun route → `POST
   /api/inbound/bulletin` (`lib/bulletin/inbound.ts`). Accepts only: a valid
   Mailgun HMAC signature (`MAILGUN_SIGNING_KEY`), a `From` that is a
-  `cisco_staff` address, and a passing **DKIM** result. Answers instantly, then
+  `cisco_staff` address, and a passing **DKIM** result for the From domain (read from the TOPMOST `Authentication-Results` header, which Mailgun adds; route forwards carry no X-Mailgun-Dkim-Check-Result). First real email worked 2026-12-17. Answers instantly, then
   reads/saves via `after()`; always a DRAFT, never published. Replies (to the
   sender + all admins) via `lib/mail.ts` using `MAILGUN_SENDING_KEY` — a key
   scoped to theciscochurch.org ONLY. `cisco_inbound_log` (migration 008) gives

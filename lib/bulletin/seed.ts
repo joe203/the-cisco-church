@@ -88,6 +88,7 @@ export const seedBulletin: Bulletin = {
     },
   ],
   praise: [],
+  extra_sections: [],
 
   article: {
     kicker: "From the Minister’s Desk",
