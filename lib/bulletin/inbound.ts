@@ -40,58 +40,37 @@ export function addressOf(from: string): string {
 const MAILGUN_AUTHSERV = /^mx[a-z]?\.mailgun\.org$/i;
 
 /**
- * Did the sender's mail provider really send this, according to Mailgun?
+ * Did the message's DKIM signature verify, according to Mailgun, for the
+ * domain of the address it claims to be From? DKIM is the check that survives
+ * forwarding and ties the message to the sender's mail provider (Outlook and
+ * Gmail both sign). SPF alone is not accepted — it only covers the hidden
+ * envelope sender, not the "From" address a person sees.
  *
- * Mailgun reports its checks in two ways, and does NOT always add the first:
- *   - X-Mailgun-Dkim-Check-Result: Pass (only sometimes — 2026-12-17, two of
- *     three real Gmail sends arrived without it and were wrongly refused);
- *   - the standard Authentication-Results header it prepends, e.g.
- *     "mxa.mailgun.org; dkim=pass header.d=gmail.com; …; dmarc=pass … header.from=gmail.com".
- * Either is accepted. For the second, only the TOPMOST Authentication-Results
- * counts (Mailgun prepends; anything below it came with the message and could
- * be forged), it must be written by a mailgun.org server, and the passing DKIM
- * or DMARC result must be for the domain in the visible From address. SPF
- * alone is not accepted — it covers only the hidden envelope sender.
+ * Mailgun reports its verdict in the Authentication-Results header it adds on
+ * receipt (route forwards carry no X-Mailgun-Dkim-Check-Result). Only the
+ * TOPMOST such header is Mailgun's own; any lower one came with the message
+ * and could be forged by the sender, so it is never read. The pass must be for
+ * the From domain itself (or a parent of it), so a valid signature from some
+ * other domain proves nothing.
  */
-export function senderVerified(fields: Record<string, string>, fromAddress = ""): boolean {
-  const checkValues: string[] = [];
-  for (const [name, value] of Object.entries(fields)) {
-    if (/^x-mailgun-dkim-check-result$/i.test(name)) checkValues.push(value);
-  }
-  let headers: [string, string][] = [];
+export function senderVerified(fields: Record<string, string>, fromAddress: string): boolean {
+  const fromDomain = fromAddress.split("@")[1]?.toLowerCase() ?? "";
+  if (!fromDomain) return false;
+  let headers: [string, string][];
   try {
     headers = JSON.parse(fields["message-headers"] ?? "[]") as [string, string][];
   } catch {
-    headers = [];
+    return false;
   }
-  for (const [name, value] of headers) {
-    if (/^x-mailgun-dkim-check-result$/i.test(name)) checkValues.push(String(value));
-  }
-  if (checkValues.some((v) => v.trim().toLowerCase() === "pass")) return true;
-
-  const fromDomain = (fromAddress || addressOf(fields["from"] ?? fields["sender"] ?? "")).split("@")[1] ?? "";
-  if (!fromDomain) return false;
   const top = headers.find(([name]) => /^authentication-results$/i.test(name))?.[1];
-  return mailgunResultPasses(String(top ?? ""), fromDomain);
-}
-
-/** One Authentication-Results value, written by Mailgun, vouching for fromDomain. */
-export function mailgunResultPasses(value: string, fromDomain: string): boolean {
-  const [authserv, ...rest] = value.split(";");
-  if (!/^\s*[a-z0-9.-]+\.mailgun\.org\s*$/i.test(authserv ?? "")) return false;
-  const domain = fromDomain.trim().toLowerCase();
-  const aligned = (d: string) => {
-    const x = d.trim().toLowerCase().replace(/^"|"$/g, "");
-    return x === domain || domain.endsWith(`.${x}`);
-  };
-  for (const raw of rest) {
-    const part = raw.trim();
-    const dkim = part.match(/^dkim=pass\b.*?\bheader\.d=([^\s;]+)/i);
-    if (dkim && aligned(dkim[1])) return true;
-    const dmarc = part.match(/^dmarc=pass\b.*?\bheader\.from=([^\s;]+)/i);
-    if (dmarc && aligned(dmarc[1])) return true;
-  }
-  return false;
+  if (!top) return false;
+  const [authserv, ...results] = String(top).split(";").map((s) => s.trim());
+  if (!MAILGUN_AUTHSERV.test(authserv.split(/\s+/)[0] ?? "")) return false;
+  return results.some((r) => {
+    if (!/^dkim=pass\b/i.test(r)) return false;
+    const d = r.match(/\bheader\.d=([^\s;]+)/i)?.[1]?.toLowerCase();
+    return !!d && (fromDomain === d || fromDomain.endsWith(`.${d}`));
+  });
 }
 
 /**
