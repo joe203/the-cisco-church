@@ -1,9 +1,11 @@
 import { NextResponse, after } from "next/server";
 import {
   addressOf,
+  authDiagnostics,
   findStaffByEmail,
   MAX_PDF_BYTES,
   processInbound,
+  replyUnverified,
   senderVerified,
   verifyMailgunSignature,
 } from "@/lib/bulletin/inbound";
@@ -58,7 +60,14 @@ export async function POST(request: Request) {
   const fields: Record<string, string> = {};
   for (const [name, value] of form.entries()) if (typeof value === "string") fields[name] = value;
   if (!senderVerified(fields)) {
+    // Keep what Mailgun actually sent (auth headers only), and tell the real
+    // staff member — a silent drop reads as "the email path is broken".
+    await db
+      .from("cisco_inbound_log")
+      .update({ metadata: { auth: authDiagnostics(fields) } })
+      .eq("message_id", messageId);
     await finish("ignored", "sender failed DKIM verification");
+    after(() => replyUnverified(staff, subject).catch(() => undefined));
     return NextResponse.json({ ok: true });
   }
 

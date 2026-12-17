@@ -57,6 +57,46 @@ export function senderVerified(fields: Record<string, string>): boolean {
   return values.some((v) => v.trim().toLowerCase() === "pass");
 }
 
+/**
+ * What Mailgun actually told us about a message's authenticity, kept on the
+ * inbound log when a message is turned away so the cause is visible instead of
+ * guessed. Header NAMES plus the values of the authentication headers only —
+ * never the body, addresses beyond the sender, or attachments.
+ */
+export function authDiagnostics(fields: Record<string, string>): Record<string, unknown> {
+  const AUTH = /^(x-mailgun-|authentication-results$|arc-authentication-results$|received-spf$)/i;
+  const fieldNames = Object.keys(fields).filter((n) => !/^(body-|stripped-|attachment-)/i.test(n));
+  const auth: [string, string][] = [];
+  let headerNames: string[] = [];
+  const dkimDomains: string[] = [];
+  for (const [name, value] of Object.entries(fields)) {
+    if (AUTH.test(name)) auth.push([name, value.slice(0, 500)]);
+  }
+  try {
+    const headers = JSON.parse(fields["message-headers"] ?? "[]") as [string, string][];
+    headerNames = headers.map(([n]) => n);
+    for (const [name, value] of headers) {
+      if (AUTH.test(name)) auth.push([name, String(value).slice(0, 500)]);
+      if (/^dkim-signature$/i.test(name)) {
+        const d = String(value).match(/\bd=([^;\s]+)/i);
+        if (d) dkimDomains.push(d[1].toLowerCase());
+      }
+    }
+  } catch {
+    headerNames = ["(message-headers unparseable)"];
+  }
+  return { field_names: fieldNames, header_names: headerNames, auth_headers: auth, dkim_signed_by: dkimDomains };
+}
+
+/** Told to a real staff member whose message could not be verified — never silence. */
+export const UNVERIFIED_REPLY =
+  `Your email to bulletin@ reached the website, but I couldn't confirm it really came from your email account, so I didn't read it. Nothing was changed on the website.\n\n` +
+  `Joe has been told and is looking into it. In the meantime you can upload the PDF yourself:\n${SITE}/staff`;
+
+export async function replyUnverified(staff: StaffMember, subject: string): Promise<void> {
+  await reply(staff, subject ? `Re: ${subject}` : "Your bulletin email", UNVERIFIED_REPLY);
+}
+
 export async function findStaffByEmail(email: string): Promise<StaffMember | null> {
   const db = getServiceClient();
   if (!db) return null;
