@@ -59,7 +59,7 @@ export async function POST(request: Request) {
 
   const fields: Record<string, string> = {};
   for (const [name, value] of form.entries()) if (typeof value === "string") fields[name] = value;
-  if (!senderVerified(fields)) {
+  if (!senderVerified(fields, senderAddress)) {
     // Keep what Mailgun actually sent (auth headers only), and tell the real
     // staff member — a silent drop reads as "the email path is broken".
     await db

@@ -35,26 +35,41 @@ export function addressOf(from: string): string {
   return (match ? match[1] : from).trim().toLowerCase();
 }
 
+/** Mailgun's receiving servers, as they name themselves in Authentication-Results. */
+const MAILGUN_AUTHSERV = /^mx[a-z]?\.mailgun\.org$/i;
+
 /**
- * Did the message's DKIM signature verify, according to Mailgun? DKIM is the
- * check that survives forwarding and ties the message to the sender's mail
- * provider (Outlook and Gmail both sign). SPF alone is not accepted — it only
- * covers the hidden envelope sender, not the "From" address a person sees.
+ * Did the message's DKIM signature verify, according to Mailgun, for the
+ * domain of the address it claims to be From? DKIM is the check that survives
+ * forwarding and ties the message to the sender's mail provider (Outlook and
+ * Gmail both sign). SPF alone is not accepted — it only covers the hidden
+ * envelope sender, not the "From" address a person sees.
+ *
+ * Mailgun reports its verdict in the Authentication-Results header it adds on
+ * receipt (route forwards carry no X-Mailgun-Dkim-Check-Result). Only the
+ * TOPMOST such header is Mailgun's own; any lower one came with the message
+ * and could be forged by the sender, so it is never read. The pass must be for
+ * the From domain itself (or a parent of it), so a valid signature from some
+ * other domain proves nothing.
  */
-export function senderVerified(fields: Record<string, string>): boolean {
-  const values: string[] = [];
-  for (const [name, value] of Object.entries(fields)) {
-    if (/^x-mailgun-dkim-check-result$/i.test(name)) values.push(value);
-  }
+export function senderVerified(fields: Record<string, string>, fromAddress: string): boolean {
+  const fromDomain = fromAddress.split("@")[1]?.toLowerCase() ?? "";
+  if (!fromDomain) return false;
+  let headers: [string, string][];
   try {
-    const headers = JSON.parse(fields["message-headers"] ?? "[]") as [string, string][];
-    for (const [name, value] of headers) {
-      if (/^x-mailgun-dkim-check-result$/i.test(name)) values.push(value);
-    }
+    headers = JSON.parse(fields["message-headers"] ?? "[]") as [string, string][];
   } catch {
-    // unparseable headers simply contribute nothing
+    return false;
   }
-  return values.some((v) => v.trim().toLowerCase() === "pass");
+  const top = headers.find(([name]) => /^authentication-results$/i.test(name))?.[1];
+  if (!top) return false;
+  const [authserv, ...results] = String(top).split(";").map((s) => s.trim());
+  if (!MAILGUN_AUTHSERV.test(authserv.split(/\s+/)[0] ?? "")) return false;
+  return results.some((r) => {
+    if (!/^dkim=pass\b/i.test(r)) return false;
+    const d = r.match(/\bheader\.d=([^\s;]+)/i)?.[1]?.toLowerCase();
+    return !!d && (fromDomain === d || fromDomain.endsWith(`.${d}`));
+  });
 }
 
 /**
