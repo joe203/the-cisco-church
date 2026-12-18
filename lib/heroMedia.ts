@@ -2,7 +2,7 @@
  * Hero reel rotation — the desktop hero cycles through this list in order,
  * cutting cleanly between items, then loops back to the start.
  *
- * Currently a single entry: Joe's own ~28s edit, framed for the glass
+ * Currently a single entry: a ~23s edit (v6), refreshed every 4–6 weeks, framed for the glass
  * diagonal (see CURRENT_STATUS → "Homepage hero"). The notes below apply
  * if it ever goes back to a multi-item rotation.
  *
@@ -60,12 +60,12 @@ export type HeroReelItem =
 export const heroReel: HeroReelItem[] = [
   {
     type: "video",
-    file: "/videos/hero/hero-reel-v5.mp4",
-    poster: "/videos/hero/hero-reel-v5-poster.jpg",
-    duration: 27.9,
-    // Joe framed this edit for the glass hero: subjects sit right of the diagonal.
+    file: "/videos/hero/hero-reel-v6.mp4",
+    poster: "/videos/hero/hero-reel-v6-poster.jpg",
+    duration: 22.6,
+    // v6 (2026-12-18): people-first; portrait clips sit in a gold-edged panel in the clear window.
     focus: "100% 40%",
-    alt: "The church building, then Sunday preaching, song leading, kids, and fellowship",
+    alt: "Sunday preaching, then church families at a s'mores night, kids caroling, and fellowship",
   },
 ];
 
@@ -79,7 +79,7 @@ export const heroReel: HeroReelItem[] = [
  * the video (see HeroVideoMobile). Both share the desktop's `focus`.
  */
 export const heroMobile = {
-  video: "/videos/hero/hero-reel-v5-mobile.mp4",
+  video: "/videos/hero/hero-reel-v6-mobile.mp4",
   still: "/images/hero-mobile/joe-preaching.jpg",
   focus: "100% 40%",
 } as const;

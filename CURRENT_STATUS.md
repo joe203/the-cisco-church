@@ -583,6 +583,16 @@ loops behind the hero. Joe picked this layout from three trial versions
 - No burned-in captions — the headline already carries the message, and
   captions get cut by the line.
 
+**v6 (2026-12-18) — people-first, refreshed every 4–6 weeks.** ~22.6s, built
+by Claude from `photos_v3/` (s'mores night, caroling) + kept v5 shots. No
+building, no Lord's Supper (Joe: stale). Device: upright phone footage sits in a
+**gold-edged panel** (4px `#F7BB50`) in the clear window, over a blurred copy of
+the same shot; panel top stays below the nav (y ≥ 92 of 1080), 48px from the
+right edge. Slow motion (0.5x, motion-interpolated) on faces/expressions; the
+last shot crossfades into a copy of the first so the loop is invisible. The
+recipe is `video_v2/build_hero_v6.sh` (HEIC photos converted with pillow-heif
+first). Master: `video_v2/website_hero_clip_v6.mp4`.
+
 **Swapping in a new edit:** Joe drops `video_v2/website_hero_clip_vN.mp4`, then
 ```
 ffmpeg -i video_v2/website_hero_clip_vN.mp4 -an -c:v libx264 -preset slow \
