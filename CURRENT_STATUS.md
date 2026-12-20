@@ -10,7 +10,7 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
 
-## The Gift of Hope — deck + handouts (2026-12-20, Sunday morning)
+## The Gift of Hope — deck + handouts — LIVE 2026-12-20 (cd3dfff), synced
 - From Joe's "Gifts Worth Giving - lsn 2 - WHITE notes" + his 13 slides. Deck `the-gift-of-hope`
   (`seed-deck-17`), `public/sermons/the-gift-of-hope/slides/01–13.jpg`; presenter outlines = that
   stretch of the notes. Key verse Romans 15:13 (NIV). 6 short points; reflection guide (6 questions,
