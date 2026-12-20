@@ -10,6 +10,15 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
 
+## The Gift of Hope — deck + handouts (2026-12-20, Sunday morning)
+- From Joe's "Gifts Worth Giving - lsn 2 - WHITE notes" + his 13 slides. Deck `the-gift-of-hope`
+  (`seed-deck-17`), `public/sermons/the-gift-of-hope/slides/01–13.jpg`; presenter outlines = that
+  stretch of the notes. Key verse Romans 15:13 (NIV). 6 short points; reflection guide (6 questions,
+  MY DRAFTS except Q3 = Joe's own); quotes = his 2 "Gold nugget" lines + slide 8. PDFs in
+  `public/downloads/the-gift-of-hope/` (built from a dev server with the Supabase env blanked, so
+  it read the seed). No online handout page (like /gift01) for this lesson.
+- After deploy: `node scripts/sync-sermons.mjs`.
+
 ## Guest spotlight — Landon Thompson, "The Gift of Presence" (2026-12-09, NOT deployed yet)
 - In a guest's week the homepage spotlight is the guest's lesson (`GuestSpotlight.tsx`), not Joe's
   next one: title, Joe's title slide (`public/sermons/the-gift-of-presence/title-slide.jpg`), short

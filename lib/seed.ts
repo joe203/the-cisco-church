@@ -974,6 +974,63 @@ const theGiftOfHope: SermonDetail = {
   teaser: "Because of Jesus, tomorrow holds possibilities that yesterday could never take away.",
   artwork_url: "/sermons/the-gift-of-hope/title-slide.jpg",
   series: giftsSeries,
+  // Deck + handouts from Joe's "Gifts Worth Giving - lsn 2 - WHITE notes" + his 13 slides (2026-12-20).
+  // Quotes = his two "Gold nugget" lines + slide 8, word for word. Guide questions are drafts for Joe.
+  scripture_ref: "Romans 15:13",
+  scripture_text:
+    "“May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.”",
+  deck_slug: "the-gift-of-hope",
+  nuggets: [
+    "Don’t wait until a blessing becomes a memory to recognize its value.",
+    "Darkness is not evidence that God is absent.",
+    "Hope is not the expectation that tomorrow will be easy. It is the assurance that we will not face tomorrow alone.",
+  ],
+  guide_questions: [
+    "Read Isaiah 9:2. Think of a dark season you’ve walked through. Looking back, what was God doing that you couldn’t see at the time?",
+    "Read Luke 2:8–14 and Matthew 2:1–2, 9–11. The shepherds and the Magi were very different people, but both responded to what God revealed. What helps you notice what God is doing, and what keeps you from noticing?",
+    "What might God be providing today that we won’t fully appreciate until twenty years from now?",
+    "Read Matthew 1:23 and 1 Timothy 1:1. What is the difference between hoping things will get better and hoping in a person? Why does that matter when health, loneliness, money, or loss press in?",
+    "Read Romans 15:13. Where does hope come from, how does it get in, and by what power? Where have you been trying to talk yourself into hope on your own?",
+    "Recognize, remind, walk alongside: which comes hardest for you? Who is one person you could sit beside this week?",
+  ],
+  points: [
+    {
+      position: 1,
+      title: "God Works in the Dark",
+      label: "Isaiah 9:2",
+      body: "God can be doing something wonderful while we are still surrounded by darkness.",
+    },
+    {
+      position: 2,
+      title: "The Christmas Story Belongs to the Noticers",
+      label: "Luke 2:8–14 · Matthew 2:1–2, 9–11",
+      body: "Don’t wait until a blessing becomes a memory to recognize its value.",
+    },
+    {
+      position: 3,
+      title: "Hope Has a Name",
+      label: "Matthew 1:23 · 1 Timothy 1:1",
+      body: "Our hope rests in a person, not in a prediction about our circumstances.",
+    },
+    {
+      position: 4,
+      title: "Receive Hope, Then Give It",
+      label: "Romans 15:13",
+      body: "You can’t give away a hope you haven’t received. The overflow is what lands on the people around us.",
+    },
+    {
+      position: 5,
+      title: "Recognize, Remind, Walk Alongside",
+      label: "Give the gift of hope",
+      body: "Never underestimate what one person sitting beside you can do.",
+    },
+    {
+      position: 6,
+      title: "Look for the Star",
+      label: "Closing",
+      body: "Our dark nights have a Star.",
+    },
+  ],
 };
 
 const theGiftOfRemembrance: SermonDetail = {
@@ -2815,6 +2872,90 @@ const theGiftOfPerspectiveSlides: SeedSlideInput[] = [
   },
 ];
 
+// Gifts Worth Giving, Lesson 2 deck — Joe's 13 slides (Dec 20). Each slide's presenter
+// outline is that stretch of his notes ("ON SCREEN · NN").
+const H = "the-gift-of-hope";
+const theGiftOfHopeSlides: SeedSlideInput[] = [
+  {
+    position: 1,
+    html: imageSlide(H, 1, "The Gift of Hope: Helping Others See What Could Be."),
+    outline_html: "<p><strong>Gifts Worth Giving — Lesson 2: The Gift of Hope</strong> <em>(Romans 15:13)</em></p><p><strong>Transition from the video.</strong> <em>The title stays up. Walk up and let the last chord settle. Take one breath of quiet.</em></p><p>&ldquo;That&rsquo;s our church family. Around a fire. Around a table. Sitting with our friends at the nursing home.</p><p>None of that made the news. But in every one of those pictures, someone was carrying a little light into someone else&rsquo;s night.</p><p>That&rsquo;s what this morning is about: <strong>The Gift of Hope.</strong>&rdquo;</p>",
+    notes: null,
+  },
+  {
+    position: 2,
+    html: imageSlide(H, 2, "When we see what God can do, we begin to see what life can become."),
+    outline_html: "<p><strong>Opening: the lens and the darkness</strong></p><p><em>A few comments about the previous lesson, The Gift of Perspective.</em></p><p>&bull; &ldquo;Two weeks ago we said that what we see depends on the lens we&rsquo;re looking through.&rdquo;</p><p>When we stop looking through God&rsquo;s lens, we see the world, and our own lives, through our own eyes.</p><p>The human journey from creation to Jerusalem was a journey from paradise to darkness, in spite of the fact that God was reaching out to humanity.</p><p>Is it possible we struggle to get life right because we make the same mistake people have made for centuries? <strong>We stop living the way we were created to live.</strong></p><p><em>Lead to today&rsquo;s lesson.</em> This hope was introduced in the OT. God has always wanted us to see things clearly.</p><p><strong>When we see what God can do, we begin to see what life can become.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 3,
+    html: imageSlide(H, 3, "Follow along: Isaiah 9:2, a great light. Luke 2:8–14, the shepherds. Matthew 2:1–2, 9–11, the Magi and the star."),
+    outline_html: "<p><strong>Part 1 – God works in the dark</strong></p><p><strong>Isaiah 9:2</strong> — The people walking in darkness have seen a great light.</p><p><em>Two young men read:</em> <strong>Luke 2:8–14</strong> (shepherds) &middot; <strong>Matthew 2:1–2, 9–11</strong> (Magi and the star)</p><p>The people of God had been waiting on the Messiah. <strong>Nobody debated whether He would come. The problem was, when He finally came, hardly anyone noticed.</strong></p><p>God has a way of delivering even when we aren&rsquo;t looking for it.<br>&bull; God is delivering something good today. Do you see it?<br>&bull; Too often we only see it 20 or 30 years later, looking back. By then the moment has passed.<br>&bull; A parent who realizes, once the children are grown, how precious those years were, and that they missed some of them because back then they didn&rsquo;t value those moments.<br>&bull; God has blessings for today. God is a God of today.</p><p><strong>God can be doing something wonderful while we are still surrounded by darkness.</strong></p><p>The shepherds and the Magi were very different people, but both responded to what God revealed to them.</p><p>Scripture doesn&rsquo;t tell us how many people saw or ignored the star. It does tell us that the Magi recognized its significance and responded.</p>",
+    notes: null,
+  },
+  {
+    position: 4,
+    html: imageSlide(H, 4, "The Christmas story belongs to the noticers."),
+    outline_html: "<p><strong>The Christmas story belongs to the noticers.</strong></p><p><em>Will you be a noticer of what God is doing today?</em></p><p><strong>Today:</strong> <em>What might God be providing today that we won&rsquo;t fully appreciate until twenty years from now?</em></p>",
+    notes: null,
+  },
+  {
+    position: 5,
+    html: imageSlide(H, 5, "Don’t wait until a blessing becomes a memory to recognize its value."),
+    outline_html: "<p><strong>Don&rsquo;t wait until a blessing becomes a memory to recognize its value.</strong></p><p>The shepherds ran to see it. The Magi traveled for months to find it. And what they found wasn&rsquo;t a feeling, or an idea. <strong>It was a baby.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 6,
+    html: imageSlide(H, 6, "Hope has a name. His name is Jesus. Matthew 1:23: Immanuel, God with us. 1 Timothy 1:1: Christ Jesus our hope."),
+    outline_html: "<p><strong>Part 2 – Hope has a name</strong></p><p><strong>Hope has a name. His name is Jesus.</strong> <em>(The theological foundation of the lesson.)</em></p><p>&bull; <strong>Matthew 1:23</strong> — Immanuel, God with us.<br>&bull; <strong>1 Timothy 1:1</strong> — Christ Jesus our hope.</p><p>Christian hope is not simply optimism, positive thinking or the expectation that circumstances will improve.</p>",
+    notes: null,
+  },
+  {
+    position: 7,
+    html: imageSlide(H, 7, "Our hope rests in a person, not in a prediction about our circumstances."),
+    outline_html: "<p><strong>Our hope rests in a person, not in a prediction about our circumstances.</strong></p><p>For someone facing declining health, loneliness, financial difficulties or the loss of someone they love, this distinction is especially important.</p>",
+    notes: null,
+  },
+  {
+    position: 8,
+    html: imageSlide(H, 8, "Hope is not the expectation that tomorrow will be easy. It is the assurance that we will not face tomorrow alone."),
+    outline_html: "<p><strong>Hope is not the expectation that tomorrow will be easy. It is the assurance that we will not face tomorrow alone.</strong></p><p><strong>Darkness is not evidence that God is absent.</strong></p><p>So if hope is a person, how does that hope get inside of us? How does it become mine?</p>",
+    notes: null,
+  },
+  {
+    position: 9,
+    html: imageSlide(H, 9, "Romans 15:13: May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit. (NIV)"),
+    outline_html: "<p><strong>Part 3 – Receive hope, then give it</strong></p><p><strong>Romans 15:13</strong> — &ldquo;May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.&rdquo; (NIV)</p><p>Notice where hope comes from: <strong>the God of hope.</strong> How it gets in: <strong>as you trust in Him.</strong> By what power: <strong>the Holy Spirit.</strong></p><p>We don&rsquo;t manufacture hope. We don&rsquo;t talk ourselves into it. God fills us as we trust Him, by His Spirit.</p>",
+    notes: null,
+  },
+  {
+    position: 10,
+    html: imageSlide(H, 10, "You can’t give away a hope you haven’t received."),
+    outline_html: "<p><strong>You can&rsquo;t give away a hope you haven&rsquo;t received.</strong></p><p>The hope that you can give to others is the hope that lives in you. So you can only give what you have.</p><p>Then Paul says, &ldquo;so that you may overflow.&rdquo; God doesn&rsquo;t fill us to the brim and stop. <strong>The overflow is what lands on the people around us.</strong></p><p><strong>We can help others see what their circumstances have made difficult to see.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 11,
+    html: imageSlide(H, 11, "Give the gift of hope: 1 Recognize. 2 Remind. 3 Walk alongside."),
+    outline_html: "<p><strong>Give the gift of hope</strong></p><p><strong>1. Recognize</strong> — Train yourself to notice God&rsquo;s goodness rather than allowing difficulties to occupy your entire field of vision.</p><p><strong>2. Remind</strong> — Remind yourself and others of God&rsquo;s promises. Speak words that strengthen rather than discourage.</p><p><strong>3. Walk alongside</strong> — Sometimes the greatest gift of hope is helping someone know they don&rsquo;t have to face their darkness alone.</p><p><strong>Video callback:</strong> Remember the pictures at the start? Kids around the bonfire at sunset. Twila opening her gift at the ladies&rsquo; Christmas party at Dana&rsquo;s house. Our young people sitting with the residents at the nursing home. <strong>That&rsquo;s walk alongside.</strong> Someone sitting beside someone else.</p>",
+    notes: null,
+  },
+  {
+    position: 12,
+    html: imageSlide(H, 12, "Never underestimate what one person sitting beside you can do."),
+    outline_html: "<p><strong>Never underestimate what one person sitting beside you can do.</strong> I know, because one person did that for me.</p><p><strong>Closing – Look for the Star</strong></p><p><em>My story, Mr. Hunt (tell it, don&rsquo;t read it):</em> 5th grade band &middot; I wanted the drums &middot; he had no drummer &middot; &ldquo;You can do this.&rdquo; &middot; took a special interest, cared, supported &middot; The Little Drummer Boy before a big crowd &middot; he left &middot; high school parade: his bigger school&rsquo;s band, he noticed us, proud in his eyes.</p><p><strong>He lit a fire in me. He became the star I looked to.</strong></p><p>And at that parade, out of all those bands, he noticed us. Mr. Hunt was a noticer.</p><p><strong>We can be that for each other.</strong></p><p><em>What would it take for Jesus to convince you that you can wake up every morning with hope?</em><br><em>So much hope that it overflows, and you can&rsquo;t help but be contagious.</em></p><p><em>Skip if long:</em><br>&bull; We&rsquo;re a lot like the shepherds.<br>&bull; We&rsquo;ve heard about a Savior and a God who loves his people.<br>&bull; But those promises can feel distant and out of reach.<br>&bull; It&rsquo;s easy to drift into life&rsquo;s routines and forget about God&hellip;<br>&bull; &hellip;until a tragedy makes us dust off the Bible, pray a new prayer, and get reacquainted with Him.</p><p><strong>Mr. Hunt was a light for one fifth-grader. Jesus is the Star for every dark night.</strong></p><p><em>Have you ever stood in a dark room? A dark day? Maybe even a dark life?</em></p><p>You don&rsquo;t have the answers. You don&rsquo;t know how to fix the relationship, how to make ends meet, how you&rsquo;ll survive one more week. <strong>That&rsquo;s the time to look for the Star.</strong></p>",
+    notes: null,
+  },
+  {
+    position: 13,
+    html: imageSlide(H, 13, "Our dark nights have a Star. A star shines over the stable in Bethlehem."),
+    outline_html: "<p><em>Most lights down. Dark Bethlehem slide with the star.</em></p><p>&bull; Bethlehem reminds us that darkness does not have the final word.<br>&bull; God has not promised that we will never experience another dark night. He has given us someone who will walk through those nights with us.</p><p><strong>Our dark nights have a Star.</strong></p><p><em>&ldquo;Let&rsquo;s sing it together.&rdquo; Silent Night, verses 1 and 4. Lights stay down.</em></p>",
+    notes: null,
+  },
+];
+
 function buildDeck(
   id: string,
   slug: string,
@@ -2853,6 +2994,7 @@ export const seedDecks: SeedDeckWithNotes[] = [
   buildDeck("seed-deck-6", "the-jesus-test", "The Jesus Test", "the-jesus-test", theJesusTestSlides),
   buildDeck("seed-deck-7", "ask-better-questions", "Ask Better Questions", "ask-better-questions", askBetterQuestionsSlides),
   buildDeck("seed-deck-8", "with-all-his-might", "With All His Might", "with-all-his-might", withAllHisMightSlides),
+  buildDeck("seed-deck-17", "the-gift-of-hope", "The Gift of Hope", "the-gift-of-hope", theGiftOfHopeSlides),
   buildDeck("seed-deck-16", "the-gift-of-perspective", "The Gift of Perspective", "the-gift-of-perspective", theGiftOfPerspectiveSlides),
   buildDeck("seed-deck-15", "the-family-business", "The Family Business", "the-family-business", theFamilyBusinessSlides),
   buildDeck("seed-deck-14", "thankful-to-be-his", "Thankful to Be His", "thankful-to-be-his", thankfulToBeHisSlides),
