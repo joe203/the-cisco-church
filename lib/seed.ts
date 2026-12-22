@@ -973,6 +973,7 @@ const theGiftOfHope: SermonDetail = {
   hook: "What we see today is not all there is to see.",
   teaser: "Because of Jesus, tomorrow holds possibilities that yesterday could never take away.",
   artwork_url: "/sermons/the-gift-of-hope/title-slide.jpg",
+  youtube_url: "https://video.fivesixteen.church/msskc3pw",
   series: giftsSeries,
   // Deck + handouts from Joe's "Gifts Worth Giving - lsn 2 - WHITE notes" + his 13 slides (2026-12-20).
   // Quotes = his two "Gold nugget" lines + slide 8, word for word. Guide questions are drafts for Joe.
