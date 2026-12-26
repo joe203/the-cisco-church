@@ -1040,6 +1040,7 @@ const theGiftOfRemembrance: SermonDetail = {
   hook: "What could the coming year look like if we applied the wisdom we gained this year?",
   teaser: "We cannot rewrite yesterday, but with God’s help, we can allow yesterday to make us wiser, stronger, and better prepared for tomorrow.",
   artwork_url: "/sermons/the-gift-of-remembrance/title-slide.jpg",
+  deck_slug: "the-gift-of-remembrance",
   series: giftsSeries,
 };
 
@@ -2957,6 +2958,136 @@ const theGiftOfHopeSlides: SeedSlideInput[] = [
   },
 ];
 
+// Gifts Worth Giving, Lesson 3 deck — Joe's 25 audience slides (Dec 27), in order.
+const R = "the-gift-of-remembrance";
+const theGiftOfRemembranceSlides: SeedSlideInput[] = [
+  {
+    position: 1,
+    html: imageSlide(R, 1, "The Gift of Remembrance: Yesterday’s Faithfulness, Tomorrow’s Courage."),
+    notes: null,
+  },
+  {
+    position: 2,
+    html: imageSlide(R, 2, "God does not teach us to remember so that we can live in the past. He teaches us to remember so that we can live more faithfully in the future."),
+    notes: null,
+  },
+  {
+    position: 3,
+    html: imageSlide(R, 3, "He gave His people ways to remember: Passover, Exodus 12:14. Ebenezer, 1 Samuel 7:12. Twelve stones, Joshua 4:6–7. The Lord’s Supper, Luke 22:19."),
+    notes: null,
+  },
+  {
+    position: 4,
+    html: imageSlide(R, 4, "1 Corinthians 11:26: For whenever you eat this bread and drink this cup, you proclaim the Lord’s death until he comes."),
+    notes: null,
+  },
+  {
+    position: 5,
+    html: imageSlide(R, 5, "Deuteronomy 8:2: Remember how the Lord your God led you all the way. Deuteronomy 8:14: You will forget the Lord your God. Deuteronomy 8:18: But remember the Lord your God."),
+    notes: null,
+  },
+  {
+    position: 6,
+    html: imageSlide(R, 6, "1 Samuel 17:37: The Lord who rescued me from the paw of the lion and the paw of the bear will rescue me from the hand of this Philistine."),
+    notes: null,
+  },
+  {
+    position: 7,
+    html: imageSlide(R, 7, "Psalm 78:11: They forgot what he had done, the wonders he had shown them. Psalm 78:22: They did not believe in God or trust in his deliverance."),
+    notes: null,
+  },
+  {
+    position: 8,
+    html: imageSlide(R, 8, "Remembering God’s faithfulness yesterday gives us courage to trust Him tomorrow."),
+    notes: null,
+  },
+  {
+    position: 9,
+    html: imageSlide(R, 9, "Where did we see God working this past year?"),
+    notes: null,
+  },
+  {
+    position: 10,
+    html: imageSlide(R, 10, "Every year has weight."),
+    notes: null,
+  },
+  {
+    position: 11,
+    html: imageSlide(R, 11, "Hebrews 12:1: Let us lay aside every weight, and the sin which so easily ensnares us, and let us run with endurance the race that is set before us. (NKJV)"),
+    notes: null,
+  },
+  {
+    position: 12,
+    html: imageSlide(R, 12, "1 Corinthians 10:6: Now these things occurred as examples to keep us from setting our hearts on evil things as they did. 1 Corinthians 10:11: These things happened to them as examples and were written down as warnings for us."),
+    notes: null,
+  },
+  {
+    position: 13,
+    html: imageSlide(R, 13, "We do not have to carry the pain of every experience into the future, but we should carry its wisdom."),
+    notes: null,
+  },
+  {
+    position: 14,
+    html: imageSlide(R, 14, "Putting something behind us doesn’t mean it never mattered. It means something else matters more."),
+    notes: null,
+  },
+  {
+    position: 15,
+    html: imageSlide(R, 15, "Philippians 3:13–14: But one thing I do: Forgetting what is behind and straining toward what is ahead, I press on toward the goal."),
+    notes: null,
+  },
+  {
+    position: 16,
+    html: imageSlide(R, 16, "Joshua 4:21–22: What do these stones mean? Tell them, Israel crossed the Jordan on dry ground. Joshua 4:24: He did this so that all the peoples of the earth might know that the hand of the Lord is powerful."),
+    notes: null,
+  },
+  {
+    position: 17,
+    html: imageSlide(R, 17, "Psalm 145:4: One generation commends your works to another; they tell of your mighty acts."),
+    notes: null,
+  },
+  {
+    position: 18,
+    html: imageSlide(R, 18, "Sometimes the greatest gift for a discouraged person is to remind them of what they already know but have forgotten."),
+    notes: null,
+  },
+  {
+    position: 19,
+    html: imageSlide(R, 19, "What your brain looks for."),
+    notes: null,
+  },
+  {
+    position: 20,
+    html: imageSlide(R, 20, "What we call to mind trains our eyes for what comes next."),
+    notes: null,
+  },
+  {
+    position: 21,
+    html: imageSlide(R, 21, "Romans 12:2: Be transformed by the renewing of your mind. Romans 15:13: Overflow with hope by the power of the Holy Spirit."),
+    notes: null,
+  },
+  {
+    position: 22,
+    html: imageSlide(R, 22, "Lamentations 3:21: Yet this I call to mind and therefore I have hope. Lamentations 3:22–23: His compassions never fail. They are new every morning; great is your faithfulness."),
+    notes: null,
+  },
+  {
+    position: 23,
+    html: imageSlide(R, 23, "Much of what we take into 2027 is a choice."),
+    notes: null,
+  },
+  {
+    position: 24,
+    html: imageSlide(R, 24, "1. What do I need to remember? 2. What do I need to leave behind? 3. Who do I need to help remember?"),
+    notes: null,
+  },
+  {
+    position: 25,
+    html: imageSlide(R, 25, "We cannot change the year behind us, but what we choose to remember from it can change the year ahead of us."),
+    notes: null,
+  },
+];
+
 function buildDeck(
   id: string,
   slug: string,
@@ -2995,6 +3126,7 @@ export const seedDecks: SeedDeckWithNotes[] = [
   buildDeck("seed-deck-6", "the-jesus-test", "The Jesus Test", "the-jesus-test", theJesusTestSlides),
   buildDeck("seed-deck-7", "ask-better-questions", "Ask Better Questions", "ask-better-questions", askBetterQuestionsSlides),
   buildDeck("seed-deck-8", "with-all-his-might", "With All His Might", "with-all-his-might", withAllHisMightSlides),
+  buildDeck("seed-deck-18", "the-gift-of-remembrance", "The Gift of Remembrance", "the-gift-of-remembrance", theGiftOfRemembranceSlides),
   buildDeck("seed-deck-17", "the-gift-of-hope", "The Gift of Hope", "the-gift-of-hope", theGiftOfHopeSlides),
   buildDeck("seed-deck-16", "the-gift-of-perspective", "The Gift of Perspective", "the-gift-of-perspective", theGiftOfPerspectiveSlides),
   buildDeck("seed-deck-15", "the-family-business", "The Family Business", "the-family-business", theFamilyBusinessSlides),

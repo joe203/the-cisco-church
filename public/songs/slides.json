@@ -1,290 +1,325 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "slides": [
     {
       "n": 1,
-      "caption": "Announcement_Dec20_Gift_of_Hope",
+      "caption": "announcements_qr_slide",
       "src": "slide-01.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 2,
-      "caption": "O Come All Ye Faithful · Verse 1 (1/2)",
+      "caption": "Cisco-Welcome-to-Worship",
       "src": "slide-02.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 3,
-      "caption": "O Come All Ye Faithful · Verse 1 (2/2)",
+      "caption": "Humble Yourself · Verse 1 (1/3)",
       "src": "slide-03.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 4,
-      "caption": "O Come All Ye Faithful · Chorus (1/2)",
+      "caption": "Humble Yourself · Verse 1 (2/3)",
       "src": "slide-04.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 5,
-      "caption": "O Come All Ye Faithful · Chorus (2/2)",
+      "caption": "Humble Yourself · Verse 1 (3/3)",
       "src": "slide-05.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 6,
-      "caption": "O Come All Ye Faithful · Verse 3 (1/2)",
+      "caption": "Humble Yourself · Verse 2 (1/3)",
       "src": "slide-06.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 7,
-      "caption": "O Come All Ye Faithful · Verse 3 (2/2)",
+      "caption": "Humble Yourself · Verse 2 (2/3)",
       "src": "slide-07.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 8,
-      "caption": "O Come All Ye Faithful · Chorus (1/2)",
+      "caption": "Humble Yourself · Verse 2 (3/3)",
       "src": "slide-08.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 9,
-      "caption": "O Come All Ye Faithful · Chorus (2/2)",
+      "caption": "I Will Call Upon The Lord · Verse 1 (1/4)",
       "src": "slide-09.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 10,
-      "caption": "Wonderful Story of Love · Verse 1 (1/2)",
+      "caption": "I Will Call Upon The Lord · Verse 1 (2/4)",
       "src": "slide-10.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 11,
-      "caption": "Wonderful Story of Love · Verse 1 (2/2)",
+      "caption": "I Will Call Upon The Lord · Verse 1 (3/4)",
       "src": "slide-11.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 12,
-      "caption": "Wonderful Story of Love · Chorus",
+      "caption": "I Will Call Upon The Lord · Verse 1 (4/4)",
       "src": "slide-12.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 13,
-      "caption": "Wonderful Story of Love · Verse 3 (1/2)",
+      "caption": "I Will Call Upon The Lord · Verse 2 (1/4)",
       "src": "slide-13.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 14,
-      "caption": "Wonderful Story of Love · Verse 3 (2/2)",
+      "caption": "I Will Call Upon The Lord · Verse 2 (2/4)",
       "src": "slide-14.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 15,
-      "caption": "Wonderful Story of Love · Chorus",
+      "caption": "I Will Call Upon The Lord · Verse 2 (3/4)",
       "src": "slide-15.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 16,
-      "caption": "Cisco-Prayer",
+      "caption": "I Will Call Upon The Lord · Verse 2 (4/4)",
       "src": "slide-16.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 17,
-      "caption": "Jesus Keep Me Near the Cross · Verse 1",
+      "caption": "I Will Call Upon The Lord · Chorus",
       "src": "slide-17.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 18,
-      "caption": "Jesus Keep Me Near the Cross · Chorus",
+      "caption": "Cisco-Prayer",
       "src": "slide-18.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 19,
-      "caption": "Jesus Keep Me Near the Cross · Verse 2",
+      "caption": "Fairest Lord Jesus · Verse 1 (1/2)",
       "src": "slide-19.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 20,
-      "caption": "Jesus Keep Me Near the Cross · Chorus",
+      "caption": "Fairest Lord Jesus · Verse 1 (2/2)",
       "src": "slide-20.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 21,
-      "caption": "Jesus Keep Me Near the Cross · Verse 4",
+      "caption": "Cisco-Lords-Supper",
       "src": "slide-21.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 22,
-      "caption": "Jesus Keep Me Near the Cross · Chorus",
+      "caption": "Cisco-Offering",
       "src": "slide-22.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 23,
-      "caption": "Cisco-Lords-Supper",
+      "caption": "Days of Elijah · Verse 1 (1/4)",
       "src": "slide-23.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 24,
-      "caption": "Cisco-Offering",
+      "caption": "Days of Elijah · Verse 1 (2/4)",
       "src": "slide-24.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 25,
-      "caption": "How Great Thou Art · Verse 1 (1/2)",
+      "caption": "Days of Elijah · Verse 1 (3/4)",
       "src": "slide-25.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 26,
-      "caption": "How Great Thou Art · Verse 1 (2/2)",
+      "caption": "Days of Elijah · Verse 1 (4/4)",
       "src": "slide-26.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 27,
-      "caption": "How Great Thou Art · Chorus (1/2)",
+      "caption": "Days of Elijah · Chorus (1/2)",
       "src": "slide-27.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 28,
-      "caption": "How Great Thou Art · Chorus (2/2)",
+      "caption": "Days of Elijah · Chorus (2/2)",
       "src": "slide-28.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 29,
-      "caption": "How Great Thou Art · Verse 4 (1/2)",
+      "caption": "Days of Elijah · Verse 2 (1/4)",
       "src": "slide-29.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 30,
-      "caption": "How Great Thou Art · Verse 4 (2/2)",
+      "caption": "Days of Elijah · Verse 2 (2/4)",
       "src": "slide-30.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 31,
-      "caption": "How Great Thou Art · Chorus (1/2)",
+      "caption": "Days of Elijah · Verse 2 (3/4)",
       "src": "slide-31.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 32,
-      "caption": "How Great Thou Art · Chorus (2/2)",
+      "caption": "Days of Elijah · Verse 2 (4/4)",
       "src": "slide-32.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 33,
-      "caption": "Cisco-Sermon",
+      "caption": "Days of Elijah · Chorus (1/2)",
       "src": "slide-33.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 34,
-      "caption": "Silent Night · Verse 1 (1/2)",
+      "caption": "Days of Elijah · Chorus (2/2)",
       "src": "slide-34.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 35,
-      "caption": "Silent Night · Verse 1 (2/2)",
+      "caption": "Announcement_Dec27_Gift_of_Remembrance",
       "src": "slide-35.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 36,
-      "caption": "Silent Night · Verse 4 (1/2)",
+      "caption": "Sermon: The Gift of Remembrance",
       "src": "slide-36.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 37,
-      "caption": "Silent Night · Verse 4 (2/2)",
+      "caption": "God Is Calling The Prodigal · Verse 1 (1/2)",
       "src": "slide-37.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 38,
-      "caption": "Step 38",
+      "caption": "God Is Calling The Prodigal · Verse 1 (2/2)",
       "src": "slide-38.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 39,
-      "caption": "Joy To The World · Verse 1 (1/2)",
+      "caption": "God Is Calling The Prodigal · Chorus (1/2)",
       "src": "slide-39.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 40,
-      "caption": "Joy To The World · Verse 1 (2/2)",
+      "caption": "God Is Calling The Prodigal · Chorus (2/2)",
       "src": "slide-40.jpg",
       "width": 1218,
       "height": 684
     },
     {
       "n": 41,
-      "caption": "Step 41",
+      "caption": "Announcement_Dec27_Gift_of_Remembrance",
       "src": "slide-41.jpg",
+      "width": 1218,
+      "height": 684
+    },
+    {
+      "n": 42,
+      "caption": "I'm Happy Today · Verse 1 (1/2)",
+      "src": "slide-42.jpg",
+      "width": 1218,
+      "height": 684
+    },
+    {
+      "n": 43,
+      "caption": "I'm Happy Today · Verse 1 (2/2)",
+      "src": "slide-43.jpg",
+      "width": 1218,
+      "height": 684
+    },
+    {
+      "n": 44,
+      "caption": "I'm Happy Today · Verse 2 (1/2)",
+      "src": "slide-44.jpg",
+      "width": 1218,
+      "height": 684
+    },
+    {
+      "n": 45,
+      "caption": "I'm Happy Today · Verse 2 (2/2)",
+      "src": "slide-45.jpg",
+      "width": 1218,
+      "height": 684
+    },
+    {
+      "n": 46,
+      "caption": "Announcement_Dec27_Gift_of_Remembrance",
+      "src": "slide-46.jpg",
       "width": 1218,
       "height": 684
     }

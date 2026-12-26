@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-27",
+  "slides": [
+    {
+      "id": "first-sunday-fellowship",
+      "file": "01.webp",
+      "title": "First Sunday fellowship",
+      "alt": "First Sunday Fellowship. Sunday, January 3. A meal together after the morning service.",
+      "details": [
+        "Sunday, January 3.",
+        "A meal together after the morning service."
+      ]
+    },
+    {
+      "id": "ladies-bible-study",
+      "file": "02.webp",
+      "title": "Ladies’ Bible study",
+      "alt": "Ladies’ Bible Study. Resumes Monday, January 4. 4:30 PM, Fellowship Hall. All ladies are welcome.",
+      "details": [
+        "Resumes Monday, January 4, at 4:30 PM.",
+        "Fellowship Hall.",
+        "All ladies are welcome."
+      ]
+    },
+    {
+      "id": "wednesday-bible-study",
+      "file": "03.webp",
+      "title": "Wednesday evening Bible study",
+      "alt": "Wednesday evening Bible Study. December 30 and January 6, 6:00 to 7:00 PM. No meals, youth activities or classes on these two nights.",
+      "details": [
+        "December 30 and January 6, 6:00–7:00 PM.",
+        "No meals, youth activities or classes on these two nights."
+      ]
+    },
+    {
+      "id": "prayer-requests",
+      "file": "04.webp",
+      "title": "Remember in prayer",
+      "alt": "Remember in Prayer. The names are listed in the text beside this slide.",
+      "currentOnly": true,
+      "details": [
+        "Kennedy and her family: healing, strength, comfort and encouragement.",
+        "Caryon Garrett and family: comfort, peace and strength.",
+        "Joan Penn: relief and healing."
+      ]
+    },
+    {
+      "id": "ongoing-prayers",
+      "file": "05.webp",
+      "title": "Ongoing prayers",
+      "alt": "Ongoing Prayers. The names are listed in the text beside this slide.",
+      "currentOnly": true,
+      "details": [
+        "James & Lauren Dye and family, Sherry Trahan, Jim Dolgener, Mike Lewis, Ken Cebrun, Jason Lowe, Janice Reeve, Spencer Kitchens, Sharon Wilcoxen, Sandra Stuart, Olene Knight, Terry McCormick, Bill Kendall, Family of Jon Denison."
+      ]
+    },
+    {
+      "id": "nursing-home-military",
+      "file": "06.webp",
+      "title": "Nursing home residents and armed forces",
+      "alt": "Nursing Home Residents and Serving in the Armed Forces. The names are listed in the text beside this slide.",
+      "currentOnly": true,
+      "details": [
+        "Nursing home residents: Joan Penn, Cecelia Boles, Johnny Adams, Barbara Brinkley, Joy Davies.",
+        "Serving in the armed forces: Julia Harris."
+      ]
+    }
+  ]
+}

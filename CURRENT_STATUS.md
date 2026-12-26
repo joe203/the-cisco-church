@@ -10,6 +10,15 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
 
+## Sunday, Dec 27 slides: sermon deck, songs, announcements (2026-12-26)
+- **The Gift of Remembrance** deck `the-gift-of-remembrance` (`seed-deck-18`): Joe's 25 audience slides from
+  sermon-framework `sermons/012-Gifts-Worth-Giving/Dec_27/presentation/audience/`. Held until Sunday.
+  No presenter outline on the site (he preaches from Church Slides).
+- **/songs**: 46 slides from the Church Slides project "Dec 27 sermon" (songs + sermon are one project now).
+  The sermon's 38 clicks are collapsed to its title slide, so slide numbers after 36 differ from Church Slides steps.
+- **/announcements**: Dec 27 week, 6 slides from `Dec_27/announcement_slides/` (PNG, no PDF; welcome slide left off);
+  goes live at midnight as Sunday begins. The page had not been updated since Nov 1.
+
 ## The Gift of Hope — deck + handouts — LIVE 2026-12-20 (cd3dfff), synced
 - From Joe's "Gifts Worth Giving - lsn 2 - WHITE notes" + his 13 slides. Deck `the-gift-of-hope`
   (`seed-deck-17`), `public/sermons/the-gift-of-hope/slides/01–13.jpg`; presenter outlines = that
