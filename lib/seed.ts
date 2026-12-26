@@ -1042,6 +1042,63 @@ const theGiftOfRemembrance: SermonDetail = {
   artwork_url: "/sermons/the-gift-of-remembrance/title-slide.jpg",
   deck_slug: "the-gift-of-remembrance",
   series: giftsSeries,
+  // Points + handouts from Joe's "Gift of Remembrance - sermon notes FINAL" (2026-12-26).
+  // Key verse = the one on his printed handout. Quotes = his bold lines, word for word. Guide
+  // questions are drafts built around the handout's "My stones of remembrance" questions.
+  scripture_ref: "Lamentations 3:21–23",
+  scripture_text:
+    "“Yet this I call to mind and therefore I have hope: Because of the Lord’s great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.”",
+  nuggets: [
+    "Remembering God’s faithfulness yesterday gives us courage to trust Him tomorrow.",
+    "Don’t walk away from a hard year with only its wounds. Walk away with its wisdom.",
+    "Putting something behind us doesn’t mean it never mattered. It means something else matters more.",
+  ],
+  guide_questions: [
+    "Read Joshua 4:6–7 and 1 Samuel 7:12. Where did you see God in 2026? Name specific things, not just “everything.” Which one deserves a stone: a photo, a note, or a journal page you’ll see again?",
+    "Read Deuteronomy 8:2, 11–18. Why is it easier to forget God when life is going well? What blessings from this year might you have overlooked?",
+    "Read 1 Samuel 17:34–37. David remembered the lion and the bear before he faced Goliath. What has God already brought you through that could give you courage for what’s ahead?",
+    "Read Hebrews 12:1 and Philippians 3:12–14. What weight do you need to leave behind? What lesson from it do you want to carry into 2027?",
+    "Read Lamentations 3:19–23. Jeremiah doesn’t deny the suffering; he chooses what to bring to mind. What do you call to mind most often, and what is it training you to look for?",
+    "Read Psalm 145:4. Who will you help remember? What story of God’s faithfulness could you tell them this week?",
+  ],
+  points: [
+    {
+      position: 1,
+      title: "God Builds Reminders",
+      label: "Joshua 4:6–7 · Luke 22:19",
+      body: "God knows how quickly we forget. So He gave His people ways to remember.",
+    },
+    {
+      position: 2,
+      title: "Remember What God Has Done",
+      label: "Deuteronomy 8:2, 11–18 · 1 Samuel 17:37",
+      body: "Remembering God’s faithfulness yesterday gives us courage to trust Him tomorrow.",
+    },
+    {
+      position: 3,
+      title: "Remember the Lesson, Leave the Weight",
+      label: "Hebrews 12:1 · 1 Corinthians 10:1–13",
+      body: "We do not have to carry the pain of every experience into the future, but we should carry its wisdom.",
+    },
+    {
+      position: 4,
+      title: "Put It Behind You Without Denying It",
+      label: "Philippians 3:12–14",
+      body: "Putting something behind us doesn’t mean it never mattered. It means something else matters more.",
+    },
+    {
+      position: 5,
+      title: "Give the Gift of Remembrance",
+      label: "Joshua 4:21–24 · Psalm 145:4",
+      body: "Sometimes the greatest gift for a discouraged person is to remind them of what they already know but have forgotten.",
+    },
+    {
+      position: 6,
+      title: "Choose What You Carry Into 2027",
+      label: "Lamentations 3:21–23 · Romans 12:2",
+      body: "What we call to mind trains our eyes for what comes next.",
+    },
+  ],
 };
 
 export const seedSermons: SermonDetail[] = [

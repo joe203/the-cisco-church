@@ -19,6 +19,13 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **/announcements**: Dec 27 week, 6 slides from `Dec_27/announcement_slides/` (PNG, no PDF; welcome slide left off);
   goes live at midnight as Sunday begins. The page had not been updated since Nov 1.
 
+## The Gift of Remembrance — points + handouts (2026-12-26, Joe OK'd deploy)
+- From Joe's "Gift of Remembrance - sermon notes FINAL". 6 short points; reflection guide (6 questions,
+  MY DRAFTS built on his printed handout's take-home questions); 3 quotes = his lines word for word.
+  Key verse Lamentations 3:21–23 (3:21 is on his printed handout; Joe didn't name it separately).
+- PDFs in `public/downloads/the-gift-of-remembrance/`. Hidden until Sunday Dec 27 begins. No online handout page.
+- The deck (`seed-deck-18`, 25 slides) was added separately; its presenter outlines are not filled in.
+
 ## The Gift of Hope — deck + handouts — LIVE 2026-12-20 (cd3dfff), synced
 - From Joe's "Gifts Worth Giving - lsn 2 - WHITE notes" + his 13 slides. Deck `the-gift-of-hope`
   (`seed-deck-17`), `public/sermons/the-gift-of-hope/slides/01–13.jpg`; presenter outlines = that
