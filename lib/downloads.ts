@@ -8,6 +8,8 @@ import type { SermonDetail } from "./types";
  * Downloads are organized around the sermon: each lesson gets whichever of
  * these pieces exist for it.
  *
+ *  - handout  — Joe's own printed handout, given out on Sunday: always a hand-made PDF, saved as
+ *               `public/downloads/<slug>/handout.pdf`. Never generated.
  *  - guide    — the reflection guide: a hand-made PDF (`guide_url`) when one
  *               exists, otherwise generated from the sermon's `guide_questions`.
  *  - recap    — the lesson in a page or two, built from the sermon's data.
@@ -20,14 +22,18 @@ import type { SermonDetail } from "./types";
  * when its PDF exists, so a download button is never dead.
  */
 
-export type PieceKind = "guide" | "recap" | "outline" | "nuggets";
-/** Every piece can be generated; a hand-made guide PDF simply takes precedence. */
-export type PrintPiece = PieceKind;
+export type PieceKind = "handout" | "guide" | "recap" | "outline" | "nuggets";
+/** The pieces that can be generated (a hand-made guide PDF simply takes precedence). */
+export type PrintPiece = Exclude<PieceKind, "handout">;
 
-export const pieceOrder: PieceKind[] = ["guide", "recap", "nuggets", "outline"];
+export const pieceOrder: PieceKind[] = ["handout", "guide", "recap", "nuggets", "outline"];
 export const printPieces: PrintPiece[] = ["guide", "recap", "outline", "nuggets"];
 
 export const pieceMeta: Record<PieceKind, { label: string; blurb: string }> = {
+  handout: {
+    label: "Take-home handout",
+    blurb: "The two-sided sheet handed out on Sunday.",
+  },
   guide: {
     label: "Reflection guide",
     blurb: "Questions to work through alone or with a group.",
@@ -62,7 +68,7 @@ export const onlineHandouts: Record<string, string> = {
   "the-gift-of-perspective": "/gift01",
 };
 
-export function pieceUrl(slug: string, piece: PrintPiece): string {
+export function pieceUrl(slug: string, piece: PieceKind): string {
   return `/downloads/${slug}/${piece}.pdf`;
 }
 
@@ -99,6 +105,7 @@ async function fileSize(url: string): Promise<number | null> {
 async function piecesFor(sermon: SermonDetail): Promise<Piece[]> {
   if (!isReleased(sermon)) return [];
   const candidates: { kind: PieceKind; url: string | null }[] = [
+    { kind: "handout", url: pieceUrl(sermon.slug, "handout") },
     { kind: "guide", url: sermon.guide_url ?? pieceUrl(sermon.slug, "guide") },
     ...printPieces
       .filter((kind) => kind !== "guide")
@@ -114,7 +121,7 @@ async function piecesFor(sermon: SermonDetail): Promise<Piece[]> {
       return {
         kind,
         url,
-        viewUrl: url === pieceUrl(sermon.slug, kind) ? `/downloads/${sermon.slug}/${kind}` : url,
+        viewUrl: kind !== "handout" && url === pieceUrl(sermon.slug, kind) ? `/downloads/${sermon.slug}/${kind}` : url,
         filename: `${sermon.slug}-${kind}.pdf`,
         sizeLabel: bytes === null ? null : formatSize(bytes),
       };
