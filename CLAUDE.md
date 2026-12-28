@@ -189,6 +189,16 @@ static pages or `revalidate` where this can be avoided.
   pick it up from there. Part 3 is ONE form ("We want to hear
   from you") emailed to admins, nothing stored — not a forms system.
 
+- **Elders area** (`/elders`, added 2026-12-28 at Joe's request): private, unlisted, noindex list of
+  documents for the elders behind ONE shared password (`ELDERS_PASSWORD`, server only; capitals and
+  spaces ignored; 10 wrong tries per 10 min per IP; changing it signs everyone out; `lib/elders/access.ts`).
+  Documents are Markdown files `private/elders/YYYY-MM-DD-name.md` (first line = title, wording shown
+  exactly). **The GitHub repo is PUBLIC: `private/` and `docs/elders/` are git-ignored. Never commit
+  their contents or name them in tracked files.** Copy documents to the droplet by hand
+  (`/root/the-cisco-church/private/elders/`, mounted read-only); a new one appears without a deploy.
+  Never add this material to the assistant, menu, sitemap, or `public/`. A separate leadership area is
+  planned but not built (Joe to decide its password and first items).
+
 **Explicitly out of scope — do not build, do not suggest:**
 - About / staff / leadership / ministries / calendar pages (an **events page**
   is now in scope — see below — but never a calendar)

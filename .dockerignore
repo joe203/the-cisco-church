@@ -7,3 +7,5 @@ temporary screenshots
 *.md
 files.zip
 scaffold-tmp
+private
+docs

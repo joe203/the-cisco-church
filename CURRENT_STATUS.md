@@ -10,6 +10,13 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
 
+## Elders area — /elders (built 2026-12-28, NOT deployed; Joe reviewing on localhost)
+- See the CLAUDE.md scope fence. First document is in `private/elders/` on Joe's computer only.
+- To deploy: (1) create `/root/the-cisco-church/private/elders/` and copy the file there, readable by all;
+  (2) add `ELDERS_PASSWORD` to the droplet `.env`; (3) push, then the usual deploy (compose now has a
+  volume, so the container is recreated); (4) check signed-out pages show only the password box.
+- The GitHub repo is public (checked 2026-12-28). Open: Joe to decide on making it private, and on the leadership area.
+
 ## Sunday, Dec 27 slides: sermon deck, songs, announcements (2026-12-26)
 - **The Gift of Remembrance** deck `the-gift-of-remembrance` (`seed-deck-18`): Joe's 25 audience slides from
   sermon-framework `sermons/012-Gifts-Worth-Giving/Dec_27/presentation/audience/`. Held until Sunday.

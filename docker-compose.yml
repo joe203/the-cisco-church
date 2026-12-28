@@ -11,6 +11,9 @@ services:
     env_file: .env
     ports:
       - "3060:3000"
+    volumes:
+      # Private documents: on the server only, never in git or the image.
+      - ./private:/app/private:ro
     networks:
       - web
 
