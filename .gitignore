@@ -66,7 +66,7 @@ next-env.d.ts
 # Printed-bulletin source material (members' names) — not deployed
 /bulletin/
 
-# Private documents (elders area). This GitHub repo is PUBLIC: never commit these.
+# Private documents (elders + leadership areas): never commit these.
 # They are copied to the server by hand and mounted into the container.
 /private/
 /docs/elders/

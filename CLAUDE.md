@@ -193,7 +193,7 @@ static pages or `revalidate` where this can be avoided.
   documents, each area behind its OWN shared password (`ELDERS_PASSWORD`, `LEADERSHIP_PASSWORD`, server only; capitals and
   spaces ignored; 10 wrong tries per 10 min per IP; changing it signs that area out; `lib/private/`).
   Documents are Markdown files `YYYY-MM-DD-name.md` (first line = title, wording shown exactly) in
-  `private/elders/` (elders only), `private/leadership/` (leaders only) or `private/shared/` (both). **The GitHub repo is PUBLIC: `private/` and `docs/elders/` are git-ignored. Never commit
+  `private/elders/` (elders only), `private/leadership/` (leaders only) or `private/shared/` (both). **Treat the GitHub repo as public (check before relying on it): `private/` and `docs/elders/` are git-ignored. Never commit
   their contents or name them in tracked files.** Copy documents to the droplet by hand
   (`/root/the-cisco-church/private/`, mounted read-only); a new one appears without a deploy.
   Never add this material to the assistant, menu, sitemap, or `public/`.

@@ -6,7 +6,7 @@ import type { Area } from "./areas";
  * Private documents are Markdown files named YYYY-MM-DD-short-name.md (the date
  * it was added); the first "# " line is the title. private/elders/ and
  * private/leadership/ show only in that area; private/shared/ shows in both.
- * The folder is git-ignored because the GitHub repo is public; on the server it
+ * The folder is git-ignored to keep it out of the repo; on the server it
  * is mounted into the container. Call these only after isSignedIn().
  */
 const DIR = path.join(/* turbopackIgnore: true */ process.cwd(), "private");

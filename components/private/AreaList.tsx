@@ -29,6 +29,8 @@ export async function AreaList({ area }: { area: Area }) {
                   {item.title}
                 </span>
                 <span className="mt-3 block text-[1.1rem] text-white/85">Added {longDate(item.added)}</span>
+                {/* The whole panel is the link; this makes it plain that it opens something. */}
+                <span className="btn-coral mt-6 min-h-12 text-[1.15rem]">Open and read</span>
               </Link>
             </li>
           ))}

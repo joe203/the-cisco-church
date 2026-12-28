@@ -13,7 +13,7 @@ Updated: 2026-12-02 · Read this first when starting a new session.
 ## Elders + leadership areas — LIVE 2026-12-28
 - See the CLAUDE.md scope fence. Elders: first document is up. `/leadership` is live and empty; Joe is choosing its first items.
 - Joe decided to keep both passwords as they are.
-- The GitHub repo is public (checked 2026-12-28). Open: Joe to decide on making it private.
+- The GitHub repo was STILL PUBLIC when last checked 2026-12-28 (Joe is switching it to private); the droplet pulls over SSH (`git@github.com:`), not the old token.
 
 ## Sunday, Dec 27 slides: sermon deck, songs, announcements (2026-12-26)
 - **The Gift of Remembrance** deck `the-gift-of-remembrance` (`seed-deck-18`): Joe's 25 audience slides from

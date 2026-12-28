@@ -4,12 +4,12 @@
  * anywhere: holds no secrets.
  */
 export const AREAS = {
-  elders: { path: "/elders", title: "Elders", heading: "For our elders", note: "Only the elders can open this page." },
+  elders: { path: "/elders", title: "Elders", heading: "For our elders", note: "Prepared for the elders of The Cisco Church, and intended only for them." },
   leadership: {
     path: "/leadership",
     title: "Leadership",
     heading: "For our leaders",
-    note: "Only our church leaders can open this page.",
+    note: "Prepared for the leaders of The Cisco Church, and intended only for them.",
   },
 } as const;
 
