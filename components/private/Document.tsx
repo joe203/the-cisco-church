@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 
 /**
- * Renders the small slice of Markdown the elders' documents use: "## " headings,
+ * Renders the small slice of Markdown the private documents use: "## " headings,
  * "- " and "1. " lists, **bold**, *italic*, and paragraphs. Builds React elements,
  * never HTML strings, and shows the wording exactly as written.
  */
@@ -35,7 +35,7 @@ function Block({ text }: { text: string }) {
 
 export function Document({ title, body }: { title: string; body: string }) {
   return (
-    <article className="elder-doc">
+    <article className="private-doc">
       <h1>{title}</h1>
       {body.split(/\n{2,}/).map((block, i) => (
         <Block key={i} text={block.trim()} />

@@ -569,20 +569,20 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* /elders documents: large, plain reading text; letter paper in print */
-.elder-doc {
+/* /elders and /leadership documents: large, plain reading text; letter paper in print */
+.private-doc {
   margin-top: 1.75rem;
   font-size: clamp(1.2rem, 0.4vw + 1.1rem, 1.35rem);
   line-height: 1.65;
 }
-.elder-doc h1 {
+.private-doc h1 {
   font-family: var(--font-display);
   font-size: var(--text-display);
   line-height: 1.06;
   font-weight: 800;
   letter-spacing: -0.03em;
 }
-.elder-doc h2 {
+.private-doc h2 {
   margin-top: 1.7em;
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 1.6vw + 1.1rem, 2.1rem);
@@ -591,14 +591,14 @@
   letter-spacing: -0.02em;
   color: var(--color-teal);
 }
-.elder-doc h3 {
+.private-doc h3 {
   margin-top: 1.4em;
   font-weight: 700;
 }
-.elder-doc p {
+.private-doc p {
   margin-top: 1em;
 }
-.elder-doc blockquote {
+.private-doc blockquote {
   margin-top: 0.8em;
   font-family: var(--font-serif);
   font-style: italic;
@@ -606,53 +606,53 @@
   line-height: 1.4;
   color: var(--color-deepsea);
 }
-.elder-doc ul,
-.elder-doc ol {
+.private-doc ul,
+.private-doc ol {
   margin-top: 0.8em;
   padding-left: 1.5em;
 }
-.elder-doc ul {
+.private-doc ul {
   list-style: disc;
 }
-.elder-doc ol {
+.private-doc ol {
   list-style: decimal;
 }
-.elder-doc li {
+.private-doc li {
   margin-top: 0.55em;
   padding-left: 0.3em;
 }
-.elder-doc li::marker {
+.private-doc li::marker {
   color: var(--color-coral);
   font-weight: 700;
 }
-@page elderdoc {
+@page privatedoc {
   size: letter;
   margin: 0.8in 0.9in;
 }
 @media print {
-  html:has(.elder-doc),
-  html:has(.elder-doc) body {
+  html:has(.private-doc),
+  html:has(.private-doc) body {
     background: #fff;
   }
-  .elder-doc {
-    page: elderdoc;
+  .private-doc {
+    page: privatedoc;
     margin-top: 0;
     font-size: 12.5pt;
     line-height: 1.5;
     color: #000;
   }
-  .elder-doc h1 {
+  .private-doc h1 {
     font-size: 26pt;
   }
-  .elder-doc h2 {
+  .private-doc h2 {
     font-size: 16pt;
     break-after: avoid;
   }
-  .elder-doc h3 {
+  .private-doc h3 {
     break-after: avoid;
   }
-  .elder-doc li,
-  .elder-doc p {
+  .private-doc li,
+  .private-doc p {
     break-inside: avoid;
   }
 }

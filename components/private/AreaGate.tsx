@@ -2,9 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { AREAS, type Area } from "@/lib/private/areas";
 
-/** The elders' sign-in: one shared password, checked on the server. */
-export function EldersGate() {
+/** Sign-in for a private area: one shared password, checked on the server. */
+export function AreaGate({ area }: { area: Area }) {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -16,7 +17,7 @@ export function EldersGate() {
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/api/elders/enter", {
+      const res = await fetch(`/api${AREAS[area].path}/enter`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),
@@ -36,15 +37,15 @@ export function EldersGate() {
   return (
     <div className="flex flex-1 items-start bg-deepsea sm:items-center">
       <div className="mx-auto w-full max-w-xl px-5 py-12 sm:px-8 lg:py-20">
-        <h1 className="font-display text-display font-extrabold tracking-[-0.03em] text-white">For our elders</h1>
+        <h1 className="font-display text-display font-extrabold tracking-[-0.03em] text-white">{AREAS[area].heading}</h1>
         <p className="mt-4 text-[1.25rem] leading-[1.6] text-white/90">Enter the password Joe gave you.</p>
 
         <form className="mt-8" onSubmit={enter}>
-          <label htmlFor="elders-password" className="text-[1.15rem] font-bold text-white">
+          <label htmlFor="area-password" className="text-[1.15rem] font-bold text-white">
             Password
           </label>
           <input
-            id="elders-password"
+            id="area-password"
             name="password"
             type={show ? "text" : "password"}
             value={password}
@@ -55,7 +56,7 @@ export function EldersGate() {
             spellCheck={false}
             required
             aria-invalid={error ? true : undefined}
-            aria-describedby={error ? "elders-error" : undefined}
+            aria-describedby={error ? "area-error" : undefined}
             className="mt-2 w-full rounded-xl border-2 border-transparent bg-white px-4 py-3.5 text-[1.25rem] text-ink focus-visible:border-marigold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold/40"
           />
           <label className="mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-3 text-[1.1rem] text-white">
@@ -69,7 +70,7 @@ export function EldersGate() {
           </label>
           {error && (
             <p
-              id="elders-error"
+              id="area-error"
               role="alert"
               className="mt-3 rounded-xl bg-white px-4 py-3 text-[1.1rem] font-semibold text-clay"
             >
