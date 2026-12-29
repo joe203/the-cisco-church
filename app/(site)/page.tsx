@@ -10,7 +10,10 @@ import { guestSpotlight } from "@/lib/series";
 import { guestSundays } from "@/lib/site";
 
 export default async function HomePage() {
-  const spotlight = await getSermonSpotlight();
+  // Once a lesson has been preached it leaves the homepage; the section returns
+  // by itself when the next lesson is posted.
+  const latest = await getSermonSpotlight();
+  const spotlight = latest?.upcoming ? latest : null;
   // In a guest's week their lesson leads the spotlight until that Sunday afternoon.
   const guest = guestSpotlight(guestSundays);
   const guestLessons = guest?.series ? await getSeriesLessons(guest.series) : [];

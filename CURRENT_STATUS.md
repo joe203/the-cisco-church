@@ -1,5 +1,5 @@
 # CURRENT_STATUS — TheCiscoChurch.org
-Updated: 2026-12-02 · Read this first when starting a new session.
+Updated: 2026-12-29 · Read this first when starting a new session.
 
 
 ## TO DO (Joe, 2026-12-02)
@@ -9,6 +9,12 @@ Updated: 2026-12-02 · Read this first when starting a new session.
   (Core values already exist for members in `lib/together/values.ts` — Joe decides what's public.)
 - **Short videos on common belief questions** — Joe records them from the questions collected at
   /staff/questions → "About what we believe"; then the assistant points people to each video.
+
+## Eyes Forward (Jan 3) announced + spotlight clears itself (2026-12-29)
+- Title slide, hook, teaser, thesis, key verse from Joe's Jan 3 article. No series (he hasn't named January's).
+  STILL TO ADD from his final outline: points, handouts, slides (his PDF is a working draft).
+- Homepage: a lesson disappears at 2 PM on its Sunday; no section until the next one is posted.
+  Open pages refresh at that moment too (`siteMoment` in `lib/series.ts`).
 
 ## Elders + leadership areas — LIVE 2026-12-28
 - See the CLAUDE.md scope fence. Elders: first document is up. `/leadership` is live and empty; Joe is choosing its first items.

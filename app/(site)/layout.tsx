@@ -2,7 +2,7 @@ import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { LiveRefresh } from "@/components/sections/LiveRefresh";
 import { StayCurrent } from "@/components/sections/StayCurrent";
-import { todayInCisco } from "@/lib/series";
+import { siteMoment } from "@/lib/series";
 
 // Every public page is built fresh for each visit and never saved by a browser,
 // so a visitor can't land on old content. New pages here inherit this.
@@ -20,7 +20,7 @@ export default function SiteLayout({
 }>) {
   return (
     <>
-      <StayCurrent build={process.env.BUILD_STAMP ?? "dev"} day={todayInCisco()} />
+      <StayCurrent build={process.env.BUILD_STAMP ?? "dev"} day={siteMoment()} />
       <LiveRefresh tables={SERMON_TABLES} />
       <SiteHeader />
       <main>{children}</main>

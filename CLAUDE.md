@@ -243,9 +243,10 @@ If a request seems to need one of these, **stop and ask Joe**.
    card with title, preacher, Read / Watch / All sermons, and the key verse;
    then the series as a numbered track. No hook = the title is the headline.
    Each week write the hook + one-line teaser from Joe's bulletin article. It is the next upcoming
-   sermon (`sermon_date` today or later, nearest first); if none is scheduled,
-   the most recent one (`getSermonSpotlight()` in `lib/data.ts`; `is_featured`
-   is no longer used). The archive lives at `/sermons`.
+   sermon, nearest first (`getSermonSpotlight()` in `lib/data.ts`; `is_featured`
+   is no longer used). **A preached lesson leaves the homepage by itself at 2 PM
+   that Sunday** (Joe, 2026-12-29; `isAhead` in `lib/series.ts`): if no next lesson
+   is posted, the whole section is gone and the hero link reads "Past sermons". The archive lives at `/sermons`.
    "This Sunday" appears only when a lesson really is on the coming Sunday
    (`comingSunday()` in `lib/series.ts`). A guest speaker (`guestSundays` in
    `lib/site.ts`) gets a small card above the lesson that week; the assistant knows too.

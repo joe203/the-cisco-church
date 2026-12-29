@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { StayCurrent } from "@/components/sections/StayCurrent";
 import { TogetherFooter } from "@/components/together/TogetherFooter";
-import { todayInCisco } from "@/lib/series";
+import { siteMoment } from "@/lib/series";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +16,7 @@ export default function TogetherLayout({
 }>) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <StayCurrent build={process.env.BUILD_STAMP ?? "dev"} day={todayInCisco()} />
+      <StayCurrent build={process.env.BUILD_STAMP ?? "dev"} day={siteMoment()} />
       <SiteHeader />
       <main className="flex flex-1 flex-col">{children}</main>
       <TogetherFooter />

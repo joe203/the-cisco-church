@@ -5,6 +5,28 @@ export function todayInCisco(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
 }
 
+/** When a Sunday's lesson counts as over (Cisco time): it leaves the homepage then. */
+const LESSON_OVER_AT = "14:00";
+
+function clockInCisco(now: Date): string {
+  return now.toLocaleTimeString("en-GB", { timeZone: "America/Chicago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+}
+
+/** True until 2 PM Cisco time on the lesson's own day. */
+export function isAhead(sermon: Pick<Sermon, "sermon_date">, now: Date = new Date()): boolean {
+  const today = now.toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+  return sermon.sermon_date > today || (sermon.sermon_date === today && clockInCisco(now) < LESSON_OVER_AT);
+}
+
+/**
+ * Changes at midnight and again at 2 PM (Cisco), the two moments pages roll over
+ * by themselves. An open page refreshes when it changes (StayCurrent).
+ */
+export function siteMoment(now: Date = new Date()): string {
+  const today = now.toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+  return clockInCisco(now) < LESSON_OVER_AT ? today : `${today}-pm`;
+}
+
 /** The coming Sunday (today, if today is Sunday) as yyyy-mm-dd. */
 export function comingSunday(today: string = todayInCisco()): string {
   const [y, m, d] = today.split("-").map(Number);
@@ -22,7 +44,7 @@ export function guestSpotlight<T extends { date: string; handoffAt: string }>(
   now: Date = new Date(),
 ): T | null {
   const today = now.toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
-  const clock = now.toLocaleTimeString("en-GB", { timeZone: "America/Chicago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const clock = clockInCisco(now);
   return guests.find((g) => g.date === comingSunday(today) && (g.date > today || clock < g.handoffAt)) ?? null;
 }
 

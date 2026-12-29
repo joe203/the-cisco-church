@@ -55,11 +55,6 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/#sermons" className="link-under">
-                Recent lessons
-              </Link>
-            </li>
-            <li>
               <Link href="/downloads" className="link-under">
                 Guides &amp; handouts
               </Link>

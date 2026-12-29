@@ -1,6 +1,6 @@
 import { getAnonClient as db } from "./supabase/anon";
 import { findSeedDeck, seedDeckState, seedSermonList, seedSermons } from "./seed";
-import { isAnnounced, todayInCisco } from "./series";
+import { isAhead, isAnnounced, todayInCisco } from "./series";
 import type { Deck, DeckState, Sermon, SermonDetail } from "./types";
 
 /**
@@ -46,14 +46,14 @@ export async function getSermonList(): Promise<Sermon[]> {
 
 export type SermonSpotlight = {
   sermon: SermonDetail;
-  /** True when the lesson is today or still ahead; false = the latest one we have. */
+  /** True until 2 PM on the lesson's Sunday; false = already preached, just the latest one we have. */
   upcoming: boolean;
 };
 
 /**
- * The one lesson the homepage promotes: the next upcoming sermon (today or
- * later); when none is scheduled, the most recent one. Never hardcoded —
- * adding a sermon with a future date is all it takes.
+ * The next upcoming sermon; when none is scheduled, the most recent one with
+ * `upcoming: false` (the homepage then shows no sermon section at all). Never
+ * hardcoded — adding a sermon with a future date is all it takes.
  */
 export async function getSermonSpotlight(): Promise<SermonSpotlight | null> {
   const list = await getSermonList();
@@ -63,7 +63,7 @@ export async function getSermonSpotlight(): Promise<SermonSpotlight | null> {
   const announced = list.filter((s) => isAnnounced(s, today));
   if (announced.length === 0) return null;
   const ahead = announced
-    .filter((s) => s.sermon_date >= today)
+    .filter((s) => isAhead(s))
     .sort((a, b) => a.sermon_date.localeCompare(b.sermon_date));
   const pick = ahead[0] ?? announced[0];
 

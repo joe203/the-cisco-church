@@ -22,6 +22,7 @@ export function Hero({
   featured,
   weekHref,
 }: {
+  /** The next lesson; null when none is posted yet (the link then goes to past sermons). */
   featured: Sermon | null;
   /** Where "This week's sermon" goes when it isn't the featured lesson (a guest's week). */
   weekHref?: string;
@@ -85,14 +86,12 @@ export function Hero({
             <a href="#visit" className="btn-coral">
               Plan your visit
             </a>
-            {(weekHref || featured) && (
-              <Link
-                href={weekHref ?? `/sermons/${featured!.slug}`}
-                className="link-under text-[0.95rem] font-bold text-white active:opacity-75"
-              >
-                This week&rsquo;s sermon <span aria-hidden>&rarr;</span>
-              </Link>
-            )}
+            <Link
+              href={weekHref ?? (featured ? `/sermons/${featured.slug}` : "/sermons")}
+              className="link-under text-[0.95rem] font-bold text-white active:opacity-75"
+            >
+              {weekHref || featured ? <>This week&rsquo;s sermon</> : "Past sermons"} <span aria-hidden>&rarr;</span>
+            </Link>
           </div>
 
           <p

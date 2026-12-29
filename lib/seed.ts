@@ -1101,7 +1101,23 @@ const theGiftOfRemembrance: SermonDetail = {
   ],
 };
 
+// Announced from Joe's Jan 3 bulletin article (word for word) + his title slide. He hasn't named the
+// January series yet, so it stands alone. Points + handouts wait for his final outline.
+const eyesForward: SermonDetail = {
+  ...upcomingLesson(18, "eyes-forward", "Eyes Forward", "2027-01-03", 1),
+  thesis: "Letting go of the weight. Taking hold of what’s ahead.",
+  hook: "What could God do in us this year if our hands were free?",
+  teaser: "Maybe the hardest part isn’t the weight. It’s our grip.",
+  scripture_ref: "Hebrews 12:1–2 (NKJV)",
+  scripture_text:
+    "“…let us lay aside every weight, and the sin which so easily ensnares us, and let us run with endurance the race that is set before us, looking unto Jesus…”",
+  artwork_url: "/sermons/eyes-forward/title-slide.jpg",
+  series: null,
+  lesson_number: null,
+};
+
 export const seedSermons: SermonDetail[] = [
+  eyesForward,
   theGiftOfRemembrance,
   theGiftOfHope,
   theGiftOfPerspective,
