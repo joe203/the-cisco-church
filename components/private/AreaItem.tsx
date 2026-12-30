@@ -25,7 +25,7 @@ export async function AreaItem({ area, slug, section }: { area: Area; slug: stri
           href={page ? base : AREAS[area].path}
           className="inline-flex min-h-11 items-center text-[1.1rem] font-bold text-teal underline decoration-2 underline-offset-[6px] transition-opacity duration-300 hover:text-deepsea active:opacity-60"
         >
-          {page ? "Back to the short version" : "Back to all items"}
+          {page ? `Back to “${item.title}”` : "Back to all items"}
         </Link>
         <PrintDocument />
       </div>

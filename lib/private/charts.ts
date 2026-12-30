@@ -1,5 +1,5 @@
 /** The charts a private document can place with a [[chart:name]] line. */
-type Base = { title: string; note?: string; source?: string; url?: string };
+type Base = { title?: string; note?: string; source?: string; url?: string };
 
 export type Chart = Base &
   (
@@ -9,4 +9,8 @@ export type Chart = Base &
     | { type: "people"; groups: { label: string; count: number; accent?: boolean }[]; key: [string, string] }
     | { type: "line"; unit: string; points: [year: number, value: number][] }
     | { type: "table"; columns: string[]; rows: string[][] }
+    /** Two columns of wording. `even` gives both sides equal weight, for a before-and-after. */
+    | { type: "words"; columns?: [string, string]; rows: [string, string][]; even?: boolean }
+    /** Steps that lead into each other and back to the first. */
+    | { type: "cycle"; steps: [step: string, result: string][] }
   );

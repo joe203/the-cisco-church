@@ -8,7 +8,7 @@ const number = (n: number) => n.toLocaleString("en-US");
 export function ChartFigure({ chart }: { chart: Chart }) {
   return (
     <figure className="chart">
-      <p className="chart-title">{chart.title}</p>
+      {chart.title && <p className="chart-title">{chart.title}</p>}
       <Plot chart={chart} />
       {(chart.note || chart.source) && (
         <figcaption>
@@ -45,6 +45,10 @@ function Plot({ chart }: { chart: Chart }) {
       return <Line chart={chart} />;
     case "table":
       return <Table chart={chart} />;
+    case "words":
+      return <Words chart={chart} />;
+    case "cycle":
+      return <Cycle chart={chart} />;
   }
 }
 
@@ -194,6 +198,52 @@ function Line({ chart }: { chart: Of<"line"> }) {
         {chart.unit}, {first} to {last}
       </text>
     </svg>
+  );
+}
+
+function Words({ chart }: { chart: Of<"words"> }) {
+  return (
+    <table className={chart.even ? "chart-words is-even" : "chart-words"}>
+      {chart.columns && (
+        <thead>
+          <tr>
+            {chart.columns.map((column) => (
+              <th key={column} scope="col">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+      )}
+      <tbody>
+        {chart.rows.map(([label, text]) => (
+          <tr key={label}>
+            {chart.even ? <td>{label}</td> : <th scope="row">{label}</th>}
+            <td>{text}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function Cycle({ chart }: { chart: Of<"cycle"> }) {
+  return (
+    <div className="chart-cycle">
+      <ol>
+        {chart.steps.map(([step, result]) => (
+          <li key={step}>
+            <strong>{step}</strong>
+            <span>{result}</span>
+          </li>
+        ))}
+      </ol>
+      {/* The line back up from the last step to the first. */}
+      <svg viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden>
+        <path d="M0 88H22V12H2" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <i aria-hidden />
+    </div>
   );
 }
 

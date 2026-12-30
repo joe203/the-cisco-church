@@ -2,13 +2,21 @@ import { Fragment, type ReactNode } from "react";
 
 /**
  * Renders the small slice of Markdown the private documents use: "## " headings,
- * "- " and "1. " lists, **bold**, *italic*, and paragraphs. Builds React elements,
+ * "- " and "1. " lists, **bold**, *italic*, [links](https://…), and paragraphs. Builds React elements,
  * never HTML strings, and shows the wording exactly as written.
  */
 export function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) => {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\(https:\/\/[^\s)]+\))/).map((part, i) => {
     if (/^\*\*.+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
     if (/^\*.+\*$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>;
+    const link = /^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/.exec(part);
+    if (link) {
+      return (
+        <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">
+          {link[1]}
+        </a>
+      );
+    }
     return part;
   });
 }

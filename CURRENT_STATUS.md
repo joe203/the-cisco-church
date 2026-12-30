@@ -16,6 +16,12 @@ Updated: 2026-12-30 · Read this first when starting a new session.
 - Homepage: a lesson disappears at 2 PM on its Sunday; no section until the next one is posted.
   Open pages refresh at that moment too (`siteMoment` in `lib/series.ts`).
 
+## Leadership area: first document — LIVE 2026-12-30
+- A folder document in `private/leadership/` (git-ignored), copied to the droplet by hand (it uses new display
+  pieces, already deployed). Wording changes: copy the folder again, no deploy.
+- New in `charts.json`: `words` (two columns of wording) and `cycle` (steps that loop). Documents can hold
+  `[text](https://…)` links. Section pages now say Back to "the document's title".
+
 ## Elders area: longer documents with charts (2026-12-30)
 - Folder documents: short version + a page per section + charts (see the CLAUDE.md scope fence). The first one is up
   for the elders, marked Draft; Joe is still revising it. To update: edit the local `private/` folder, copy it to the

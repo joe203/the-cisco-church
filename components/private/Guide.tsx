@@ -111,7 +111,7 @@ export function GuideSection({ item, base, section }: Parts & { section: Private
             </Link>
           )}
           <Link href={base} className="btn-teal">
-            Back to the short version
+            Back to “{item.title}”
           </Link>
         </nav>
       </div>

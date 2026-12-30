@@ -716,6 +716,9 @@
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
+.guide-band .guide-more + .guide-statement {
+  margin-top: 0.9em;
+}
 .guide-band li::marker,
 .guide-band .guide-more a,
 .guide-band .guide-more a:hover {
@@ -972,6 +975,111 @@
   font-size: clamp(1.25rem, 1.6vw + 0.9rem, 1.7rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+/* Wording in two columns: the left one names it, the right one says it. */
+.chart > .chart-words:first-child {
+  margin-top: -0.75rem;
+  margin-bottom: -0.75rem;
+}
+.chart > .chart-words:first-child > tbody:first-child > tr:first-child {
+  border-top: 0;
+}
+.chart .chart-words th,
+.chart .chart-words td {
+  width: 62%;
+  padding: 0.85rem 0;
+  text-align: left;
+  vertical-align: top;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.chart .chart-words tr > :first-child {
+  width: 38%;
+  padding-right: 1.1rem;
+  font-weight: 700;
+}
+.chart .chart-words thead th {
+  font-weight: 700;
+  color: var(--color-teal);
+}
+.chart .chart-words.is-even tr > * {
+  width: 50%;
+}
+.chart .chart-words.is-even tbody td:first-child {
+  font-weight: 400;
+}
+.chart .chart-words.is-even tbody td:last-child {
+  font-weight: 700;
+}
+.chart-cycle {
+  position: relative;
+  max-width: 30rem;
+  margin-top: 1.2rem;
+  padding-right: 2.75rem;
+}
+.private-doc .chart-cycle ol {
+  margin-top: 0;
+  padding-left: 0;
+  list-style: none;
+}
+.private-doc .chart-cycle li {
+  position: relative;
+  margin-top: 0;
+  border-radius: 0.9rem;
+  background: var(--color-deepsea);
+  padding: 0.9rem 1.2rem;
+  line-height: 1.35;
+  color: #fff;
+}
+.private-doc .chart-cycle li + li {
+  margin-top: 1.9rem;
+}
+.chart-cycle li + li::before,
+.chart-cycle > i {
+  content: "";
+  position: absolute;
+  border: 0.5rem solid transparent;
+}
+.chart-cycle li + li::before {
+  top: -1.2rem;
+  left: 50%;
+  border-top: 0.7rem solid var(--color-coral);
+  border-bottom: 0;
+  translate: -50% 0;
+}
+.chart-cycle > i {
+  top: 12%;
+  right: 2rem;
+  border-right: 0.7rem solid var(--color-coral);
+  border-left: 0;
+  translate: 0 -50%;
+}
+.chart-cycle li strong,
+.chart-cycle li span {
+  display: block;
+}
+.chart .chart-cycle svg {
+  position: absolute;
+  top: 0;
+  right: 0.4rem;
+  width: 2.35rem;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-coral);
+  stroke-width: 2.5;
+}
+.private-doc li a {
+  color: var(--color-teal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.3s var(--ease-spring);
+}
+.private-doc li a:hover {
+  color: var(--color-deepsea);
+}
+.private-doc li a:active {
+  opacity: 0.6;
 }
 
 @page privatedoc {
