@@ -196,6 +196,10 @@ static pages or `revalidate` where this can be avoided.
   `private/elders/` (elders only), `private/leadership/` (leaders only) or `private/shared/` (both). **Treat the GitHub repo as public (check before relying on it): `private/` and `docs/elders/` are git-ignored. Never commit
   their contents or name them in tracked files.** Copy documents to the droplet by hand
   (`/root/the-cisco-church/private/`, mounted read-only); a new one appears without a deploy.
+  A longer document is a FOLDER `YYYY-MM-DD-name/` with `summary.md` (the short version people land on; a `Draft: …` line
+  under the title marks it a draft), `full.md` (each `## ` heading becomes its own page) and `charts.json`. Markers:
+  `[[chart:name]]`, `[[more:section-slug|Link text]]`, `{band}` after a summary heading (`components/private/Guide.tsx`).
+  Wording and chart changes are just a copy to the droplet, no deploy.
   Never add this material to the assistant, menu, sitemap, or `public/`.
 
 **Explicitly out of scope — do not build, do not suggest:**

@@ -25,6 +25,11 @@ export async function AreaList({ area }: { area: Area }) {
                 href={`${AREAS[area].path}/${item.slug}`}
                 className="block rounded-2xl bg-deepsea px-6 py-7 text-white shadow-[var(--shadow-card)] transition-transform duration-300 ease-[var(--ease-spring)] hover:-translate-y-0.5 active:translate-y-0 sm:px-9 sm:py-8"
               >
+                {item.draft && (
+                  <span className="mb-3 inline-block rounded-full bg-marigold px-4 py-0.5 text-[1.05rem] font-bold text-ink">
+                    Draft
+                  </span>
+                )}
                 <span className="font-display block text-[clamp(1.5rem,2vw+1rem,2.1rem)] leading-[1.15] font-bold tracking-[-0.02em]">
                   {item.title}
                 </span>

@@ -1,5 +1,5 @@
 # CURRENT_STATUS — TheCiscoChurch.org
-Updated: 2026-12-29 · Read this first when starting a new session.
+Updated: 2026-12-30 · Read this first when starting a new session.
 
 
 ## TO DO (Joe, 2026-12-02)
@@ -15,6 +15,12 @@ Updated: 2026-12-29 · Read this first when starting a new session.
   STILL TO ADD from his final outline: points, handouts, slides (his PDF is a working draft).
 - Homepage: a lesson disappears at 2 PM on its Sunday; no section until the next one is posted.
   Open pages refresh at that moment too (`siteMoment` in `lib/series.ts`).
+
+## Elders area: longer documents with charts (2026-12-30)
+- Folder documents: short version + a page per section + charts (see the CLAUDE.md scope fence). The first one is up
+  for the elders, marked Draft; Joe is still revising it. To update: edit the local `private/` folder, copy it to the
+  droplet, no deploy. When it is final, remove its `Draft:` line. Its own handoff notes sit beside Joe's source files.
+- The GitHub repo was STILL PUBLIC on 2026-12-30.
 
 ## Elders + leadership areas — LIVE 2026-12-28
 - See the CLAUDE.md scope fence. Elders: first document is up. `/leadership` is live and empty; Joe is choosing its first items.

@@ -5,7 +5,7 @@ import { Fragment, type ReactNode } from "react";
  * "- " and "1. " lists, **bold**, *italic*, and paragraphs. Builds React elements,
  * never HTML strings, and shows the wording exactly as written.
  */
-function inline(text: string): ReactNode[] {
+export function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) => {
     if (/^\*\*.+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
     if (/^\*.+\*$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>;
@@ -24,12 +24,15 @@ const lines = (text: string) =>
 const listItems = (block: string, marker: RegExp) =>
   block.split("\n").map((line, i) => <li key={i}>{inline(line.replace(marker, ""))}</li>);
 
-function Block({ text }: { text: string }) {
+export function Block({ text, heading: Heading = "h3" }: { text: string; heading?: "h2" | "h3" }) {
   if (text.startsWith("## ")) return <h2>{inline(text.slice(3))}</h2>;
   if (text.startsWith("- ")) return <ul>{listItems(text, /^- /)}</ul>;
   if (/^\d+\. /.test(text)) return <ol>{listItems(text, /^\d+\. /)}</ol>;
   if (/^\*[^*].*\*$/.test(text)) return <blockquote>{inline(text.slice(1, -1))}</blockquote>;
-  if (/^\*\*[^*]+:\*\*$/.test(text)) return <h3>{text.slice(2, -2)}</h3>;
+  if (/^\*\*[^*]+:\*\*$/.test(text)) {
+    // As a page heading it stands on its own, so the colon goes.
+    return <Heading>{text.slice(2, Heading === "h2" ? -3 : -2)}</Heading>;
+  }
   return <p>{lines(text)}</p>;
 }
 

@@ -1,0 +1,120 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { splitSections, type PrivateItem, type PrivateSection } from "@/lib/private/items";
+import { ChartFigure } from "./ChartFigure";
+import { Block, inline } from "./Document";
+
+/**
+ * A longer private document: a short version to scan, with links to a page for
+ * each section. Beyond the usual Markdown it understands two one-line markers,
+ * [[chart:name]] and [[more:section|Link text]], and shows a paragraph that is
+ * all bold as a key statement. A summary heading ending in {band} sits on the
+ * dark band that holds the statements to remember.
+ */
+type Parts = { item: PrivateItem; base: string; heading?: "h2" | "h3" };
+
+function Blocks({ text, item, base, heading = "h3" }: Parts & { text: string }) {
+  return text
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block, i): ReactNode => {
+      const chart = /^\[\[chart:([a-z0-9-]+)\]\]$/.exec(block);
+      if (chart) {
+        const data = item.charts?.[chart[1]];
+        return data ? <ChartFigure key={i} chart={data} /> : null;
+      }
+      const more = /^\[\[more:([a-z0-9-]+)\|(.+)\]\]$/.exec(block);
+      if (more) {
+        return (
+          <p key={i} className="guide-more">
+            <Link href={`${base}/${more[1]}`}>{more[2]}</Link>
+          </p>
+        );
+      }
+      const statement = /^\*\*([^*]+[^*:])\*\*$/.exec(block);
+      if (statement) {
+        const isQuestion = statement[1].endsWith("?");
+        return (
+          <p key={i} className={isQuestion ? "guide-question" : "guide-statement"}>
+            {statement[1]}
+          </p>
+        );
+      }
+      if (/^\*Sources?:/.test(block)) {
+        return (
+          <p key={i} className="guide-source">
+            {inline(block.slice(1, -1))}
+          </p>
+        );
+      }
+      return <Block key={i} text={block} heading={heading} />;
+    });
+}
+
+function DraftNote({ children }: { children: ReactNode }) {
+  return (
+    <p className="guide-draft">
+      <strong>Draft</strong>
+      <span>{children}</span>
+    </p>
+  );
+}
+
+export function GuideSummary({ item, base }: Parts) {
+  const intro = item.body.split(/^## /m)[0];
+  const bands: { band: boolean; sections: PrivateSection[] }[] = [];
+  for (const section of splitSections(item.body)) {
+    const band = section.title.endsWith("{band}");
+    const entry = { ...section, title: section.title.replace(/\s*\{band\}$/, "") };
+    const current = bands.at(-1);
+    if (current?.band === band) current.sections.push(entry);
+    else bands.push({ band, sections: [entry] });
+  }
+
+  return (
+    <article className="private-doc guide">
+      <header className="guide-column">
+        <h1>{item.title}</h1>
+        {item.draft && <DraftNote>{item.draft}</DraftNote>}
+        <Blocks text={intro} item={item} base={base} />
+      </header>
+      {bands.map(({ band, sections }, i) => (
+        <div key={i} className={band ? "guide-band" : undefined}>
+          <div className="guide-column">
+            {sections.map((section) => (
+              <section key={section.title}>
+                <h2>{section.title}</h2>
+                <Blocks text={section.body} item={item} base={base} />
+              </section>
+            ))}
+          </div>
+        </div>
+      ))}
+    </article>
+  );
+}
+
+export function GuideSection({ item, base, section }: Parts & { section: PrivateSection }) {
+  const sections = item.sections ?? [];
+  const next = sections[sections.indexOf(section) + 1];
+  return (
+    <article className="private-doc guide">
+      <div className="guide-column">
+        <h1>{section.title}</h1>
+        {item.draft && <DraftNote>{item.draft}</DraftNote>}
+        <Blocks text={section.body} item={item} base={base} heading="h2" />
+        <nav className="guide-next" aria-label="Keep reading">
+          {next && (
+            <Link href={`${base}/${next.slug}`} className="btn-coral">
+              Next: {next.title}
+            </Link>
+          )}
+          <Link href={base} className="btn-teal">
+            Back to the short version
+          </Link>
+        </nav>
+      </div>
+    </article>
+  );
+}
