@@ -779,6 +779,54 @@
   .guide-overview .guide-more {
     margin-top: auto;
   }
+  /* Beside a long numbered list, the link stays with its own text. */
+  .guide-overview section:has(> ol) + section .guide-more {
+    margin-top: 0.2em;
+  }
+}
+/* Choices side by side. */
+.guide .cards {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding-left: 0;
+  list-style: none;
+}
+.guide .cards > li {
+  margin-top: 0;
+  border-radius: 0.9rem;
+  background: var(--color-sand);
+  padding: 1.1rem 1.3rem;
+  line-height: 1.4;
+}
+.guide .cards h3 {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--color-teal);
+}
+.guide .cards p {
+  margin-top: 0.7rem;
+}
+.guide .cards .cards-lead {
+  margin-top: 0.35rem;
+  font-weight: 700;
+}
+.cards p > strong {
+  display: block;
+  color: var(--color-teal);
+}
+@media screen and (min-width: 860px) {
+  .guide .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .guide .cards > li {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
 }
 /* A year in seasons: the main event carries the weight, the rest sits under it. */
 .guide .year {
@@ -1309,6 +1357,7 @@
   .guide-contents {
     display: none;
   }
+  .guide .cards > li,
   .guide .year > li {
     break-inside: avoid;
     border: 1px solid #999;

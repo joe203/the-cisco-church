@@ -7,6 +7,7 @@ const number = (n: number) => n.toLocaleString("en-US");
 /** Every value is printed on the chart, so nothing depends on hovering or on color. */
 export function ChartFigure({ chart }: { chart: Chart }) {
   if (chart.type === "year") return <Year chart={chart} />;
+  if (chart.type === "cards") return <Cards chart={chart} />;
   return (
     <figure className="chart">
       {chart.title && <p className="chart-title">{chart.title}</p>}
@@ -32,7 +33,7 @@ export function ChartFigure({ chart }: { chart: Chart }) {
   );
 }
 
-function Plot({ chart }: { chart: Exclude<Chart, { type: "year" }> }) {
+function Plot({ chart }: { chart: Exclude<Chart, { type: "year" | "cards" }> }) {
   switch (chart.type) {
     case "tiles":
       return <Tiles chart={chart} />;
@@ -245,6 +246,25 @@ function Cycle({ chart }: { chart: Of<"cycle"> }) {
       </svg>
       <i aria-hidden />
     </div>
+  );
+}
+
+function Cards({ chart }: { chart: Of<"cards"> }) {
+  return (
+    <ul className="cards">
+      {chart.items.map((item) => (
+        <li key={item.title}>
+          <h3>{item.title}</h3>
+          <p className="cards-lead">{item.lead}</p>
+          {item.points.map(([label, text]) => (
+            <p key={label}>
+              <strong>{label}</strong>
+              {text}
+            </p>
+          ))}
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -13,36 +13,39 @@ export async function AreaList({ area }: { area: Area }) {
   const groups = await listPrivateGroups(area);
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 pt-10 pb-24 sm:px-8 lg:pt-16">
-      <h1 className="font-display text-display font-extrabold tracking-[-0.03em] text-ink">{AREAS[area].heading}</h1>
-      <p className="mt-4 text-[1.25rem] leading-[1.6] text-ink/80">{AREAS[area].note}</p>
+    <div className="mx-auto w-full max-w-5xl px-5 pt-8 pb-16 sm:px-8 lg:pt-10">
+      <h1 className="font-display text-[clamp(1.9rem,2vw+1.2rem,2.75rem)] leading-[1.06] font-extrabold tracking-[-0.03em] text-ink">{AREAS[area].heading}</h1>
+      <p className="mt-2 text-[1.125rem] leading-[1.55] text-ink/80">{AREAS[area].note}</p>
 
       {groups.map((group) => (
-        <section key={group.title ?? "all"} className={group.title ? "mt-14" : "mt-10"}>
+        <section key={group.title ?? "all"} className={group.title ? "mt-10" : "mt-8"}>
           {group.title && (
-            <h2 className="font-display text-[clamp(1.75rem,2.4vw+1rem,2.5rem)] leading-[1.1] font-extrabold tracking-[-0.03em] text-teal">
+            <h2 className="font-display text-[clamp(1.4rem,0.6vw+1.2rem,1.6rem)] leading-[1.15] font-extrabold tracking-[-0.03em] text-teal">
               {group.title}
             </h2>
           )}
-          {group.intro && <p className="mt-3 text-[1.25rem] leading-[1.6] text-ink/80">{group.intro}</p>}
-          <ul className="mt-6 space-y-5">
+          {group.intro && <p className="mt-1 text-[1.125rem] leading-[1.55] text-ink/80">{group.intro}</p>}
+          <ul className="mt-4 space-y-4">
             {group.items.map((item) => (
               <li key={item.slug}>
                 <Link
                   href={`${AREAS[area].path}/${item.slug}`}
-                  className="block rounded-2xl bg-deepsea px-6 py-7 text-white shadow-[var(--shadow-card)] transition-transform duration-300 ease-[var(--ease-spring)] hover:-translate-y-0.5 active:translate-y-0 sm:px-9 sm:py-8"
+                  className="block rounded-2xl bg-deepsea px-6 py-5 text-white shadow-[var(--shadow-card)] transition-transform duration-300 ease-[var(--ease-spring)] hover:-translate-y-0.5 active:translate-y-0 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-7"
                 >
-                  {item.draft && (
-                    <span className="mb-3 inline-block rounded-full bg-marigold px-4 py-0.5 text-[1.05rem] font-bold text-ink">
-                      Draft
+                  <span className="block">
+                    <span className="font-display block text-[clamp(1.35rem,0.6vw+1.15rem,1.6rem)] leading-[1.2] font-bold tracking-[-0.02em]">
+                      {item.title}
                     </span>
-                  )}
-                  <span className="font-display block text-[clamp(1.5rem,2vw+1rem,2.1rem)] leading-[1.15] font-bold tracking-[-0.02em]">
-                    {item.title}
+                    {item.about && <span className="mt-1.5 block text-[1.125rem] leading-[1.5]">{item.about}</span>}
+                    <span className="mt-2 flex flex-wrap items-center gap-3 text-[1.0625rem] text-white/85">
+                      {item.draft && (
+                        <span className="rounded-full bg-marigold px-3 font-bold text-ink">Draft</span>
+                      )}
+                      Added {longDate(item.added)}
+                    </span>
                   </span>
-                  <span className="mt-3 block text-[1.1rem] text-white/85">Added {longDate(item.added)}</span>
                   {/* The whole panel is the link; this makes it plain that it opens something. */}
-                  <span className="btn-coral mt-6 min-h-12 text-[1.15rem]">Open and read</span>
+                  <span className="btn-coral mt-4 min-h-12 shrink-0 text-[1.1rem] sm:mt-0">Open and read</span>
                 </Link>
               </li>
             ))}

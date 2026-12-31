@@ -13,6 +13,8 @@ export type Chart = Base &
     | { type: "words"; columns?: [string, string]; rows: [string, string][]; even?: boolean }
     /** Steps that lead into each other and back to the first. */
     | { type: "cycle"; steps: [step: string, result: string][] }
+    /** Choices side by side, each with a one-line picture and a few labeled points. */
+    | { type: "cards"; items: { title: string; lead: string; points: [label: string, text: string][] }[] }
     /** The seasons of a year, each built around one main event. */
     | { type: "year"; seasons: { when: string; focus: string; main: string; date?: string; also: string[] }[] }
   );
