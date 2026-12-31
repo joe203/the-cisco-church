@@ -22,6 +22,8 @@ export type PrivateItem = {
   title: string;
   /** Set while the document is still a draft: what readers should know about it. */
   draft?: string;
+  /** Lay the short version out as a grid, so every section is seen at a glance. */
+  overview?: boolean;
   body: string;
   /** Only on folder documents: the full text, one page per section. */
   sections?: PrivateSection[];
@@ -61,12 +63,14 @@ async function read(folder: string, name: string): Promise<PrivateItem | null> {
   ]);
   const { title, body } = splitTitle(summary);
   const draft = /^Draft: (.+)$/m.exec(body);
+  const overview = /^Layout: overview$/m.exec(body);
   return {
     slug,
     added,
     title,
     draft: draft?.[1],
-    body: draft ? body.replace(draft[0], "").trim() : body,
+    overview: overview !== null,
+    body: body.replace(draft?.[0] ?? "", "").replace(overview?.[0] ?? "", "").trim(),
     sections: splitSections(full),
     charts: JSON.parse(charts) as Record<string, Chart>,
   };

@@ -10,7 +10,8 @@ import { Block, inline } from "./Document";
  * [[chart:name]] and [[more:section|Link text]] (also /other-document,
  * /other-document/section or an https address), and shows a paragraph that is
  * all bold as a key statement. A summary heading ending in {band} sits on the
- * dark band that holds the statements to remember.
+ * dark band that holds the statements to remember. A "Layout: overview" line in
+ * the summary sets its sections side by side, so the whole document shows at a glance.
  */
 const MORE = /^\[\[more:(https:\/\/[^\s|]+|\/?[a-z0-9-]+(?:\/[a-z0-9-]+)?)\|(.+)\]\]$/;
 
@@ -91,7 +92,7 @@ export function GuideSummary({ item, base }: Parts) {
   }
 
   return (
-    <article className="private-doc guide">
+    <article className={item.overview ? "private-doc guide guide-overview" : "private-doc guide"}>
       <header className="guide-column">
         <h1>{item.title}</h1>
         {item.draft && <DraftNote>{item.draft}</DraftNote>}
@@ -101,7 +102,7 @@ export function GuideSummary({ item, base }: Parts) {
         <div key={i} className={band ? "guide-band" : undefined}>
           <div className="guide-column">
             {sections.map((section) => (
-              <section key={section.title}>
+              <section key={section.title} className={section.body.includes("[[chart:") ? "is-wide" : undefined}>
                 <h2>{section.title}</h2>
                 <Blocks text={section.body} item={item} base={base} />
               </section>
@@ -117,8 +118,20 @@ export function GuideSection({ item, base, section }: Parts & { section: Private
   const sections = item.sections ?? [];
   const next = sections[sections.indexOf(section) + 1];
   return (
-    <article className="private-doc guide">
-      <div className="guide-column">
+    <article className="private-doc guide guide-page">
+      <nav className="guide-contents" aria-label={`In “${item.title}”`}>
+        <Link href={base}>Overview</Link>
+        <ul>
+          {sections.map((s) => (
+            <li key={s.slug}>
+              <Link href={`${base}/${s.slug}`} aria-current={s === section ? "page" : undefined}>
+                {s.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="guide-text">
         <h1>{section.title}</h1>
         {item.draft && <DraftNote>{item.draft}</DraftNote>}
         <Blocks text={section.body} item={item} base={base} heading="h2" />

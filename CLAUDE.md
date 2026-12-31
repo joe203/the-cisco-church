@@ -199,6 +199,8 @@ static pages or `revalidate` where this can be avoided.
   A longer document is a FOLDER `YYYY-MM-DD-name/` with `summary.md` (the short version people land on; a `Draft: …` line
   under the title marks it a draft), `full.md` (each `## ` heading becomes its own page) and `charts.json`. Markers:
   `[[chart:name]]`, `[[more:section-slug|Link text]]` (also `/other-document` or an https address), `{band}` after a summary heading (`components/private/Guide.tsx`).
+  A `Layout: overview` line in `summary.md` sets its sections side by side (bullets + a "Read more" link each); chart type `year` shows the seasons.
+  Joe (2026-12-31): keep these pages compact: 18px text, wide layout, short bullets, a list of sections beside each section page.
   Wording and chart changes are just a copy to the droplet, no deploy.
   `private/groups.json` puts the list under headings, in order (`[{title, intro, items:[slug]}]`); a heading with nothing in
   that area is hidden, unnamed items fall under "Also here". Same document for both areas = `private/shared/`, one copy.

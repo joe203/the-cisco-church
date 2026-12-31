@@ -571,21 +571,21 @@
 /* ---------------------------------------------------------------- */
 /* /elders and /leadership documents: large, plain reading text; letter paper in print */
 .private-doc {
-  margin-top: 1.75rem;
-  font-size: clamp(1.2rem, 0.4vw + 1.1rem, 1.35rem);
-  line-height: 1.65;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
 .private-doc h1 {
   font-family: var(--font-display);
-  font-size: var(--text-display);
+  font-size: clamp(1.9rem, 2vw + 1.2rem, 2.75rem);
   line-height: 1.06;
   font-weight: 800;
   letter-spacing: -0.03em;
 }
 .private-doc h2 {
-  margin-top: 1.7em;
+  margin-top: 1.4em;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 1.6vw + 1.1rem, 2.1rem);
+  font-size: clamp(1.4rem, 0.6vw + 1.2rem, 1.6rem);
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -596,13 +596,13 @@
   font-weight: 700;
 }
 .private-doc p {
-  margin-top: 1em;
+  margin-top: 0.75em;
 }
 .private-doc blockquote {
   margin-top: 0.8em;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.25em;
+  font-size: 1.15em;
   line-height: 1.4;
   color: var(--color-deepsea);
 }
@@ -618,7 +618,7 @@
   list-style: decimal;
 }
 .private-doc li {
-  margin-top: 0.55em;
+  margin-top: 0.35em;
   padding-left: 0.3em;
 }
 .private-doc li::marker {
@@ -658,9 +658,9 @@
   margin-top: 1.4em;
   border-radius: 1.25rem;
   background: var(--color-deepsea);
-  padding: clamp(1.5rem, 5vw, 2.75rem);
+  padding: 1.25rem 1.5rem;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw + 0.9rem, 2.9rem);
+  font-size: clamp(1.35rem, 1vw + 1.1rem, 1.8rem);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -673,9 +673,9 @@
 .guide .guide-statement {
   margin-top: 1.1em;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.8vw + 1rem, 2.1rem);
+  font-size: clamp(1.25rem, 0.6vw + 1.05rem, 1.5rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -701,9 +701,9 @@
   opacity: 0.6;
 }
 .guide-band {
-  margin-top: 3.5rem;
+  margin-top: 2rem;
   background: var(--color-deepsea);
-  padding-block: 1.25rem 3.25rem;
+  padding-block: 0.5rem 1.75rem;
   color: #fff;
 }
 .guide-band h2 {
@@ -711,7 +711,7 @@
 }
 .guide-band .guide-statement {
   margin-top: 0.35em;
-  font-size: clamp(1.85rem, 3.4vw + 0.9rem, 3.1rem);
+  font-size: clamp(1.4rem, 1vw + 1.1rem, 1.85rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -739,11 +739,166 @@
   font-size: 1.1rem;
 }
 
+/* The overview: every section side by side, so the whole plan shows at a glance. */
+.guide-column.is-wide,
+.guide-overview .guide-column,
+.guide-page {
+  max-width: 76rem;
+}
+.guide-overview .guide-question {
+  max-width: none;
+}
+.guide-overview h2 {
+  margin-top: 0;
+}
+.guide-overview section {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.4rem;
+}
+.guide-overview section > ul,
+.guide-overview section > ol {
+  margin-top: 0.4em;
+}
+.guide-overview .guide-more {
+  margin-top: 0.2em;
+}
+.guide-overview .guide-band .guide-statement {
+  font-size: clamp(1.3rem, 0.5vw + 1.15rem, 1.5rem);
+  line-height: 1.2;
+}
+@media screen and (min-width: 860px) {
+  .guide-overview > div > .guide-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+  .guide-overview section.is-wide {
+    grid-column: 1 / -1;
+  }
+  .guide-overview .guide-more {
+    margin-top: auto;
+  }
+}
+/* A year in seasons: the main event carries the weight, the rest sits under it. */
+.guide .year {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding-left: 0;
+  list-style: none;
+}
+.guide .year > li {
+  margin-top: 0;
+  border-radius: 0.9rem;
+  background: var(--color-sand);
+  padding: 1rem 1.1rem;
+  line-height: 1.35;
+}
+.guide .year h3,
+.guide .year p {
+  margin-top: 0;
+}
+.guide .year h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--color-teal);
+}
+.guide .year .year-main {
+  margin-top: 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--color-deepsea);
+  padding: 0.6rem 0.8rem;
+  color: #fff;
+}
+.year-main strong,
+.year-main span {
+  display: block;
+}
+.year-main span {
+  color: var(--color-marigold);
+}
+.guide .year ul {
+  margin-top: 0.6rem;
+  padding-left: 1.1rem;
+}
+@media screen and (min-width: 1100px) {
+  .guide .year {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  /* Rows line up across the seasons. */
+  .guide .year > li {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+/* A section page: every section listed beside the text on a wide screen. */
+.guide-page {
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+.guide-contents {
+  display: none;
+}
+@media (min-width: 640px) {
+  .guide-page {
+    padding-inline: 2rem;
+  }
+}
+@media screen and (min-width: 1000px) {
+  .guide-page {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 48rem);
+    column-gap: 4rem;
+    align-items: start;
+  }
+  .guide-contents {
+    display: block;
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100dvh - 3rem);
+    overflow-y: auto;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+}
+.private-doc .guide-contents ul {
+  margin-top: 0;
+  padding-left: 0;
+  list-style: none;
+}
+.private-doc .guide-contents li {
+  margin-top: 0;
+  padding-left: 0;
+}
+.private-doc .guide-contents a {
+  display: block;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.private-doc .guide-contents a:hover {
+  background: var(--color-sand);
+}
+.private-doc .guide-contents a:active {
+  opacity: 0.6;
+}
+.private-doc .guide-contents a[aria-current] {
+  background: var(--color-deepsea);
+  font-weight: 700;
+  color: #fff;
+}
+
 .chart {
-  margin-top: 1.8em;
+  margin-top: 1.25em;
   border-radius: 1.25rem;
   background: var(--color-sand);
-  padding: clamp(1.25rem, 4vw, 2.25rem);
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
 }
 .chart .chart-title {
   margin-top: 0;
@@ -1146,9 +1301,26 @@
     max-width: none;
     padding: 0;
   }
+  .guide-page {
+    padding: 0;
+  }
   .guide-more,
-  .guide-next {
+  .guide-next,
+  .guide-contents {
     display: none;
+  }
+  .guide .year > li {
+    break-inside: avoid;
+    border: 1px solid #999;
+    background: none;
+  }
+  .guide .year .year-main {
+    padding: 0;
+    background: none;
+    color: #000;
+  }
+  .year-main span {
+    color: #000;
   }
   .guide .guide-question,
   .guide-band,

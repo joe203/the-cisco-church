@@ -20,8 +20,8 @@ export async function AreaItem({ area, slug, section }: { area: Area; slug: stri
   if (section && !page) redirect(base);
 
   return (
-    <div className="pt-6 pb-24 lg:pt-10 print:p-0">
-      <div className="guide-column flex flex-wrap items-center justify-between gap-x-6 gap-y-3 print:hidden">
+    <div className="pt-4 pb-16 lg:pt-6 print:p-0">
+      <div className={`${page || item.overview ? "guide-column is-wide" : "guide-column"} flex flex-wrap items-center justify-between gap-x-6 gap-y-3 print:hidden`}>
         <Link
           href={page ? base : AREAS[area].path}
           className="inline-flex min-h-11 items-center text-[1.1rem] font-bold text-teal underline decoration-2 underline-offset-[6px] transition-opacity duration-300 hover:text-deepsea active:opacity-60"
