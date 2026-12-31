@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { isSignedIn } from "@/lib/private/access";
 import { AREAS, type Area } from "@/lib/private/areas";
 import { getPrivateItem } from "@/lib/private/items";
@@ -16,7 +16,8 @@ export async function AreaItem({ area, slug, section }: { area: Area; slug: stri
   if (!item) notFound();
   const base = `${AREAS[area].path}/${item.slug}`;
   const page = item.sections?.find((s) => s.slug === section);
-  if (section && !page) notFound();
+  // A section that was moved or renamed still lands the reader on its document.
+  if (section && !page) redirect(base);
 
   return (
     <div className="pt-6 pb-24 lg:pt-10 print:p-0">

@@ -7,10 +7,26 @@ import { Block, inline } from "./Document";
 /**
  * A longer private document: a short version to scan, with links to a page for
  * each section. Beyond the usual Markdown it understands two one-line markers,
- * [[chart:name]] and [[more:section|Link text]], and shows a paragraph that is
+ * [[chart:name]] and [[more:section|Link text]] (also /other-document,
+ * /other-document/section or an https address), and shows a paragraph that is
  * all bold as a key statement. A summary heading ending in {band} sits on the
  * dark band that holds the statements to remember.
  */
+const MORE = /^\[\[more:(https:\/\/[^\s|]+|\/?[a-z0-9-]+(?:\/[a-z0-9-]+)?)\|(.+)\]\]$/;
+
+function MoreLink({ target, base, children }: { target: string; base: string; children: ReactNode }) {
+  if (target.startsWith("https://")) {
+    return (
+      <a href={target} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  }
+  // "/name" is another document in the same area; a bare name is a section of this one.
+  const href = target.startsWith("/") ? base.slice(0, base.lastIndexOf("/")) + target : `${base}/${target}`;
+  return <Link href={href}>{children}</Link>;
+}
+
 type Parts = { item: PrivateItem; base: string; heading?: "h2" | "h3" };
 
 function Blocks({ text, item, base, heading = "h3" }: Parts & { text: string }) {
@@ -24,11 +40,13 @@ function Blocks({ text, item, base, heading = "h3" }: Parts & { text: string }) 
         const data = item.charts?.[chart[1]];
         return data ? <ChartFigure key={i} chart={data} /> : null;
       }
-      const more = /^\[\[more:([a-z0-9-]+)\|(.+)\]\]$/.exec(block);
+      const more = MORE.exec(block);
       if (more) {
         return (
           <p key={i} className="guide-more">
-            <Link href={`${base}/${more[1]}`}>{more[2]}</Link>
+            <MoreLink target={more[1]} base={base}>
+              {more[2]}
+            </MoreLink>
           </p>
         );
       }

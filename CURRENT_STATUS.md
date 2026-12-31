@@ -1,5 +1,5 @@
 # CURRENT_STATUS — TheCiscoChurch.org
-Updated: 2026-12-30 · Read this first when starting a new session.
+Updated: 2026-12-31 · Read this first when starting a new session.
 
 
 ## TO DO (Joe, 2026-12-02)
@@ -15,6 +15,13 @@ Updated: 2026-12-30 · Read this first when starting a new session.
   STILL TO ADD from his final outline: points, handouts, slides (his PDF is a working draft).
 - Homepage: a lesson disappears at 2 PM on its Sunday; no section until the next one is posted.
   Open pages refresh at that moment too (`siteMoment` in `lib/series.ts`).
+
+## Private areas grouped under headings (2026-12-31)
+- Both lists follow `private/groups.json` (git-ignored; copy to the droplet with the documents). Documents both groups
+  read moved to `private/shared/`. One document is still elders only: Joe wants it reorganized as a guided path before
+  leaders get it; then move its folder from `private/elders/` to `private/shared/`.
+- A section address that no longer exists sends the reader to its document.
+- A year-at-a-glance planning page is coming from Joe (private planning document, NOT a public calendar).
 
 ## Leadership area: first document — LIVE 2026-12-30
 - A folder document in `private/leadership/` (git-ignored), copied to the droplet by hand (it uses new display

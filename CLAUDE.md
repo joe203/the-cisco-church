@@ -198,8 +198,10 @@ static pages or `revalidate` where this can be avoided.
   (`/root/the-cisco-church/private/`, mounted read-only); a new one appears without a deploy.
   A longer document is a FOLDER `YYYY-MM-DD-name/` with `summary.md` (the short version people land on; a `Draft: …` line
   under the title marks it a draft), `full.md` (each `## ` heading becomes its own page) and `charts.json`. Markers:
-  `[[chart:name]]`, `[[more:section-slug|Link text]]`, `{band}` after a summary heading (`components/private/Guide.tsx`).
+  `[[chart:name]]`, `[[more:section-slug|Link text]]` (also `/other-document` or an https address), `{band}` after a summary heading (`components/private/Guide.tsx`).
   Wording and chart changes are just a copy to the droplet, no deploy.
+  `private/groups.json` puts the list under headings, in order (`[{title, intro, items:[slug]}]`); a heading with nothing in
+  that area is hidden, unnamed items fall under "Also here". Same document for both areas = `private/shared/`, one copy.
   Never add this material to the assistant, menu, sitemap, or `public/`.
 
 **Explicitly out of scope — do not build, do not suggest:**

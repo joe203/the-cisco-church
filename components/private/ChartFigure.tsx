@@ -249,7 +249,7 @@ function Cycle({ chart }: { chart: Of<"cycle"> }) {
 
 function Table({ chart }: { chart: Of<"table"> }) {
   return (
-    <table>
+    <table className={chart.wording ? "chart-compare" : undefined}>
       <thead>
         <tr>
           <td />

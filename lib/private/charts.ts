@@ -8,7 +8,7 @@ export type Chart = Base &
     | { type: "stack"; items: [label: string, percent: number][] }
     | { type: "people"; groups: { label: string; count: number; accent?: boolean }[]; key: [string, string] }
     | { type: "line"; unit: string; points: [year: number, value: number][] }
-    | { type: "table"; columns: string[]; rows: string[][] }
+    | { type: "table"; columns: string[]; rows: string[][]; /** Cells hold wording, not single numbers. */ wording?: boolean }
     /** Two columns of wording. `even` gives both sides equal weight, for a before-and-after. */
     | { type: "words"; columns?: [string, string]; rows: [string, string][]; even?: boolean }
     /** Steps that lead into each other and back to the first. */

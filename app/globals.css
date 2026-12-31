@@ -976,6 +976,40 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+/* Two things compared in words. On a phone each row's name sits above its two cells. */
+.chart .chart-compare th,
+.chart .chart-compare td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.chart .chart-compare tbody th {
+  font-weight: 700;
+}
+.chart .chart-compare tbody td {
+  font-size: 1em;
+  font-weight: 400;
+}
+.chart .chart-compare thead th {
+  color: var(--color-teal);
+}
+@media screen and (max-width: 639px) {
+  .chart .chart-compare tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-block: 0.7rem;
+  }
+  .chart .chart-compare thead td {
+    display: none;
+  }
+  .chart .chart-compare th,
+  .chart .chart-compare td {
+    padding-block: 0.15rem;
+  }
+  .chart .chart-compare tbody th {
+    grid-column: 1 / -1;
+  }
+}
 /* Wording in two columns: the left one names it, the right one says it. */
 .chart > .chart-words:first-child {
   margin-top: -0.75rem;

@@ -84,6 +84,30 @@ export async function listPrivateItems(area: Area): Promise<PrivateItem[]> {
   return folders.flat().filter((i): i is PrivateItem => i !== null).sort((a, b) => b.added.localeCompare(a.added));
 }
 
+export type PrivateGroup = { title?: string; intro?: string; items: PrivateItem[] };
+
+/**
+ * The same items under headings, in the order private/groups.json gives:
+ * [{ title, intro, items: [slug, …] }]. A heading with nothing in this area is
+ * left out, and items no heading names come last. No file means one plain list.
+ */
+export async function listPrivateGroups(area: Area): Promise<PrivateGroup[]> {
+  const items = await listPrivateItems(area);
+  const plan = await load("groups.json")
+    .then((text) => JSON.parse(text) as { title: string; intro?: string; items: string[] }[])
+    .catch(() => []);
+  const groups: PrivateGroup[] = plan
+    .map((group) => ({
+      ...group,
+      items: group.items.flatMap((slug) => items.find((i) => i.slug === slug) ?? []),
+    }))
+    .filter((group) => group.items.length > 0);
+  const placed = new Set(groups.flatMap((group) => group.items));
+  const rest = items.filter((i) => !placed.has(i));
+  if (rest.length) groups.push({ title: groups.length ? "Also here" : undefined, items: rest });
+  return groups;
+}
+
 export async function getPrivateItem(area: Area, slug: string): Promise<PrivateItem | null> {
   return (await listPrivateItems(area)).find((i) => i.slug === slug) ?? null;
 }

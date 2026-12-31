@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 
 /**
- * Renders the small slice of Markdown the private documents use: "## " headings,
+ * Renders the small slice of Markdown the private documents use: "## " and "### " headings,
  * "- " and "1. " lists, **bold**, *italic*, [links](https://…), and paragraphs. Builds React elements,
  * never HTML strings, and shows the wording exactly as written.
  */
@@ -34,6 +34,7 @@ const listItems = (block: string, marker: RegExp) =>
 
 export function Block({ text, heading: Heading = "h3" }: { text: string; heading?: "h2" | "h3" }) {
   if (text.startsWith("## ")) return <h2>{inline(text.slice(3))}</h2>;
+  if (text.startsWith("### ")) return <h3>{inline(text.slice(4))}</h3>;
   if (text.startsWith("- ")) return <ul>{listItems(text, /^- /)}</ul>;
   if (/^\d+\. /.test(text)) return <ol>{listItems(text, /^\d+\. /)}</ol>;
   if (/^\*[^*].*\*$/.test(text)) return <blockquote>{inline(text.slice(1, -1))}</blockquote>;
